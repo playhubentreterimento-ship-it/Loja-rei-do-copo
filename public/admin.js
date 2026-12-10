@@ -10,6 +10,7 @@
   const DEFAULT_KEY = 'troque-esta-senha';
   let currentStore = null;
   let optimizedImageDataUrl = null;
+  let draggedIndex = null;
 
   const el = {
     loginModal: document.getElementById('login-modal'),
@@ -48,6 +49,8 @@
 
     totalProds: document.getElementById('total-prods'),
     tableProductsBody: document.getElementById('table-products-body'),
+    btnExportStore: document.getElementById('btn-export-store'),
+    staticModeBanner: document.getElementById('static-mode-banner'),
 
     formChangePass: document.getElementById('form-change-pass'),
     newPassField: document.getElementById('new-pass-field'),
@@ -219,13 +222,42 @@
     renderProductsTable();
   }
 
+  async function moveProduct(fromIndex, toIndex) {
+    if (!currentStore || !Array.isArray(currentStore.products)) return;
+    const total = currentStore.products.length;
+    if (fromIndex < 0 || fromIndex >= total) return;
+    const clampedTo = Math.max(0, Math.min(total - 1, toIndex));
+    if (fromIndex === clampedTo) {
+      renderProductsTable();
+      return;
+    }
+
+    const [moved] = currentStore.products.splice(fromIndex, 1);
+    currentStore.products.splice(clampedTo, 0, moved);
+    populateUI();
+    await saveStore(currentStore, `Ordem atualizada: "${moved.name}" movido para a posição #${clampedTo + 1}.`);
+  }
+
   function renderProductsTable() {
     if (!el.tableProductsBody || !currentStore) return;
     el.tableProductsBody.innerHTML = '';
 
-    currentStore.products.forEach(prod => {
+    const total = currentStore.products.length;
+
+    currentStore.products.forEach((prod, index) => {
       const tr = document.createElement('tr');
+      tr.draggable = true;
+      tr.dataset.index = String(index);
+
       tr.innerHTML = `
+        <td>
+          <div class="order-controls">
+            <span class="drag-handle" title="Arrastar para reordenar" aria-hidden="true">⠿</span>
+            <input type="number" class="order-pos-input" min="1" max="${total}" value="${index + 1}" title="Digite a posição desejada (1 a ${total})" aria-label="Posição de ${escapeHtml(prod.name)}">
+            <button type="button" class="btn-move btn-move-up" ${index === 0 ? 'disabled' : ''} title="Subir 1 posição" aria-label="Subir">↑</button>
+            <button type="button" class="btn-move btn-move-down" ${index === total - 1 ? 'disabled' : ''} title="Descer 1 posição" aria-label="Descer">↓</button>
+          </div>
+        </td>
         <td><img src="${prod.img}" alt="${escapeHtml(prod.name)}" class="table-thumb"></td>
         <td><strong>${escapeHtml(prod.name)}</strong></td>
         <td>${escapeHtml(prod.cat || '—')}</td>
@@ -239,6 +271,64 @@
           <button type="button" class="btn-delete" title="Excluir produto">Excluir</button>
         </td>
       `;
+
+      // Evita iniciar drag quando usuário está digitando no input ou clicando em botão
+      const posInput = tr.querySelector('.order-pos-input');
+      posInput.addEventListener('mousedown', e => e.stopPropagation());
+      posInput.addEventListener('change', () => {
+        const targetPos = parseInt(posInput.value, 10);
+        if (isNaN(targetPos)) {
+          posInput.value = String(index + 1);
+          return;
+        }
+        moveProduct(index, targetPos - 1);
+      });
+
+      const btnUp = tr.querySelector('.btn-move-up');
+      btnUp.addEventListener('click', () => moveProduct(index, index - 1));
+
+      const btnDown = tr.querySelector('.btn-move-down');
+      btnDown.addEventListener('click', () => moveProduct(index, index + 1));
+
+      // Drag and drop
+      tr.addEventListener('dragstart', e => {
+        if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'BUTTON')) {
+          e.preventDefault();
+          return;
+        }
+        draggedIndex = index;
+        tr.classList.add('dragging');
+        if (e.dataTransfer) {
+          e.dataTransfer.effectAllowed = 'move';
+          e.dataTransfer.setData('text/plain', String(index));
+        }
+      });
+
+      tr.addEventListener('dragover', e => {
+        e.preventDefault();
+        if (draggedIndex === null || draggedIndex === index) return;
+        tr.classList.add('drag-over');
+        if (e.dataTransfer) e.dataTransfer.dropEffect = 'move';
+      });
+
+      tr.addEventListener('dragleave', () => {
+        tr.classList.remove('drag-over');
+      });
+
+      tr.addEventListener('drop', e => {
+        e.preventDefault();
+        tr.classList.remove('drag-over');
+        if (draggedIndex === null || draggedIndex === index) return;
+        const from = draggedIndex;
+        draggedIndex = null;
+        moveProduct(from, index);
+      });
+
+      tr.addEventListener('dragend', () => {
+        draggedIndex = null;
+        tr.classList.remove('dragging');
+        el.tableProductsBody.querySelectorAll('tr.drag-over').forEach(r => r.classList.remove('drag-over'));
+      });
 
       const btnStar = tr.querySelector('.btn-star');
       btnStar.addEventListener('click', async () => {
@@ -298,11 +388,18 @@
         throw new Error(errJson.erro || 'Falha ao salvar dados.');
       }
 
+      const resData = await res.json().catch(() => null);
+      if (!resData || resData.ok !== true) {
+        throw new Error('Ambiente estático');
+      }
+
+      if (el.staticModeBanner) el.staticModeBanner.style.display = 'none';
       showMessage('success', successMsg || 'Alterações salvas com sucesso!');
       return true;
     } catch (err) {
-      // Caso esteja em modo estático sem backend ativo
-      showMessage('success', (successMsg || 'Alterações salvas') + ' (modo local).');
+      // Caso esteja em modo estático sem backend ativo (ex: Vercel)
+      if (el.staticModeBanner) el.staticModeBanner.style.display = 'block';
+      showMessage('success', (successMsg || 'Alterações salvas') + ' (modo local — clique em "Baixar store.json" para publicar no site).');
       return true;
     }
   }
@@ -459,6 +556,24 @@
         removeSessionKey();
         if (el.adminPass) el.adminPass.value = '';
         showLogin();
+      });
+    }
+
+    // 5b. Exportar store.json atualizado
+    if (el.btnExportStore) {
+      el.btnExportStore.addEventListener('click', () => {
+        if (!currentStore) return;
+        const jsonStr = JSON.stringify(currentStore, null, 1);
+        const blob = new Blob([jsonStr], { type: 'application/json;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'store.json';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showMessage('success', 'Arquivo store.json baixado! Substitua em public/data/store.json e envie com git push.');
       });
     }
 

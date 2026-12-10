@@ -210,6 +210,123 @@
       border-color: #B8292F;
     }
 
+    /* Controles de ordenação de produtos */
+    .products-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .products-hint {
+      font-size: 0.88rem;
+      color: var(--ink-soft);
+      margin: 0;
+    }
+
+    .order-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .drag-handle {
+      cursor: grab;
+      font-size: 1.15rem;
+      color: var(--ink-soft);
+      padding: 4px 2px;
+      user-select: none;
+      line-height: 1;
+    }
+
+    .drag-handle:active {
+      cursor: grabbing;
+    }
+
+    .order-pos-input {
+      width: 48px;
+      padding: 5px 4px;
+      text-align: center;
+      border: 1.5px solid var(--ink);
+      border-radius: 8px;
+      background: #FFFFFF;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 0.88rem;
+      -moz-appearance: textfield;
+    }
+
+    .order-pos-input::-webkit-inner-spin-button,
+    .order-pos-input::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    .order-pos-input:focus {
+      border-color: var(--accent);
+      outline: none;
+    }
+
+    .btn-move {
+      width: 30px;
+      height: 30px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1.5px solid var(--ink);
+      border-radius: 8px;
+      background: #FFFFFF;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 0.9rem;
+      line-height: 1;
+    }
+
+    .btn-move:hover:not(:disabled) {
+      background: var(--paper-2);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .btn-move:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+
+    .admin-table tbody tr {
+      transition: background 0.15s ease, opacity 0.15s ease;
+    }
+
+    .admin-table tbody tr.dragging {
+      opacity: 0.45;
+      background: var(--paper-2);
+    }
+
+    .admin-table tbody tr.drag-over {
+      outline: 2px dashed var(--accent);
+      background: rgba(184, 74, 54, 0.08);
+    }
+
+    .static-mode-banner {
+      display: none;
+      background: #FFF8E6;
+      border: 1.5px solid #C98A00;
+      color: #6E4B00;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+
+    .btn-export-sm {
+      padding: 8px 16px;
+      font-size: 0.85rem;
+    }
+
     .alert {
       padding: 14px 18px;
       border-radius: 10px;
@@ -442,11 +559,28 @@
 
     <!-- 3. Lista de Produtos -->
     <section class="admin-box">
-      <h2 class="admin-box-title">Produtos Cadastrados (<span id="total-prods">0</span>)</h2>
+      <div class="products-toolbar">
+        <div>
+          <h2 class="admin-box-title" style="margin-bottom: 6px;">Produtos Cadastrados (<span id="total-prods">0</span>)</h2>
+          <p class="products-hint">Arraste (⠿), use ↑ / ↓ ou digite o número da posição para definir a sequência do catálogo.</p>
+        </div>
+        <button type="button" class="btn-secondary btn-export-sm" id="btn-export-store" title="Baixar arquivo store.json atualizado">
+          ⬇ Baixar store.json
+        </button>
+      </div>
+
+      <div class="static-mode-banner" id="static-mode-banner">
+        <strong>Modo local (Vercel):</strong> suas alterações foram salvas neste navegador para teste imediato.
+        Para publicar a nova ordem para <strong>todos os clientes</strong>, clique em <strong>Baixar store.json</strong>,
+        substitua o arquivo <code>public/data/store.json</code> no seu computador e envie com <code>git push origin main</code>
+        (ou edite rodando o servidor local <code>node server.js</code>).
+      </div>
+
       <div style="overflow-x: auto;">
         <table class="admin-table">
           <thead>
             <tr>
+              <th>Ordem</th>
               <th>Foto</th>
               <th>Nome</th>
               <th>Categoria</th>

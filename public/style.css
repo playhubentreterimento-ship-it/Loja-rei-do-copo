@@ -72,7 +72,7 @@ body {
   display: flex;
   flex-direction: column;
   overflow-x: hidden;
-  background-color: var(--paper);
+  background-color: transparent;
   color: var(--ink);
   position: relative;
   -webkit-font-smoothing: antialiased;
@@ -83,7 +83,7 @@ body {
   position: fixed;
   inset: 0;
   pointer-events: none;
-  z-index: 0;
+  z-index: -1;
   overflow: hidden;
 }
 
@@ -872,6 +872,8 @@ a {
    5. RODAPÉ
    ========================================= */
 .footer {
+  position: relative;
+  z-index: 1;
   margin-top: auto;
   border-top: 2px solid var(--ink);
   padding: 40px max(24px, env(safe-area-inset-right)) max(40px, env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left));

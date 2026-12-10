@@ -4,11 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow">
-  <title>Painel Administrativo | Loja de Copos</title>
-  <link rel="stylesheet" href="style.css">
+  <title>Painel Administrativo | Rei do Copo</title>
+  <link rel="icon" type="image/png" href="/img/logo-rei-do-copo.png">
+  <link rel="stylesheet" href="/style.css">
   <style>
     /* Estilos específicos do painel administrativo */
     .admin-container {
+      position: relative;
+      z-index: 1;
       max-width: 1040px;
       margin: 40px auto 100px auto;
       padding: 0 max(24px, env(safe-area-inset-right)) 0 max(24px, env(safe-area-inset-left));
@@ -19,15 +22,18 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
       margin-bottom: 36px;
       padding-bottom: 20px;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 2px solid var(--ink);
     }
 
     .admin-title {
       font-family: var(--font-title);
       font-size: 2.2rem;
       font-weight: 500;
+      color: var(--ink);
     }
 
     .admin-actions {
@@ -37,17 +43,18 @@
 
     .admin-box {
       background: var(--card);
-      border: 1px solid var(--border);
+      border: 2px solid var(--ink);
       border-radius: var(--radius-card);
       padding: 28px;
       margin-bottom: 32px;
-      box-shadow: var(--shadow-card);
+      box-shadow: var(--print-shadow);
     }
 
     .admin-box-title {
       font-family: var(--font-title);
       font-size: 1.35rem;
       font-weight: 500;
+      color: var(--ink);
       margin-bottom: 20px;
       display: flex;
       align-items: center;
@@ -64,21 +71,22 @@
     .form-label {
       font-size: 0.88rem;
       font-weight: 600;
-      color: var(--text-muted);
+      color: var(--ink-soft);
     }
 
     .form-input, .form-textarea {
       padding: 12px 16px;
       border-radius: 10px;
-      background: var(--bg-sec);
-      border: 1px solid var(--border);
-      color: var(--text);
+      background: #FFFFFF;
+      border: 1.5px solid var(--ink);
+      color: var(--ink);
       font-size: 0.95rem;
-      transition: border-color var(--transition-fast);
+      transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
     }
 
     .form-input:focus, .form-textarea:focus {
-      border-color: var(--gold);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(184, 74, 54, 0.15);
       outline: none;
     }
 
@@ -104,23 +112,23 @@
     .checkbox-group input {
       width: 18px;
       height: 18px;
-      accent-color: var(--gold);
+      accent-color: var(--accent);
       cursor: pointer;
     }
 
     .file-dropzone {
-      border: 2px dashed var(--border);
+      border: 2px dashed var(--ink);
       border-radius: 12px;
       padding: 24px;
       text-align: center;
       cursor: pointer;
-      background: var(--bg-sec);
+      background: var(--paper-2);
       transition: border-color var(--transition-fast);
       position: relative;
     }
 
     .file-dropzone:hover {
-      border-color: var(--gold);
+      border-color: var(--accent);
     }
 
     .file-dropzone input[type="file"] {
@@ -137,9 +145,9 @@
       max-height: 140px;
       border-radius: 8px;
       object-fit: cover;
-      margin-top: 12px;
+      margin: 12px auto 0 auto;
       display: none;
-      border: 1px solid var(--border);
+      border: 1.5px solid var(--ink);
     }
 
     /* Products Table / Cards */
@@ -152,18 +160,19 @@
     .admin-table th, .admin-table td {
       padding: 14px 16px;
       text-align: left;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--line);
     }
 
     .admin-table th {
       font-size: 0.8rem;
       text-transform: uppercase;
       letter-spacing: 0.05em;
-      color: var(--text-muted);
+      color: var(--ink-soft);
     }
 
     .admin-table td {
       font-size: 0.95rem;
+      color: var(--ink);
     }
 
     .table-thumb {
@@ -172,31 +181,33 @@
       border-radius: 8px;
       object-fit: cover;
       background: #0b0e13;
+      border: 1px solid var(--line);
     }
 
     .btn-star {
       font-size: 1.4rem;
-      color: var(--text-muted);
+      color: var(--ink-soft);
       line-height: 1;
       padding: 4px;
     }
 
     .btn-star.active {
-      color: var(--gold);
-      text-shadow: 0 0 10px rgba(226, 194, 125, 0.5);
+      color: #D99B00;
     }
 
     .btn-delete {
-      color: #ff6b6b;
+      color: #B8292F;
+      background: #FFF5F5;
       padding: 6px 12px;
       border-radius: var(--radius-btn);
-      border: 1px solid rgba(255, 107, 107, 0.2);
+      border: 1.5px solid rgba(184, 41, 47, 0.35);
       font-size: 0.85rem;
+      font-weight: 600;
     }
 
     .btn-delete:hover {
-      background: rgba(255, 107, 107, 0.15);
-      border-color: #ff6b6b;
+      background: #FDE2E2;
+      border-color: #B8292F;
     }
 
     .alert {
@@ -204,26 +215,29 @@
       border-radius: 10px;
       margin-bottom: 20px;
       font-size: 0.92rem;
+      font-weight: 600;
       display: none;
     }
 
     .alert.success {
-      background: rgba(37, 211, 102, 0.15);
-      border: 1px solid rgba(37, 211, 102, 0.3);
-      color: #25d366;
+      background: #E6F7EC;
+      border: 1.5px solid #1E8E49;
+      color: #156B35;
     }
 
     .alert.error {
-      background: rgba(255, 107, 107, 0.15);
-      border: 1px solid rgba(255, 107, 107, 0.3);
-      color: #ff6b6b;
+      background: #FDECEC;
+      border: 1.5px solid #C62828;
+      color: #B71C1C;
     }
 
     /* Modal de Login */
     .login-modal {
       position: fixed;
       inset: 0;
-      background: var(--bg);
+      background: rgba(251, 246, 238, 0.78);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -233,24 +247,25 @@
 
     .login-box {
       width: 100%;
-      max-width: 400px;
+      max-width: 420px;
       background: var(--card);
-      border: 1px solid var(--border);
+      border: 2px solid var(--ink);
       border-radius: var(--radius-card);
       padding: 36px;
-      box-shadow: var(--shadow-card);
+      box-shadow: var(--print-shadow);
       text-align: center;
     }
 
     .login-title {
       font-family: var(--font-title);
       font-size: 1.8rem;
+      color: var(--ink);
       margin-bottom: 8px;
     }
 
     .login-desc {
       font-size: 0.9rem;
-      color: var(--text-muted);
+      color: var(--ink-soft);
       margin-bottom: 24px;
     }
 
@@ -262,17 +277,17 @@
       }
       .admin-table tr {
         margin-bottom: 16px;
-        background: var(--bg-sec);
+        background: var(--paper-2);
         border-radius: 12px;
         padding: 12px;
-        border: 1px solid var(--border);
+        border: 1.5px solid var(--ink);
       }
       .admin-table td {
         display: flex;
         justify-content: space-between;
         align-items: center;
         padding: 8px 4px;
-        border-bottom: 1px solid rgba(255,255,255,0.04);
+        border-bottom: 1px solid var(--line);
       }
     }
   </style>
@@ -305,12 +320,12 @@
         </form>
 
         <div style="margin-top: 16px;">
-          <button type="button" id="btn-show-reset" style="background: none; border: none; color: var(--gold); text-decoration: underline; font-size: 0.88rem; cursor: pointer;">
+          <button type="button" id="btn-show-reset" style="background: none; border: none; color: var(--accent); text-decoration: underline; font-size: 0.88rem; font-weight: 600; cursor: pointer;">
             Esqueceu ou deseja redefinir a senha?
           </button>
         </div>
 
-        <p style="margin-top: 20px; font-size: 0.82rem; color: var(--text-muted);">
+        <p style="margin-top: 20px; font-size: 0.82rem; color: var(--ink-soft);">
           <a href="/" style="text-decoration: underline;">Voltar para a loja</a>
         </p>
       </div>
@@ -353,11 +368,11 @@
     <header class="admin-header">
       <div>
         <h1 class="admin-title">Painel Administrativo</h1>
-        <p style="color: var(--text-muted); font-size: 0.95rem; margin-top: 4px;">Gerencie sua vitrine e produtos em tempo real.</p>
+        <p style="color: var(--ink-soft); font-size: 0.95rem; margin-top: 4px;">Gerencie sua vitrine e produtos em tempo real.</p>
       </div>
       <div class="admin-actions">
         <a href="/" class="btn-secondary">Ver Loja</a>
-        <button type="button" class="btn-secondary" id="btn-logout" style="color: #ff6b6b;">Sair</button>
+        <button type="button" class="btn-secondary" id="btn-logout" style="color: #B8292F;">Sair</button>
       </div>
     </header>
 
@@ -450,7 +465,7 @@
     <!-- 4. Segurança do Painel (Alterar Senha) -->
     <section class="admin-box">
       <h2 class="admin-box-title">Segurança & Alteração de Senha</h2>
-      <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 20px;">
+      <p style="color: var(--ink-soft); font-size: 0.9rem; margin-bottom: 20px;">
         Altere a senha de acesso a este painel administrativo a qualquer momento.
       </p>
       <form id="form-change-pass">
@@ -474,6 +489,6 @@
     </section>
   </div>
 
-  <script src="admin.js"></script>
+  <script src="/admin.js"></script>
 </body>
 </html>

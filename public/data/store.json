@@ -274,7 +274,71 @@
    "desc": "Taça de gin com degradê vibrante e personalização em branco.",
    "feat": false,
    "img": "img/products/p05.webp",
-   "modelo": "gin-degrade"
+   "modelo": "gin-degrade",
+   "colorOptions": [
+    "AZUL C/ VERDE ESCURO",
+    "AZUL NEON",
+    "DOURADO",
+    "LARANJA C/ AMARELO",
+    "OURO ROSÊ",
+    "PINK C/ AMARELO",
+    "PINK C/ LARANJA",
+    "PINK NEON",
+    "PRETO",
+    "ROXO C/ PINK",
+    "TIFFANY",
+    "TIFFANY C/ PINK"
+   ],
+   "colors": [
+    {
+     "name": "GIN HAPPY DEGRADE AZUL NEON",
+     "img": "img/products/u1797012759098-39nl.webp"
+    },
+    {
+     "name": "GIN HAPPY BICOLOR PINK LARANJA",
+     "img": "img/products/u1797012761028-6kn4.webp"
+    },
+    {
+     "name": "GIN HAPPY BICOLOR PINK AMARELO",
+     "img": "img/products/u1797012762795-5lf7.webp"
+    },
+    {
+     "name": "GIN HAPPY ROXO COM PINK 1",
+     "img": "img/products/u1797012764607-s0h6.webp"
+    },
+    {
+     "name": "GIN LINHA HAPPY DEGRADE PINK (1)",
+     "img": "img/products/u1797012766484-7a4j.webp"
+    },
+    {
+     "name": "GIN HAPPY TIFFANY E PINK 1",
+     "img": "img/products/u1797012768425-nah0.webp"
+    },
+    {
+     "name": "GIN HAPPY AZUL COM VERDE ESCURO 1",
+     "img": "img/products/u1797012770180-xv1x.webp"
+    },
+    {
+     "name": "GIN HAPPY DEGRADE DOURADO",
+     "img": "img/products/u1797012771884-f2aa.webp"
+    },
+    {
+     "name": "GIN HAPPY TIFFANY 1",
+     "img": "img/products/u1797012773908-1g1w.webp"
+    },
+    {
+     "name": "GIN HAPPY DEGRADE OURO ROSE",
+     "img": "img/products/u1797012775839-fzrj.webp"
+    },
+    {
+     "name": "GIN HAPPY DEGRADE PRETO (2)",
+     "img": "img/products/u1797012777888-7xjp.webp"
+    },
+    {
+     "name": "GIN LINHA HAPPY DEGRADE PINK",
+     "img": "img/products/u1797012779887-57nz.webp"
+    }
+   ]
   },
   {
    "id": "p06",

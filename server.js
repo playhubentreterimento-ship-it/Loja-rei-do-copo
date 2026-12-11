@@ -181,8 +181,9 @@ const server = http.createServer(async (req, res) => {
       }
 
       const ext = match[1] === 'jpeg' ? 'jpg' : match[1];
+      const rand = Math.random().toString(36).slice(2, 6);
       const buffer = Buffer.from(match[2], 'base64');
-      const filename = `u${Date.now()}.${ext}`;
+      const filename = `u${Date.now()}-${rand}.${ext}`;
       const uploadDir = path.join(PUBLIC_DIR, 'img', 'products');
       if (!fs.existsSync(uploadDir)) {
         fs.mkdirSync(uploadDir, { recursive: true });

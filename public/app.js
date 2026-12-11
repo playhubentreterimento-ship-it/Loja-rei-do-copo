@@ -253,6 +253,39 @@
       const card = document.createElement('article');
       card.className = `product-card cat-${catSlug}`;
 
+      const colorPhotos = Array.isArray(prod.colors) ? prod.colors.filter(c => c && c.img) : [];
+      const colorTexts = Array.isArray(prod.colorOptions) ? prod.colorOptions.filter(Boolean) : [];
+
+      const galleryHtml = colorPhotos.length > 0
+        ? `
+          <div class="product-color-photos" aria-label="Fotos das cores disponíveis">
+            <span class="product-colors-label">Fotos das cores:</span>
+            <div class="color-thumbs-row">
+              <button type="button" class="color-thumb-btn active" data-img="${escapeHtml(prod.img)}" data-name="" title="Foto principal">
+                <img src="${prod.img}" alt="Principal" loading="lazy">
+              </button>
+              ${colorPhotos.map((c, idx) => `
+                <button type="button" class="color-thumb-btn" data-img="${escapeHtml(c.img)}" data-name="${escapeHtml(c.name || '')}" data-cidx="${idx}" title="${escapeHtml(c.name || 'Cor ' + (idx + 1))}">
+                  <img src="${c.img}" alt="${escapeHtml(c.name || 'Cor ' + (idx + 1))}" loading="lazy">
+                </button>
+              `).join('')}
+              <button type="button" class="color-zoom-btn" title="Ver fotos das cores ampliadas" aria-label="Ampliar fotos das cores">Ampliar</button>
+            </div>
+          </div>
+        `
+        : '';
+
+      const textColorsHtml = colorTexts.length > 0
+        ? `
+          <div class="product-color-texts" aria-label="Cores disponíveis">
+            <span class="product-colors-label">Cores disponíveis:</span>
+            <div class="color-text-chips">
+              ${colorTexts.map(c => `<button type="button" class="color-text-chip" data-color="${escapeHtml(c)}">${escapeHtml(c)}</button>`).join('')}
+            </div>
+          </div>
+        `
+        : '';
+
       card.innerHTML = `
         <div class="product-thumb-wrap thumb-cat-${catSlug}">
           <img src="${prod.img}" alt="${escapeHtml(prod.name)}" class="product-thumb" loading="lazy">
@@ -260,6 +293,8 @@
         <div class="product-cat cat-tag-${catSlug}">${escapeHtml(prod.cat || 'Personalizado')}</div>
         <h3 class="product-name">${escapeHtml(prod.name)}</h3>
         <p class="product-desc">${escapeHtml(prod.desc || '')}</p>
+        ${galleryHtml}
+        ${textColorsHtml}
         ${prod.modelo ? `<button type="button" class="btn-ver-modelo" data-ver="${escapeHtml(prod.modelo)}">Ver cores e medidas →</button>` : ''}
         <div class="product-actions">
           <div class="qty-control" role="group" aria-label="Quantidade">
@@ -272,6 +307,48 @@
           </button>
         </div>
       `;
+
+      let selectedColor = '';
+      let selectedImg = prod.img;
+      let activePhotoIdx = 0;
+
+      const mainThumb = card.querySelector('.product-thumb');
+      const thumbBtns = card.querySelectorAll('.color-thumb-btn');
+      const textChips = card.querySelectorAll('.color-text-chip');
+
+      thumbBtns.forEach((btn, idx) => {
+        btn.addEventListener('click', () => {
+          thumbBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          activePhotoIdx = idx;
+          selectedImg = btn.dataset.img || prod.img;
+          if (mainThumb) mainThumb.src = selectedImg;
+          if (btn.dataset.name) {
+            selectedColor = btn.dataset.name;
+            textChips.forEach(ch => ch.classList.toggle('active', ch.dataset.color.toLowerCase() === selectedColor.toLowerCase()));
+          }
+        });
+      });
+
+      const zoomBtn = card.querySelector('.color-zoom-btn');
+      if (zoomBtn) {
+        zoomBtn.addEventListener('click', () => {
+          openColorsLightbox(prod, activePhotoIdx);
+        });
+      }
+
+      textChips.forEach(chip => {
+        chip.addEventListener('click', () => {
+          const isAlready = chip.classList.contains('active');
+          textChips.forEach(ch => ch.classList.remove('active'));
+          if (isAlready) {
+            selectedColor = '';
+          } else {
+            chip.classList.add('active');
+            selectedColor = chip.dataset.color || '';
+          }
+        });
+      });
 
       const input = card.querySelector('.qty-input');
       const btnMinus = card.querySelector('.btn-minus');
@@ -300,7 +377,7 @@
 
       btnAdd.addEventListener('click', () => {
         const qty = Math.max(25, parseInt(input.value, 10) || 25);
-        addToCart(prod, qty);
+        addToCart(prod, qty, selectedColor, selectedImg);
 
         // Feedback de botão "Adicionado" por 1,2 s
         btnAdd.innerHTML = '<span>Adicionado ✓</span>';
@@ -322,6 +399,77 @@
 
       el.productsGrid.appendChild(card);
     });
+  }
+
+  // --- Lightbox para ampliar fotos das cores disponíveis ---
+  let colorsLightboxEl = null;
+  function openColorsLightbox(prod, initialIdx) {
+    const photos = [{ name: prod.name + ' (Principal)', img: prod.img }];
+    if (Array.isArray(prod.colors)) {
+      prod.colors.forEach((c, i) => {
+        if (c && c.img) photos.push({ name: c.name || `Cor ${i + 1}`, img: c.img });
+      });
+    }
+
+    if (!colorsLightboxEl) {
+      colorsLightboxEl = document.createElement('div');
+      colorsLightboxEl.className = 'colors-lightbox';
+      colorsLightboxEl.setAttribute('role', 'dialog');
+      colorsLightboxEl.setAttribute('aria-modal', 'true');
+      colorsLightboxEl.innerHTML = `
+        <div class="colors-lightbox-box">
+          <div class="colors-lightbox-head">
+            <h3 class="colors-lightbox-title"></h3>
+            <button type="button" class="colors-lightbox-close" aria-label="Fechar galeria">✕</button>
+          </div>
+          <div class="colors-lightbox-stage">
+            <img class="colors-lightbox-main" alt="">
+            <p class="colors-lightbox-caption"></p>
+          </div>
+          <div class="colors-lightbox-thumbs"></div>
+        </div>
+      `;
+      colorsLightboxEl.addEventListener('click', e => {
+        if (e.target === colorsLightboxEl) colorsLightboxEl.hidden = true;
+      });
+      colorsLightboxEl.querySelector('.colors-lightbox-close').addEventListener('click', () => {
+        colorsLightboxEl.hidden = true;
+      });
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && colorsLightboxEl && !colorsLightboxEl.hidden) {
+          colorsLightboxEl.hidden = true;
+        }
+      });
+      document.body.appendChild(colorsLightboxEl);
+    }
+
+    const titleEl = colorsLightboxEl.querySelector('.colors-lightbox-title');
+    const mainImg = colorsLightboxEl.querySelector('.colors-lightbox-main');
+    const captionEl = colorsLightboxEl.querySelector('.colors-lightbox-caption');
+    const thumbsWrap = colorsLightboxEl.querySelector('.colors-lightbox-thumbs');
+
+    titleEl.textContent = `${prod.name} — Cores disponíveis`;
+    thumbsWrap.innerHTML = '';
+
+    function selectPhoto(i) {
+      const idx = Math.max(0, Math.min(photos.length - 1, i));
+      mainImg.src = photos[idx].img;
+      mainImg.alt = photos[idx].name;
+      captionEl.textContent = photos[idx].name;
+      thumbsWrap.querySelectorAll('button').forEach((b, bi) => b.classList.toggle('active', bi === idx));
+    }
+
+    photos.forEach((ph, idx) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'colors-lightbox-thumb';
+      b.innerHTML = `<img src="${ph.img}" alt="${escapeHtml(ph.name)}"><span>${escapeHtml(ph.name)}</span>`;
+      b.addEventListener('click', () => selectPhoto(idx));
+      thumbsWrap.appendChild(b);
+    });
+
+    selectPhoto(initialIdx || 0);
+    colorsLightboxEl.hidden = false;
   }
 
   // --- Gaveta do Pedido (Cart Drawer) ---
@@ -365,17 +513,21 @@
     if (el.cartDrawerOverlay) el.cartDrawerOverlay.classList.remove('open');
   }
 
-  function addToCart(prod, qty) {
+  function addToCart(prod, qty, colorName, imgSrc) {
     qty = Math.max(25, parseInt(qty, 10) || 25);
-    const existing = state.cart.find(item => item.id === prod.id);
+    const cleanColor = (colorName || '').trim();
+    const cartKey = cleanColor ? `${prod.id}::${cleanColor.toLowerCase()}` : prod.id;
+    const displayName = cleanColor ? `${prod.name} — Cor: ${cleanColor}` : prod.name;
+
+    const existing = state.cart.find(item => item.id === cartKey);
     if (existing) {
       existing.qty += qty;
     } else {
       state.cart.push({
-        id: prod.id,
-        name: prod.name,
+        id: cartKey,
+        name: displayName,
         code: prod.id,
-        img: prod.img,
+        img: imgSrc || prod.img,
         qty: qty
       });
     }

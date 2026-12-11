@@ -30,7 +30,8 @@ module.exports = async function handler(req, res) {
     }
 
     const ext = match[1] === 'jpeg' ? 'jpg' : match[1];
-    const filename = `u${Date.now()}.${ext}`;
+    const rand = Math.random().toString(36).slice(2, 6);
+    const filename = `u${Date.now()}-${rand}.${ext}`;
     const repoPath = `public/img/products/${filename}`;
 
     await commitFile(

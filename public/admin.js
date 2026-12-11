@@ -13,6 +13,8 @@
   let draggedIndex = null;
   let editingIndex = null;
   let editOptimizedImageDataUrl = null;
+  let newColorPhotos = [];
+  let editColorPhotos = [];
   const recentUploads = {};
 
   const el = {
@@ -47,6 +49,10 @@
     prodPhoto: document.getElementById('prod-photo'),
     previewImg: document.getElementById('preview-img'),
     dropzoneText: document.getElementById('dropzone-text'),
+    prodColorsText: document.getElementById('prod-colors-text'),
+    prodColorPhotos: document.getElementById('prod-color-photos'),
+    newColorsDropzoneText: document.getElementById('new-colors-dropzone-text'),
+    newColorsList: document.getElementById('new-colors-list'),
     prodFeat: document.getElementById('prod-feat'),
     btnSaveProd: document.getElementById('btn-save-prod'),
 
@@ -65,6 +71,10 @@
     editProdPhoto: document.getElementById('edit-prod-photo'),
     editPreviewImg: document.getElementById('edit-preview-img'),
     editDropzoneText: document.getElementById('edit-dropzone-text'),
+    editProdColorsText: document.getElementById('edit-prod-colors-text'),
+    editColorPhotos: document.getElementById('edit-color-photos'),
+    editColorsDropzoneText: document.getElementById('edit-colors-dropzone-text'),
+    editColorsList: document.getElementById('edit-colors-list'),
     editProdFeat: document.getElementById('edit-prod-feat'),
     btnSaveEdit: document.getElementById('btn-save-edit'),
     btnCloseEdit: document.getElementById('btn-close-edit'),
@@ -375,17 +385,108 @@
     });
   }
 
+  function parseColorOptionsText(str) {
+    if (!str) return [];
+    const seen = new Set();
+    return str
+      .split(/[,;\n]+/)
+      .map(s => s.trim())
+      .filter(s => {
+        if (!s) return false;
+        const k = s.toLowerCase();
+        if (seen.has(k)) return false;
+        seen.add(k);
+        return true;
+      });
+  }
+
+  function renderColorPhotosEditor(listEl, itemsArray) {
+    if (!listEl) return;
+    listEl.innerHTML = '';
+    itemsArray.forEach((item, idx) => {
+      const row = document.createElement('div');
+      row.className = 'color-photo-item';
+      row.innerHTML = `
+        <img src="${recentUploads[item.img] || item.img}" alt="${escapeHtml(item.name || 'Cor')}" class="color-photo-thumb">
+        <input type="text" class="color-photo-input" value="${escapeHtml(item.name || '')}" placeholder="Nome da cor (opcional)">
+        <button type="button" class="btn-remove-color" title="Remover foto" aria-label="Remover foto">✕</button>
+      `;
+
+      const nameInput = row.querySelector('.color-photo-input');
+      nameInput.addEventListener('input', () => {
+        item.name = nameInput.value;
+      });
+
+      const removeBtn = row.querySelector('.btn-remove-color');
+      removeBtn.addEventListener('click', () => {
+        itemsArray.splice(idx, 1);
+        renderColorPhotosEditor(listEl, itemsArray);
+      });
+
+      listEl.appendChild(row);
+    });
+  }
+
+  async function uploadSingleImage(dataUrl, key) {
+    try {
+      const upRes = await fetch('/api/upload', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-admin-key': key
+        },
+        body: JSON.stringify({ data: dataUrl })
+      });
+      if (upRes.ok) {
+        const resData = await upRes.json().catch(() => null);
+        if (resData && resData.path) {
+          recentUploads[resData.path] = dataUrl;
+          return resData.path;
+        }
+      }
+    } catch (e) {}
+    return dataUrl;
+  }
+
+  async function uploadPendingColorPhotos(itemsArray, key, statusBtn) {
+    const result = [];
+    const pendingTotal = itemsArray.filter(i => typeof i.img === 'string' && i.img.startsWith('data:image/')).length;
+    let uploadedCount = 0;
+
+    for (const item of itemsArray) {
+      let finalImg = item.img;
+      if (typeof finalImg === 'string' && finalImg.startsWith('data:image/')) {
+        uploadedCount++;
+        if (statusBtn && pendingTotal > 0) {
+          statusBtn.textContent = `Enviando foto das cores (${uploadedCount}/${pendingTotal})…`;
+        }
+        finalImg = await uploadSingleImage(finalImg, key);
+      }
+      result.push({
+        name: (item.name || '').trim(),
+        img: finalImg
+      });
+    }
+    return result;
+  }
+
   function openEditModal(index) {
     if (!currentStore || !currentStore.products[index] || !el.editModal) return;
     const prod = currentStore.products[index];
     editingIndex = index;
     editOptimizedImageDataUrl = null;
+    editColorPhotos = Array.isArray(prod.colors)
+      ? prod.colors.filter(c => c && c.img).map(c => ({ name: c.name || '', img: c.img }))
+      : [];
 
     if (el.editProdName) el.editProdName.value = prod.name || '';
     if (el.editProdCat) el.editProdCat.value = prod.cat || '';
     if (el.editProdId) el.editProdId.value = prod.id || '';
     if (el.editProdModelo) el.editProdModelo.value = prod.modelo || '';
     if (el.editProdDesc) el.editProdDesc.value = prod.desc || '';
+    if (el.editProdColorsText) {
+      el.editProdColorsText.value = Array.isArray(prod.colorOptions) ? prod.colorOptions.join(', ') : '';
+    }
     if (el.editProdFeat) el.editProdFeat.checked = !!prod.feat;
     if (el.editPreviewImg) {
       el.editPreviewImg.src = recentUploads[prod.img] || prod.img || '';
@@ -393,6 +494,9 @@
     }
     if (el.editProdPhoto) el.editProdPhoto.value = '';
     if (el.editDropzoneText) el.editDropzoneText.textContent = 'Clique ou arraste uma nova foto aqui';
+    if (el.editColorPhotos) el.editColorPhotos.value = '';
+    if (el.editColorsDropzoneText) el.editColorsDropzoneText.textContent = 'Clique ou arraste 1 ou várias fotos das cores aqui';
+    renderColorPhotosEditor(el.editColorsList, editColorPhotos);
 
     el.editModal.hidden = false;
     if (el.editProdName) el.editProdName.focus();
@@ -401,6 +505,8 @@
   function closeEditModal() {
     editingIndex = null;
     editOptimizedImageDataUrl = null;
+    editColorPhotos = [];
+    if (el.editColorsList) el.editColorsList.innerHTML = '';
     if (el.editModal) el.editModal.hidden = true;
     if (el.formEditProduct) el.formEditProduct.reset();
   }
@@ -685,6 +791,28 @@
       });
     }
 
+    // 7b. Seleção de múltiplas fotos das cores (Cadastro Novo)
+    if (el.prodColorPhotos) {
+      el.prodColorPhotos.addEventListener('change', async () => {
+        const files = Array.from(el.prodColorPhotos.files || []);
+        if (!files.length) return;
+        try {
+          if (el.newColorsDropzoneText) el.newColorsDropzoneText.textContent = `Otimizando ${files.length} foto(s)…`;
+          for (const file of files) {
+            const dataUrl = await resizeImageToWebP(file);
+            const cleanName = file.name.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ').trim();
+            newColorPhotos.push({ name: cleanName, img: dataUrl });
+          }
+          renderColorPhotosEditor(el.newColorsList, newColorPhotos);
+          el.prodColorPhotos.value = '';
+          if (el.newColorsDropzoneText) el.newColorsDropzoneText.textContent = 'Clique ou arraste mais fotos das cores aqui';
+        } catch (err) {
+          alert('Erro ao processar foto das cores: ' + err.message);
+          if (el.newColorsDropzoneText) el.newColorsDropzoneText.textContent = 'Clique ou arraste 1 ou várias fotos das cores aqui';
+        }
+      });
+    }
+
     // 8. Cadastrar novo produto
     if (el.formNewProduct) {
       el.formNewProduct.addEventListener('submit', async e => {
@@ -702,31 +830,16 @@
           return;
         }
 
+        const originalBtnText = el.btnSaveProd ? el.btnSaveProd.textContent : '';
         try {
-          if (el.btnSaveProd) el.btnSaveProd.disabled = true;
-
-          let photoPath = optimizedImageDataUrl;
-          try {
-            const upRes = await fetch('/api/upload', {
-              method: 'POST',
-              headers: {
-                'Content-Type': 'application/json',
-                'x-admin-key': key
-              },
-              body: JSON.stringify({ data: optimizedImageDataUrl })
-            });
-
-            if (upRes.ok) {
-              const resData = await upRes.json().catch(() => null);
-              if (resData && resData.path) {
-                photoPath = resData.path;
-                recentUploads[photoPath] = optimizedImageDataUrl;
-              }
-            }
-          } catch (e) {
-            // Em ambiente estático puro, mantém a imagem otimizada em Data URL
-            photoPath = optimizedImageDataUrl;
+          if (el.btnSaveProd) {
+            el.btnSaveProd.disabled = true;
+            el.btnSaveProd.textContent = 'Enviando foto principal…';
           }
+
+          const photoPath = await uploadSingleImage(optimizedImageDataUrl, key);
+          const uploadedColors = await uploadPendingColorPhotos(newColorPhotos, key, el.btnSaveProd);
+          const colorOptions = parseColorOptionsText(el.prodColorsText ? el.prodColorsText.value : '');
 
           const nextNum = currentStore.products.length + 1;
           const padCode = 'p' + String(nextNum).padStart(2, '0');
@@ -747,16 +860,23 @@
             img: photoPath
           };
 
+          if (colorOptions.length > 0) newProduct.colorOptions = colorOptions;
+          if (uploadedColors.length > 0) newProduct.colors = uploadedColors;
+
           if (isFeat) {
             currentStore.products.unshift(newProduct);
           } else {
             currentStore.products.push(newProduct);
           }
 
+          if (el.btnSaveProd) el.btnSaveProd.textContent = 'Publicando…';
           const saved = await saveStore(currentStore, 'Produto cadastrado e publicado com sucesso!');
           if (saved) {
             el.formNewProduct.reset();
             optimizedImageDataUrl = null;
+            newColorPhotos = [];
+            if (el.newColorsList) el.newColorsList.innerHTML = '';
+            if (el.newColorsDropzoneText) el.newColorsDropzoneText.textContent = 'Clique ou arraste 1 ou várias fotos das cores aqui';
             if (el.previewImg) el.previewImg.style.display = 'none';
             if (el.dropzoneText) el.dropzoneText.textContent = 'Clique ou arraste uma foto aqui';
             populateUI();
@@ -764,7 +884,10 @@
         } catch (err) {
           showMessage('error', 'Erro ao cadastrar produto: ' + err.message);
         } finally {
-          if (el.btnSaveProd) el.btnSaveProd.disabled = false;
+          if (el.btnSaveProd) {
+            el.btnSaveProd.disabled = false;
+            el.btnSaveProd.textContent = originalBtnText || 'Cadastrar e publicar produto';
+          }
         }
       });
     }
@@ -807,6 +930,27 @@
       });
     }
 
+    if (el.editColorPhotos) {
+      el.editColorPhotos.addEventListener('change', async () => {
+        const files = Array.from(el.editColorPhotos.files || []);
+        if (!files.length) return;
+        try {
+          if (el.editColorsDropzoneText) el.editColorsDropzoneText.textContent = `Otimizando ${files.length} foto(s)…`;
+          for (const file of files) {
+            const dataUrl = await resizeImageToWebP(file);
+            const cleanName = file.name.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ').trim();
+            editColorPhotos.push({ name: cleanName, img: dataUrl });
+          }
+          renderColorPhotosEditor(el.editColorsList, editColorPhotos);
+          el.editColorPhotos.value = '';
+          if (el.editColorsDropzoneText) el.editColorsDropzoneText.textContent = 'Clique ou arraste mais fotos das cores aqui';
+        } catch (err) {
+          alert('Erro ao processar foto das cores: ' + err.message);
+          if (el.editColorsDropzoneText) el.editColorsDropzoneText.textContent = 'Clique ou arraste 1 ou várias fotos das cores aqui';
+        }
+      });
+    }
+
     if (el.formEditProduct) {
       el.formEditProduct.addEventListener('submit', async e => {
         e.preventDefault();
@@ -831,37 +975,23 @@
           return;
         }
 
+        const originalEditText = el.btnSaveEdit ? el.btnSaveEdit.textContent : '';
         try {
-          if (el.btnSaveEdit) el.btnSaveEdit.disabled = true;
+          if (el.btnSaveEdit) {
+            el.btnSaveEdit.disabled = true;
+            el.btnSaveEdit.textContent = 'Salvando…';
+          }
 
           const prod = currentStore.products[editingIndex];
           let nextImg = prod.img;
 
           if (editOptimizedImageDataUrl) {
-            try {
-              const upRes = await fetch('/api/upload', {
-                method: 'POST',
-                headers: {
-                  'Content-Type': 'application/json',
-                  'x-admin-key': key
-                },
-                body: JSON.stringify({ data: editOptimizedImageDataUrl })
-              });
-              if (upRes.ok) {
-                const resData = await upRes.json().catch(() => null);
-                if (resData && resData.path) {
-                  nextImg = resData.path;
-                  recentUploads[nextImg] = editOptimizedImageDataUrl;
-                } else {
-                  nextImg = editOptimizedImageDataUrl;
-                }
-              } else {
-                nextImg = editOptimizedImageDataUrl;
-              }
-            } catch (err) {
-              nextImg = editOptimizedImageDataUrl;
-            }
+            if (el.btnSaveEdit) el.btnSaveEdit.textContent = 'Enviando nova foto…';
+            nextImg = await uploadSingleImage(editOptimizedImageDataUrl, key);
           }
+
+          const uploadedColors = await uploadPendingColorPhotos(editColorPhotos, key, el.btnSaveEdit);
+          const colorOptions = parseColorOptionsText(el.editProdColorsText ? el.editProdColorsText.value : '');
 
           const updated = {
             ...prod,
@@ -880,7 +1010,20 @@
             delete updated.modelo;
           }
 
+          if (colorOptions.length > 0) {
+            updated.colorOptions = colorOptions;
+          } else {
+            delete updated.colorOptions;
+          }
+
+          if (uploadedColors.length > 0) {
+            updated.colors = uploadedColors;
+          } else {
+            delete updated.colors;
+          }
+
           currentStore.products[editingIndex] = updated;
+          if (el.btnSaveEdit) el.btnSaveEdit.textContent = 'Publicando…';
           const saved = await saveStore(currentStore, `Produto "${updated.name}" atualizado com sucesso!`);
           if (saved) {
             closeEditModal();
@@ -889,7 +1032,10 @@
         } catch (err) {
           showMessage('error', 'Erro ao atualizar produto: ' + err.message);
         } finally {
-          if (el.btnSaveEdit) el.btnSaveEdit.disabled = false;
+          if (el.btnSaveEdit) {
+            el.btnSaveEdit.disabled = false;
+            el.btnSaveEdit.textContent = originalEditText || 'Salvar alterações';
+          }
         }
       });
     }

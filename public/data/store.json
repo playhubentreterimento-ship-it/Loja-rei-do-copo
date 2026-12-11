@@ -3,6 +3,88 @@
  "whatsapp": "5567991475313",
  "products": [
   {
+   "id": "p16",
+   "name": "Copo Eco liso",
+   "cat": "Copos",
+   "desc": "Capacidade: 400ml e 550ml \nPeso unitário: 41g\nLargura base: 5,6cm\nLargura boca: 8,4cm\nAltura: 14,2cm",
+   "feat": true,
+   "img": "img/products/u1797019153221-vlzo.webp",
+   "colorOptions": [
+    "AMARELO BANDEIRA",
+    "AMARELO NEON",
+    "AZUL",
+    "BRANCO",
+    "CEREJA NEON",
+    "INCOLOR",
+    "LARANJA NEON",
+    "PINK NEON",
+    "PRETO",
+    "ROXO NEON",
+    "TIFFANY TRANSLÚCIDO",
+    "VERDE BANDEIRA",
+    "VERDE LEITOSO",
+    "VERMELHO"
+   ],
+   "colors": [
+    {
+     "name": "VERMELHO (2)",
+     "img": "img/products/u1797019155284-ij31.webp"
+    },
+    {
+     "name": "VERDE NEON 2",
+     "img": "img/products/u1797019157228-jr4o.webp"
+    },
+    {
+     "name": "VERDE BANDEIRA 1",
+     "img": "img/products/u1797019158912-dzkh.webp"
+    },
+    {
+     "name": "TIFFANY 2",
+     "img": "img/products/u1797019160733-t47f.webp"
+    },
+    {
+     "name": "PRETO 3 (1)",
+     "img": "img/products/u1797019162496-z593.webp"
+    },
+    {
+     "name": "PINK NEON 2",
+     "img": "img/products/u1797019164219-uj3a.webp"
+    },
+    {
+     "name": "LARANJA NEON 1",
+     "img": "img/products/u1797019166135-w5sn.webp"
+    },
+    {
+     "name": "INCOLOR (3)",
+     "img": "img/products/u1797019168093-iy19.webp"
+    },
+    {
+     "name": "CEREJA NEON (1)",
+     "img": "img/products/u1797019169935-zxj2.webp"
+    },
+    {
+     "name": "BRANCO 4",
+     "img": "img/products/u1797019171718-z5ch.webp"
+    },
+    {
+     "name": "AZUL NEON 2",
+     "img": "img/products/u1797019173382-cvig.webp"
+    },
+    {
+     "name": "AMARELO NEON (2)",
+     "img": "img/products/u1797019175080-2m9m.webp"
+    },
+    {
+     "name": "AMARELO BANDEIRA 1",
+     "img": "img/products/u1797019177350-y2gm.webp"
+    },
+    {
+     "name": "INCOLOR (2)",
+     "img": "img/products/u1797019179068-z1oz.webp"
+    }
+   ]
+  },
+  {
    "id": "p12",
    "name": "Copo Eco Degradê",
    "cat": "Copos",

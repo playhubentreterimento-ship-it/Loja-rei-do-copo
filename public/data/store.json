@@ -393,15 +393,6 @@
    "modelo": "long-drink"
   },
   {
-   "id": "p18",
-   "name": "Copo Long Fit Verde Leitoso",
-   "cat": "Copos",
-   "desc": "Copo long fit verde leitoso, visual moderno e personalização nítida.",
-   "feat": false,
-   "img": "img/products/p18.webp",
-   "modelo": "long-drink"
-  },
-  {
    "id": "p14",
    "name": "Acqua Bio 475ml Tampa Adventure",
    "cat": "Squeezes",

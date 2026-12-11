@@ -3,6 +3,83 @@
  "whatsapp": "5567991475313",
  "products": [
   {
+   "id": "p10",
+   "name": "CopoTwister 480ml",
+   "cat": "Copos",
+   "desc": "Capacidade: 480ml\nPeso unitário: 50g\nLargura base: 5,9cm\nLargura boca: 7,6cm\nAltura: 11,5cm",
+   "feat": true,
+   "img": "img/products/u1797013680867-gahl.webp",
+   "colorOptions": [
+    "AMARELO NEON",
+    "AZUL LEITOSO",
+    "AZUL NEON",
+    "CRISTAL",
+    "FUMÊ",
+    "LARANJA NEON",
+    "PINK NEON",
+    "ROSA BEBÊ TRANSLÚCIDO",
+    "ROXO TRANSLÚCIDO",
+    "RUBI TRANSLÚCIDO",
+    "TIFFANY TRANSLÚCIDO",
+    "VERDE BANDEIRA",
+    "VERDE NEON"
+   ],
+   "colors": [
+    {
+     "name": "AMARELO NEON 13",
+     "img": "img/products/u1797013682668-qtco.webp"
+    },
+    {
+     "name": "AZUL NEON 19",
+     "img": "img/products/u1797013684253-gupt.webp"
+    },
+    {
+     "name": "CRISTAL 21",
+     "img": "img/products/u1797013686144-uouu.webp"
+    },
+    {
+     "name": "FUME 11",
+     "img": "img/products/u1797013687898-4fso.webp"
+    },
+    {
+     "name": "LARANJA NEON 15",
+     "img": "img/products/u1797013689626-e75z.webp"
+    },
+    {
+     "name": "PINK NEON 19",
+     "img": "img/products/u1797013691290-x8q3.webp"
+    },
+    {
+     "name": "ROSA BEBE TRANSLUCIDO 10",
+     "img": "img/products/u1797013693210-llna.webp"
+    },
+    {
+     "name": "ROXO NEON 12",
+     "img": "img/products/u1797013695056-qvpx.webp"
+    },
+    {
+     "name": "RUBI 19",
+     "img": "img/products/u1797013696911-qxz9.webp"
+    },
+    {
+     "name": "TIFFANY TRANSLUCIDO 16 (1)",
+     "img": "img/products/u1797013698607-sck7.webp"
+    },
+    {
+     "name": "VERDE BANDEIRA 13",
+     "img": "img/products/u1797013700441-cys4.webp"
+    },
+    {
+     "name": "VERDE NEON 16",
+     "img": "img/products/u1797013702290-1aq7.webp"
+    },
+    {
+     "name": "TIFFANY TRANSLUCIDO 16",
+     "img": "img/products/u1797013704480-yntx.webp"
+    }
+   ]
+  },
+  {
    "id": "p15",
    "name": "Taça Gin Happy 450ml (Cuba Cristal)",
    "cat": "Taças",

@@ -1187,6 +1187,76 @@
      "img": "img/products/u1797021990361-dplz.webp"
     }
    ]
+  },
+  {
+   "id": "p20",
+   "name": "Copo drink Whisky 300ml",
+   "cat": "Copos",
+   "desc": "Copo de Whisky em Acrilico",
+   "feat": false,
+   "img": "img/products/u1797022389908-rdew.webp",
+   "colors": [
+    {
+     "name": "AMARELO NEON 14",
+     "img": "img/products/u1797022392219-1nmf.webp"
+    },
+    {
+     "name": "AZUL NEON 20",
+     "img": "img/products/u1797022394444-v6h5.webp"
+    },
+    {
+     "name": "BRANCO 20",
+     "img": "img/products/u1797022396338-ilru.webp"
+    },
+    {
+     "name": "CRISTAL 22 (1)",
+     "img": "img/products/u1797022398278-g65x.webp"
+    },
+    {
+     "name": "FUME 12",
+     "img": "img/products/u1797022400294-8h0o.webp"
+    },
+    {
+     "name": "LARANJA NEON 16",
+     "img": "img/products/u1797022402176-ni49.webp"
+    },
+    {
+     "name": "PINK NEON 20",
+     "img": "img/products/u1797022403866-o7bl.webp"
+    },
+    {
+     "name": "PRETO 21",
+     "img": "img/products/u1797022405857-2vkl.webp"
+    },
+    {
+     "name": "ROSA BEBE TRANSLUCIDO 11",
+     "img": "img/products/u1797022407711-0mni.webp"
+    },
+    {
+     "name": "ROXO NEON 13",
+     "img": "img/products/u1797022409603-srq4.webp"
+    },
+    {
+     "name": "RUBI 20",
+     "img": "img/products/u1797022411779-txl0.webp"
+    },
+    {
+     "name": "TIFFANY TRANSLUCIDO 17",
+     "img": "img/products/u1797022414464-v7uy.webp"
+    },
+    {
+     "name": "VERDE BANDEIRA 14",
+     "img": "img/products/u1797022416924-j3pv.webp"
+    },
+    {
+     "name": "VERDE NEON 17",
+     "img": "img/products/u1797022418602-zztl.webp"
+    },
+    {
+     "name": "CRISTAL 22",
+     "img": "img/products/u1797022420366-i7x7.webp"
+    }
+   ]
   }
  ]
 }

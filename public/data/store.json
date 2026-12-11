@@ -493,7 +493,7 @@
    "name": "Taça Champagne",
    "cat": "Taças",
    "desc": "Taça de champagne, elegante para casamentos e formaturas.",
-   "feat": false,
+   "feat": true,
    "img": "img/products/u1797013142238-wrml.webp",
    "modelo": "espumante",
    "colorOptions": [

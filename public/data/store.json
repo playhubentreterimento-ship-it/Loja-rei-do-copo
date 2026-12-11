@@ -1474,6 +1474,72 @@
      "img": "img/products/u1797023147483-scyn.webp"
     }
    ]
+  },
+  {
+   "id": "p24",
+   "name": "Tampa Bucks",
+   "cat": "Acessorios",
+   "desc": "Tampa Bucks",
+   "feat": false,
+   "img": "img/products/u1797023318828-p9cg.webp",
+   "colors": [
+    {
+     "name": "VERMELHO 6",
+     "img": "img/products/u1797023320732-sfli.webp"
+    },
+    {
+     "name": "VERDE LEITOSO 1",
+     "img": "img/products/u1797023322415-ikgx.webp"
+    },
+    {
+     "name": "VERDE BANDEIRA 1 (1)",
+     "img": "img/products/u1797023324454-r4im.webp"
+    },
+    {
+     "name": "ROXO 2",
+     "img": "img/products/u1797023325878-g1fi.webp"
+    },
+    {
+     "name": "ROSA BEBE 4",
+     "img": "img/products/u1797023327467-nyud.webp"
+    },
+    {
+     "name": "PRETO 1",
+     "img": "img/products/u1797023329310-cj4u.webp"
+    },
+    {
+     "name": "PINK NEON 1 (1)",
+     "img": "img/products/u1797023330904-eiyp.webp"
+    },
+    {
+     "name": "LARANJA 1",
+     "img": "img/products/u1797023332840-xbxc.webp"
+    },
+    {
+     "name": "INCOLOR (4)",
+     "img": "img/products/u1797023334365-u4c7.webp"
+    },
+    {
+     "name": "BRANCO 1",
+     "img": "img/products/u1797023336120-lwkb.webp"
+    },
+    {
+     "name": "AZUL NEON 1 (1)",
+     "img": "img/products/u1797023337906-tpla.webp"
+    },
+    {
+     "name": "AZUL BEBE 2",
+     "img": "img/products/u1797023339788-1abv.webp"
+    },
+    {
+     "name": "AMARELO NEON 1",
+     "img": "img/products/u1797023341802-sm5v.webp"
+    },
+    {
+     "name": "AMARELO BANDEIRA 1 (1)",
+     "img": "img/products/u1797023343375-z52q.webp"
+    }
+   ]
   }
  ]
 }

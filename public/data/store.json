@@ -987,6 +987,64 @@
      "img": "img/products/u1797014094495-iobo.webp"
     }
    ]
+  },
+  {
+   "id": "p17",
+   "name": "Copo Eco com Tampa Bucks",
+   "cat": "Copos",
+   "desc": "Eco bucks 400ml e 550ml",
+   "feat": false,
+   "img": "img/products/u1797020159362-s15t.webp",
+   "sizeOptions": [
+    "400ml",
+    "550ml"
+   ],
+   "colors": [
+    {
+     "name": "CALDERETA VERDE COM TAMPA BUCKS",
+     "img": "img/products/u1797020161128-2ckc.webp"
+    },
+    {
+     "name": "CALDERETA TIFFANY LEITOSO COM TAMPA BUCKS",
+     "img": "img/products/u1797020163029-fuab.webp"
+    },
+    {
+     "name": "CALDERETA RUBI TAMPA BUCKS",
+     "img": "img/products/u1797020164672-gsf4.webp"
+    },
+    {
+     "name": "CALDERETA ROXO COM TAMPA BUCKS",
+     "img": "img/products/u1797020166297-z4ua.webp"
+    },
+    {
+     "name": "CALDERETA ROSA BB LEITOSO COM TAMPA BUCKS",
+     "img": "img/products/u1797020167971-evza.webp"
+    },
+    {
+     "name": "CALDERETA PRETO TAMPA BUCKS",
+     "img": "img/products/u1797020169528-ahx3.webp"
+    },
+    {
+     "name": "CALDERETA PINK LEITOSO COM TAMPA BUCKS",
+     "img": "img/products/u1797020170942-g961.webp"
+    },
+    {
+     "name": "CALDERETA LARANJA NEON COM TAMPA BUCKS",
+     "img": "img/products/u1797020172575-8gqk.webp"
+    },
+    {
+     "name": "CALDERETA CRISTAL TAMPA BUCKS",
+     "img": "img/products/u1797020174401-l1tv.webp"
+    },
+    {
+     "name": "CALDERETA AZUL TAMPA BUCKS",
+     "img": "img/products/u1797020176276-xw0r.webp"
+    },
+    {
+     "name": "CALDERETA AMARELO LEITOSO COM TAMPA BUCKS",
+     "img": "img/products/u1797020177894-du1t.webp"
+    }
+   ]
   }
  ]
 }

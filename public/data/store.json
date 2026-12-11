@@ -1344,6 +1344,71 @@
      "img": "img/products/u1797022731055-tjia.webp"
     }
    ]
+  },
+  {
+   "id": "p22",
+   "name": "Balde festa 5L",
+   "cat": "Balde",
+   "desc": "Personalize com sua Logo ou frase!",
+   "feat": false,
+   "img": "img/products/u1797022862381-o3nx.webp",
+   "sizeOptions": [
+    "5L"
+   ],
+   "colors": [
+    {
+     "name": "VERDE NEON 3",
+     "img": "img/products/u1797022864284-s55l.webp"
+    },
+    {
+     "name": "TIFFANY TRANSLUCIDO 5",
+     "img": "img/products/u1797022866226-6wdk.webp"
+    },
+    {
+     "name": "TIFFANY LEITOSO 1",
+     "img": "img/products/u1797022868070-5cv5.webp"
+    },
+    {
+     "name": "RUBI 3 (1)",
+     "img": "img/products/u1797022869560-v3zj.webp"
+    },
+    {
+     "name": "PRETO 5",
+     "img": "img/products/u1797022871613-ndxm.webp"
+    },
+    {
+     "name": "PINK NEON 6",
+     "img": "img/products/u1797022873502-5m52.webp"
+    },
+    {
+     "name": "PINK LEITOSO 2",
+     "img": "img/products/u1797022875500-4h7p.webp"
+    },
+    {
+     "name": "FUME 2",
+     "img": "img/products/u1797022877316-h115.webp"
+    },
+    {
+     "name": "DOURADO 4",
+     "img": "img/products/u1797022879754-mtit.webp"
+    },
+    {
+     "name": "CRISTAL 5",
+     "img": "img/products/u1797022881728-h69k.webp"
+    },
+    {
+     "name": "BRANCO 5",
+     "img": "img/products/u1797022883800-wcwq.webp"
+    },
+    {
+     "name": "AZUL NEON 6",
+     "img": "img/products/u1797022885546-3tbz.webp"
+    },
+    {
+     "name": "RUBI 3",
+     "img": "img/products/u1797022887980-meil.webp"
+    }
+   ]
   }
  ]
 }

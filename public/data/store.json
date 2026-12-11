@@ -272,7 +272,7 @@
    "name": "Taça Gin Degradê",
    "cat": "Taças",
    "desc": "Taça de gin com degradê vibrante e personalização em branco.",
-   "feat": false,
+   "feat": true,
    "img": "img/products/p05.webp",
    "modelo": "gin-degrade",
    "colorOptions": [

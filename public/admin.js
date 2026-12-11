@@ -402,15 +402,27 @@
       });
   }
 
-  function renderColorPhotosEditor(listEl, itemsArray) {
+  function syncColorDatalist(datalistId, rawText) {
+    const dl = document.getElementById(datalistId);
+    if (!dl) return;
+    dl.innerHTML = '';
+    parseColorOptionsText(rawText).forEach(colorName => {
+      const opt = document.createElement('option');
+      opt.value = colorName;
+      dl.appendChild(opt);
+    });
+  }
+
+  function renderColorPhotosEditor(listEl, itemsArray, datalistId) {
     if (!listEl) return;
     listEl.innerHTML = '';
+    const listAttr = datalistId ? `list="${datalistId}"` : '';
     itemsArray.forEach((item, idx) => {
       const row = document.createElement('div');
       row.className = 'color-photo-item';
       row.innerHTML = `
         <img src="${recentUploads[item.img] || item.img}" alt="${escapeHtml(item.name || 'Cor')}" class="color-photo-thumb">
-        <input type="text" class="color-photo-input" value="${escapeHtml(item.name || '')}" placeholder="Nome da cor (opcional)">
+        <input type="text" class="color-photo-input" ${listAttr} value="${escapeHtml(item.name || '')}" placeholder="Vincular à cor (ex: Preto)">
         <button type="button" class="btn-remove-color" title="Remover foto" aria-label="Remover foto">✕</button>
       `;
 
@@ -422,7 +434,7 @@
       const removeBtn = row.querySelector('.btn-remove-color');
       removeBtn.addEventListener('click', () => {
         itemsArray.splice(idx, 1);
-        renderColorPhotosEditor(listEl, itemsArray);
+        renderColorPhotosEditor(listEl, itemsArray, datalistId);
       });
 
       listEl.appendChild(row);
@@ -501,7 +513,8 @@
     if (el.editDropzoneText) el.editDropzoneText.textContent = 'Clique ou arraste uma nova foto aqui';
     if (el.editColorPhotos) el.editColorPhotos.value = '';
     if (el.editColorsDropzoneText) el.editColorsDropzoneText.textContent = 'Clique ou arraste 1 ou várias fotos das cores aqui';
-    renderColorPhotosEditor(el.editColorsList, editColorPhotos);
+    syncColorDatalist('edit-colors-datalist', el.editProdColorsText ? el.editProdColorsText.value : '');
+    renderColorPhotosEditor(el.editColorsList, editColorPhotos, 'edit-colors-datalist');
 
     el.editModal.hidden = false;
     if (el.editProdName) el.editProdName.focus();
@@ -796,6 +809,18 @@
       });
     }
 
+    if (el.prodColorsText) {
+      el.prodColorsText.addEventListener('input', () => {
+        syncColorDatalist('new-colors-datalist', el.prodColorsText.value);
+      });
+    }
+
+    if (el.editProdColorsText) {
+      el.editProdColorsText.addEventListener('input', () => {
+        syncColorDatalist('edit-colors-datalist', el.editProdColorsText.value);
+      });
+    }
+
     // 7b. Seleção de múltiplas fotos das cores (Cadastro Novo)
     if (el.prodColorPhotos) {
       el.prodColorPhotos.addEventListener('change', async () => {
@@ -808,7 +833,8 @@
             const cleanName = file.name.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ').trim();
             newColorPhotos.push({ name: cleanName, img: dataUrl });
           }
-          renderColorPhotosEditor(el.newColorsList, newColorPhotos);
+          syncColorDatalist('new-colors-datalist', el.prodColorsText ? el.prodColorsText.value : '');
+          renderColorPhotosEditor(el.newColorsList, newColorPhotos, 'new-colors-datalist');
           el.prodColorPhotos.value = '';
           if (el.newColorsDropzoneText) el.newColorsDropzoneText.textContent = 'Clique ou arraste mais fotos das cores aqui';
         } catch (err) {
@@ -948,7 +974,8 @@
             const cleanName = file.name.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ').trim();
             editColorPhotos.push({ name: cleanName, img: dataUrl });
           }
-          renderColorPhotosEditor(el.editColorsList, editColorPhotos);
+          syncColorDatalist('edit-colors-datalist', el.editProdColorsText ? el.editProdColorsText.value : '');
+          renderColorPhotosEditor(el.editColorsList, editColorPhotos, 'edit-colors-datalist');
           el.editColorPhotos.value = '';
           if (el.editColorsDropzoneText) el.editColorsDropzoneText.textContent = 'Clique ou arraste mais fotos das cores aqui';
         } catch (err) {

@@ -737,11 +737,12 @@
         </div>
 
         <div class="form-group">
-          <label class="form-label">Fotos com as cores disponíveis (opcional — pode selecionar várias de uma vez)</label>
+          <label class="form-label">Fotos com as cores disponíveis (coloque em cada foto o mesmo nome da cor acima para trocar a foto ao clicar)</label>
           <div class="file-dropzone" id="new-colors-dropzone" style="padding: 16px;">
             <input type="file" id="prod-color-photos" accept="image/*" multiple>
             <p id="new-colors-dropzone-text">Clique ou arraste 1 ou várias fotos das cores aqui</p>
           </div>
+          <datalist id="new-colors-datalist"></datalist>
           <div class="colors-photos-list" id="new-colors-list"></div>
         </div>
 
@@ -890,11 +891,12 @@
         </div>
 
         <div class="form-group">
-          <label class="form-label">Fotos com as cores disponíveis (opcional — pode adicionar 1 ou várias fotos)</label>
+          <label class="form-label">Fotos com as cores disponíveis (coloque em cada foto o mesmo nome da cor acima para trocar a foto ao clicar)</label>
           <div class="file-dropzone" id="edit-colors-dropzone" style="padding: 16px;">
             <input type="file" id="edit-color-photos" accept="image/*" multiple>
             <p id="edit-colors-dropzone-text">Clique ou arraste 1 ou várias fotos das cores aqui</p>
           </div>
+          <datalist id="edit-colors-datalist"></datalist>
           <div class="colors-photos-list" id="edit-colors-list"></div>
         </div>
 

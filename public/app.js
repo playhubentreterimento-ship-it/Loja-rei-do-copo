@@ -327,9 +327,62 @@
       let activePhotoIdx = 0;
 
       const mainThumb = card.querySelector('.product-thumb');
-      const thumbBtns = card.querySelectorAll('.color-thumb-btn');
+      const thumbBtns = Array.from(card.querySelectorAll('.color-thumb-btn'));
       const sizeChips = card.querySelectorAll('.size-option-chip');
-      const textChips = card.querySelectorAll('.color-text-chip:not(.size-option-chip)');
+      const textChips = Array.from(card.querySelectorAll('.color-text-chip:not(.size-option-chip)'));
+
+      const normColor = (str) => (str || '')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, ' ')
+        .trim();
+
+      function findBestMatch(candidates, getLabel, targetLabel) {
+        const target = normColor(targetLabel);
+        if (!target) return null;
+
+        // 1. Correspondência exata (ignorando acentos e maiúsculas)
+        let exact = candidates.find(item => normColor(getLabel(item)) === target);
+        if (exact) return exact;
+
+        // 2. Correspondência parcial (ex.: nome do arquivo contém o nome da cor)
+        const targetTokens = target.split(' ').filter(Boolean);
+        let best = null;
+        let bestScore = -1;
+
+        candidates.forEach(item => {
+          const cand = normColor(getLabel(item));
+          if (!cand) return;
+          const candTokens = cand.split(' ').filter(Boolean);
+
+          const allTargetInCand = targetTokens.every(t => candTokens.includes(t));
+          const allCandInTarget = candTokens.every(t => targetTokens.includes(t));
+          const contains = cand.includes(target) || target.includes(cand);
+
+          if (allTargetInCand || allCandInTarget || contains) {
+            const shared = targetTokens.filter(t => candTokens.includes(t)).length;
+            const diff = Math.abs(cand.length - target.length);
+            const score = (allTargetInCand ? 100 : 0) + shared * 20 - diff * 0.2;
+            if (score > bestScore) {
+              bestScore = score;
+              best = item;
+            }
+          }
+        });
+
+        return best;
+      }
+
+      function activatePhotoThumb(btn) {
+        if (!btn) return;
+        const idx = thumbBtns.indexOf(btn);
+        thumbBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activePhotoIdx = idx >= 0 ? idx : 0;
+        selectedImg = btn.dataset.img || prod.img;
+        if (mainThumb) mainThumb.src = selectedImg;
+      }
 
       sizeChips.forEach(chip => {
         chip.addEventListener('click', () => {
@@ -339,16 +392,20 @@
         });
       });
 
-      thumbBtns.forEach((btn, idx) => {
+      thumbBtns.forEach((btn) => {
         btn.addEventListener('click', () => {
-          thumbBtns.forEach(b => b.classList.remove('active'));
-          btn.classList.add('active');
-          activePhotoIdx = idx;
-          selectedImg = btn.dataset.img || prod.img;
-          if (mainThumb) mainThumb.src = selectedImg;
-          if (btn.dataset.name) {
-            selectedColor = btn.dataset.name;
-            textChips.forEach(ch => ch.classList.toggle('active', ch.dataset.color.toLowerCase() === selectedColor.toLowerCase()));
+          activatePhotoThumb(btn);
+          const photoName = (btn.dataset.name || '').trim();
+          if (photoName) {
+            selectedColor = photoName;
+            const matchedChip = findBestMatch(textChips, ch => ch.dataset.color, photoName);
+            textChips.forEach(ch => ch.classList.toggle('active', ch === matchedChip));
+            if (matchedChip && matchedChip.dataset.color) {
+              selectedColor = matchedChip.dataset.color;
+            }
+          } else {
+            selectedColor = '';
+            textChips.forEach(ch => ch.classList.remove('active'));
           }
         });
       });
@@ -366,9 +423,15 @@
           textChips.forEach(ch => ch.classList.remove('active'));
           if (isAlready) {
             selectedColor = '';
+            if (thumbBtns[0]) activatePhotoThumb(thumbBtns[0]);
           } else {
             chip.classList.add('active');
             selectedColor = chip.dataset.color || '';
+            const namedThumbs = thumbBtns.filter(b => (b.dataset.name || '').trim().length > 0);
+            const matchedThumb = findBestMatch(namedThumbs, b => b.dataset.name, selectedColor);
+            if (matchedThumb) {
+              activatePhotoThumb(matchedThumb);
+            }
           }
         });
       });

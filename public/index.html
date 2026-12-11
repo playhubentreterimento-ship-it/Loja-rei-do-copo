@@ -6,6 +6,8 @@
   <title>Rei do Copo | Copos, Taças e Squeezes Personalizados</title>
   <meta name="description" content="Copos, taças, squeezes e canecas personalizados de alto padrão. Faça seu orçamento exclusivo via WhatsApp.">
   <link rel="icon" type="image/png" href="img/logo-rei-do-copo.png">
+  <link rel="preload" as="image" href="/video/poster-desktop.jpg" media="(orientation: landscape)">
+  <link rel="preload" as="image" href="/video/poster-mobile.jpg" media="(orientation: portrait)">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -14,84 +16,47 @@
 
   <!-- 1. Menu Fixo -->
   <header class="navbar" role="banner">
-    <a href="#" class="nav-brand" id="nav-brand-name" aria-label="Rei do Copo">
+    <a href="#hero" class="nav-brand" id="nav-brand-name" aria-label="Rei do Copo">
       <img src="img/logo-rei-do-copo.png" alt="Rei do Copo" class="nav-brand-logo">
     </a>
     <nav class="nav-links" aria-label="Navegação principal">
-      <a href="#abertura" class="nav-link">Início</a>
+      <a href="#hero" class="nav-link">Início</a>
       <a href="#catalogo" class="nav-link">Catálogo</a>
       <a href="#modelos" class="nav-link">Linha completa</a>
     </nav>
   </header>
 
   <main id="main-content">
-    <!-- 2. Primeira Dobra: Vídeo de Abertura -->
-    <section class="abertura-section" id="abertura" aria-label="Apresentação Rei do Copo">
-      <h1 class="sr-only">Rei do Copo — Copos, Taças e Squeezes Personalizados</h1>
-      <div class="abertura-inner">
-        <!-- Textos sincronizados com o tempo do vídeo -->
-        <div class="abertura-copy" id="abertura-copy" aria-live="polite">
-          <div class="abertura-step" data-step="0">
-            <h2 class="abertura-title">Tudo começa com a <em>sua</em> marca.</h2>
-            <p class="abertura-desc">Sua arte, suas cores, sua história.</p>
-          </div>
+    <!-- 2. Hero Fullscreen com Vídeo Responsivo (Desktop 16:9 / Mobile 9:16) -->
+    <section class="hero-video-section" id="hero" aria-label="Apresentação Rei do Copo">
+      <div class="hero-media-wrap">
+        <video
+          id="hero-video"
+          class="hero-video-el"
+          autoplay
+          muted
+          playsinline
+          preload="auto"
+          disablepictureinpicture
+          aria-hidden="true"
+          tabindex="-1"
+        ></video>
+        <img
+          id="hero-poster-fallback"
+          class="hero-poster-fallback"
+          src=""
+          alt=""
+          aria-hidden="true"
+          hidden
+        >
+      </div>
 
-          <div class="abertura-step" data-step="1">
-            <h2 class="abertura-title">Infinitas <em>possibilidades.</em></h2>
-            <p class="abertura-desc">Cores, formatos e acabamentos para cada evento.</p>
-          </div>
+      <div class="hero-scrim" aria-hidden="true"></div>
 
-          <div class="abertura-step" data-step="2">
-            <h2 class="abertura-title">E ela vai <em>aonde você não está.</em></h2>
-            <p class="abertura-desc">Quando a festa acaba, o copo continua circulando. Sua marca presente no dia a dia de quem esteve lá.</p>
-            <a href="#catalogo" class="abertura-cta" id="abertura-cta">Escolher meus copos →</a>
-          </div>
-        </div>
-
-        <!-- Vídeo 9:16 centralizado -->
-        <div class="abertura-stage">
-          <video
-            id="abertura-video"
-            class="abertura-video"
-            muted
-            playsinline
-            preload="auto"
-            poster="/video/abertura-poster.webp"
-          >
-            <source src="/video/abertura.mp4" type="video/mp4">
-          </video>
-
-          <!-- Fallback de autoplay bloqueado -->
-          <button
-            type="button"
-            class="abertura-play-btn"
-            id="abertura-play-btn"
-            aria-label="Reproduzir vídeo de apresentação"
-            hidden
-          >
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <polygon points="8,5 19,12 8,19"></polygon>
-            </svg>
-          </button>
-
-          <!-- Botão discreto Rever (visível apenas após o término) -->
-          <button
-            type="button"
-            class="abertura-replay-btn"
-            id="abertura-replay-btn"
-            aria-label="Rever apresentação"
-            hidden
-          >
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
-              <path d="M3 3v5h5"/>
-            </svg>
-            <span>Rever</span>
-          </button>
-        </div>
-
-        <!-- Espaçador espelho no desktop para manter o vídeo exatamente centralizado -->
-        <div class="abertura-spacer" aria-hidden="true"></div>
+      <div class="hero-overlay-content">
+        <h1 class="hero-overlay-title">Seu copo, <em>sua história.</em></h1>
+        <p class="hero-overlay-desc">Copos, taças e squeezes personalizados de alto padrão para eventos e marcas.</p>
+        <a href="#catalogo" class="hero-overlay-cta">Escolher meus copos →</a>
       </div>
     </section>
 

@@ -30,10 +30,8 @@
   const el = {
     navBrandName: document.getElementById('nav-brand-name'),
     footerBrandName: document.getElementById('footer-brand-name'),
-    aberturaSection: document.getElementById('abertura'),
-    aberturaVideo: document.getElementById('abertura-video'),
-    aberturaPlayBtn: document.getElementById('abertura-play-btn'),
-    aberturaReplayBtn: document.getElementById('abertura-replay-btn'),
+    heroVideo: document.getElementById('hero-video'),
+    heroPosterFallback: document.getElementById('hero-poster-fallback'),
     catalogFilters: document.getElementById('catalog-filters'),
     productsGrid: document.getElementById('products-grid'),
     btnOpenCart: document.getElementById('btn-open-cart'),
@@ -49,7 +47,7 @@
   // --- Inicialização ---
   async function init() {
     loadCartFromSession();
-    setupAbertura();
+    setupHeroVideo();
     await loadData();
     renderCatalog();
     setupCartUI();
@@ -97,184 +95,116 @@
     }
   }
 
-  // --- Segunda Dobra: Vídeo de Abertura com Textos Sincronizados ---
-  function setupAbertura() {
-    const section = el.aberturaSection;
-    const video = el.aberturaVideo;
-    if (!section || !video) return;
+  // --- Hero Fullscreen com Vídeo Responsivo (Desktop 16:9 / Mobile 9:16) ---
+  function setupHeroVideo() {
+    const video = el.heroVideo;
+    const posterFallback = el.heroPosterFallback;
+    if (!video) return;
 
-    const playBtn = el.aberturaPlayBtn;
-    const replayBtn = el.aberturaReplayBtn;
-    const steps = Array.from(section.querySelectorAll('.abertura-step'));
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const MEDIA = {
+      mobile: {
+        src: '/video/hero-mobile.mp4',
+        poster: '/video/poster-mobile.jpg'
+      },
+      desktop: {
+        src: '/video/hero-desktop.mp4',
+        poster: '/video/poster-desktop.jpg'
+      }
+    };
 
-    // Garante atributos obrigatórios para iOS
+    const mqPortrait = window.matchMedia('(orientation: portrait)');
+    const mqMobileWidth = window.matchMedia('(max-width: 767px)');
+    const mqReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    function getVariant() {
+      // Retrato (iPhone 390x844, Android 360x800, iPad 768x1024) -> vertical 9:16
+      // Paisagem (1920x1080, 1366x768, 1024x768, mobile deitado) -> horizontal 16:9
+      return mqPortrait.matches ? 'mobile' : 'desktop';
+    }
+
+    // Garante atributos obrigatórios (iOS, sem loop, sem controls, sem PiP)
     video.muted = true;
     video.setAttribute('muted', '');
     video.playsInline = true;
     video.setAttribute('playsinline', '');
+    video.disablePictureInPicture = true;
+    video.setAttribute('disablepictureinpicture', '');
     video.loop = false;
     video.removeAttribute('loop');
     video.removeAttribute('controls');
 
-    let currentStep = -1;
+    let activeVariant = null;
 
-    function setActiveStep(stepIdx) {
-      if (stepIdx === currentStep) return;
-      currentStep = stepIdx;
-      steps.forEach((stepEl, idx) => {
-        stepEl.classList.toggle('is-active', idx === stepIdx);
-      });
-    }
-
-    function syncCopyToTime(t) {
-      if (t < 1.8) {
-        setActiveStep(0);
-      } else if (t < 3.8) {
-        setActiveStep(1);
-      } else {
-        setActiveStep(2);
-      }
-    }
-
-    // prefers-reduced-motion: não toca o vídeo; exibe poster + texto final com CTA
-    if (reducedMotion) {
+    function showPosterOnly(variant) {
+      const asset = MEDIA[variant];
+      video.poster = asset.poster;
       video.pause();
-      if (playBtn) playBtn.hidden = true;
-      if (replayBtn) replayBtn.hidden = true;
-      setActiveStep(2);
-      return;
-    }
-
-    let hasStarted = false;
-    let hasEnded = false;
-    let isPlaying = false;
-    let pausedByTabHidden = false;
-    let vfcId = null;
-
-    function cancelFrameSync() {
-      if (vfcId !== null && typeof video.cancelVideoFrameCallback === 'function') {
-        video.cancelVideoFrameCallback(vfcId);
+      if (posterFallback) {
+        posterFallback.src = asset.poster;
+        posterFallback.hidden = false;
       }
-      vfcId = null;
     }
 
-    function startFrameSync() {
-      if (typeof video.requestVideoFrameCallback !== 'function') return;
-      cancelFrameSync();
-      const tick = (_now, metadata) => {
-        const t = metadata && typeof metadata.mediaTime === 'number'
-          ? metadata.mediaTime
-          : video.currentTime;
-        syncCopyToTime(t);
-        if (!video.paused && !video.ended) {
-          vfcId = video.requestVideoFrameCallback(tick);
-        } else {
-          vfcId = null;
-        }
-      };
-      vfcId = video.requestVideoFrameCallback(tick);
-    }
+    function applyVariant(variant, forceRestart) {
+      if (!forceRestart && activeVariant === variant) return;
+      activeVariant = variant;
+      const asset = MEDIA[variant];
 
-    function playFromStart() {
-      hasStarted = true;
-      hasEnded = false;
-      pausedByTabHidden = false;
-      if (replayBtn) replayBtn.hidden = true;
-      if (playBtn) playBtn.hidden = true;
+      // Acessibilidade: prefers-reduced-motion exibe apenas o poster, sem tocar/baixar o vídeo
+      if (mqReducedMotion.matches) {
+        video.removeAttribute('src');
+        showPosterOnly(variant);
+        return;
+      }
 
-      try {
-        video.currentTime = 0;
-      } catch (e) {}
+      if (posterFallback) {
+        posterFallback.src = asset.poster;
+        posterFallback.hidden = true;
+      }
 
+      video.poster = asset.poster;
+      video.src = asset.src;
       video.muted = true;
-      syncCopyToTime(0);
+      video.load();
 
       const playPromise = video.play();
       if (playPromise && typeof playPromise.then === 'function') {
-        playPromise.then(() => {
-          isPlaying = true;
-          if (playBtn) playBtn.hidden = true;
-          startFrameSync();
-        }).catch(() => {
-          // Fallback quando autoplay é bloqueado (ex.: modo economia de bateria no iPhone)
-          isPlaying = false;
-          hasStarted = false;
-          cancelFrameSync();
-          setActiveStep(-1);
-          if (playBtn) playBtn.hidden = false;
+        playPromise.catch(() => {
+          // Autoplay bloqueado: mostra o poster do quadro final, sem botão de play
+          showPosterOnly(variant);
         });
-      } else {
-        isPlaying = true;
-        startFrameSync();
       }
     }
 
-    video.addEventListener('timeupdate', () => {
-      if (hasStarted && !hasEnded) {
-        syncCopyToTime(video.currentTime);
-      }
-    });
-
+    // Ao terminar, permanece fixo no último quadro (sem loop, sem reiniciar)
     video.addEventListener('ended', () => {
-      isPlaying = false;
-      hasEnded = true;
-      pausedByTabHidden = false;
-      cancelFrameSync();
-      setActiveStep(2);
-      if (replayBtn) replayBtn.hidden = false;
+      video.pause();
     });
 
-    if (playBtn) {
-      playBtn.addEventListener('click', () => {
-        playFromStart();
-      });
-    }
+    // Seleção inicial ANTES de carregar qualquer mídia
+    applyVariant(getVariant(), true);
 
-    if (replayBtn) {
-      replayBtn.addEventListener('click', () => {
-        playFromStart();
-      });
-    }
-
-    // Pausa se a aba ficar inativa e retoma apenas se ainda estava no meio da reprodução
-    document.addEventListener('visibilitychange', () => {
-      if (document.hidden) {
-        if (isPlaying && !video.paused && !hasEnded) {
-          pausedByTabHidden = true;
-          isPlaying = false;
-          cancelFrameSync();
-          video.pause();
-        }
-      } else {
-        if (pausedByTabHidden && hasStarted && !hasEnded) {
-          pausedByTabHidden = false;
-          const p = video.play();
-          if (p && typeof p.then === 'function') {
-            p.then(() => {
-              isPlaying = true;
-              startFrameSync();
-            }).catch(() => {});
-          } else {
-            isPlaying = true;
-            startFrameSync();
-          }
-        }
+    // Troca de fonte ao cruzar breakpoint (rotação ou resize) e reinicia uma vez
+    const onMediaChange = () => {
+      const next = getVariant();
+      if (next !== activeVariant) {
+        applyVariant(next, true);
       }
-    });
+    };
 
-    // Inicia automaticamente UMA vez quando 60% da seção estiver visível
-    if ('IntersectionObserver' in window) {
-      const observer = new IntersectionObserver((entries) => {
-        const entry = entries[0];
-        if (!entry) return;
-        if (entry.isIntersecting && entry.intersectionRatio >= 0.6 && !hasStarted && !hasEnded) {
-          playFromStart();
-        }
-      }, { threshold: [0.6] });
-      observer.observe(section);
-    } else {
-      playFromStart();
+    if (typeof mqPortrait.addEventListener === 'function') {
+      mqPortrait.addEventListener('change', onMediaChange);
+      mqMobileWidth.addEventListener('change', onMediaChange);
+    } else if (typeof mqPortrait.addListener === 'function') {
+      mqPortrait.addListener(onMediaChange);
+      mqMobileWidth.addListener(onMediaChange);
+    }
+
+    const onReducedMotionChange = () => {
+      applyVariant(getVariant(), true);
+    };
+    if (typeof mqReducedMotion.addEventListener === 'function') {
+      mqReducedMotion.addEventListener('change', onReducedMotionChange);
     }
   }
 

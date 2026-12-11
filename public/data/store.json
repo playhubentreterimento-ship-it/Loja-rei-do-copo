@@ -3,83 +3,6 @@
  "whatsapp": "5567991475313",
  "products": [
   {
-   "id": "p10",
-   "name": "CopoTwister 480ml",
-   "cat": "Copos",
-   "desc": "Capacidade: 480ml\nPeso unitário: 50g\nLargura base: 5,9cm\nLargura boca: 7,6cm\nAltura: 11,5cm",
-   "feat": true,
-   "img": "img/products/u1797013680867-gahl.webp",
-   "colorOptions": [
-    "AMARELO NEON",
-    "AZUL LEITOSO",
-    "AZUL NEON",
-    "CRISTAL",
-    "FUMÊ",
-    "LARANJA NEON",
-    "PINK NEON",
-    "ROSA BEBÊ TRANSLÚCIDO",
-    "ROXO TRANSLÚCIDO",
-    "RUBI TRANSLÚCIDO",
-    "TIFFANY TRANSLÚCIDO",
-    "VERDE BANDEIRA",
-    "VERDE NEON"
-   ],
-   "colors": [
-    {
-     "name": "AMARELO NEON 13",
-     "img": "img/products/u1797013682668-qtco.webp"
-    },
-    {
-     "name": "AZUL NEON 19",
-     "img": "img/products/u1797013684253-gupt.webp"
-    },
-    {
-     "name": "CRISTAL 21",
-     "img": "img/products/u1797013686144-uouu.webp"
-    },
-    {
-     "name": "FUME 11",
-     "img": "img/products/u1797013687898-4fso.webp"
-    },
-    {
-     "name": "LARANJA NEON 15",
-     "img": "img/products/u1797013689626-e75z.webp"
-    },
-    {
-     "name": "PINK NEON 19",
-     "img": "img/products/u1797013691290-x8q3.webp"
-    },
-    {
-     "name": "ROSA BEBE TRANSLUCIDO 10",
-     "img": "img/products/u1797013693210-llna.webp"
-    },
-    {
-     "name": "ROXO NEON 12",
-     "img": "img/products/u1797013695056-qvpx.webp"
-    },
-    {
-     "name": "RUBI 19",
-     "img": "img/products/u1797013696911-qxz9.webp"
-    },
-    {
-     "name": "TIFFANY TRANSLUCIDO 16 (1)",
-     "img": "img/products/u1797013698607-sck7.webp"
-    },
-    {
-     "name": "VERDE BANDEIRA 13",
-     "img": "img/products/u1797013700441-cys4.webp"
-    },
-    {
-     "name": "VERDE NEON 16",
-     "img": "img/products/u1797013702290-1aq7.webp"
-    },
-    {
-     "name": "TIFFANY TRANSLUCIDO 16",
-     "img": "img/products/u1797013704480-yntx.webp"
-    }
-   ]
-  },
-  {
    "id": "p01",
    "name": "Copo Long Drink",
    "cat": "Copos",
@@ -155,6 +78,83 @@
     {
      "name": "AZUL NEON 3",
      "img": "data:image/webp;base64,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"
+    }
+   ]
+  },
+  {
+   "id": "p10",
+   "name": "CopoTwister 480ml",
+   "cat": "Copos",
+   "desc": "Capacidade: 480ml\nPeso unitário: 50g\nLargura base: 5,9cm\nLargura boca: 7,6cm\nAltura: 11,5cm",
+   "feat": true,
+   "img": "img/products/u1797013680867-gahl.webp",
+   "colorOptions": [
+    "AMARELO NEON",
+    "AZUL LEITOSO",
+    "AZUL NEON",
+    "CRISTAL",
+    "FUMÊ",
+    "LARANJA NEON",
+    "PINK NEON",
+    "ROSA BEBÊ TRANSLÚCIDO",
+    "ROXO TRANSLÚCIDO",
+    "RUBI TRANSLÚCIDO",
+    "TIFFANY TRANSLÚCIDO",
+    "VERDE BANDEIRA",
+    "VERDE NEON"
+   ],
+   "colors": [
+    {
+     "name": "AMARELO NEON 13",
+     "img": "img/products/u1797013682668-qtco.webp"
+    },
+    {
+     "name": "AZUL NEON 19",
+     "img": "img/products/u1797013684253-gupt.webp"
+    },
+    {
+     "name": "CRISTAL 21",
+     "img": "img/products/u1797013686144-uouu.webp"
+    },
+    {
+     "name": "FUME 11",
+     "img": "img/products/u1797013687898-4fso.webp"
+    },
+    {
+     "name": "LARANJA NEON 15",
+     "img": "img/products/u1797013689626-e75z.webp"
+    },
+    {
+     "name": "PINK NEON 19",
+     "img": "img/products/u1797013691290-x8q3.webp"
+    },
+    {
+     "name": "ROSA BEBE TRANSLUCIDO 10",
+     "img": "img/products/u1797013693210-llna.webp"
+    },
+    {
+     "name": "ROXO NEON 12",
+     "img": "img/products/u1797013695056-qvpx.webp"
+    },
+    {
+     "name": "RUBI 19",
+     "img": "img/products/u1797013696911-qxz9.webp"
+    },
+    {
+     "name": "TIFFANY TRANSLUCIDO 16 (1)",
+     "img": "img/products/u1797013698607-sck7.webp"
+    },
+    {
+     "name": "VERDE BANDEIRA 13",
+     "img": "img/products/u1797013700441-cys4.webp"
+    },
+    {
+     "name": "VERDE NEON 16",
+     "img": "img/products/u1797013702290-1aq7.webp"
+    },
+    {
+     "name": "TIFFANY TRANSLUCIDO 16",
+     "img": "img/products/u1797013704480-yntx.webp"
     }
    ]
   },
@@ -277,74 +277,6 @@
    ]
   },
   {
-   "id": "p04",
-   "name": "Caneca",
-   "cat": "Canecas",
-   "desc": "Caneca com nomes ou frase em impressão.",
-   "feat": true,
-   "img": "img/products/u1797012050462-ojuh.webp",
-   "modelo": "caneca",
-   "colorOptions": [
-    "AMARELO BANDEIRA",
-    "AZUL NEON",
-    "BRANCO",
-    "CRISTAL",
-    "LARANJA NEON",
-    "PINK LEITOSO",
-    "PINK NEON",
-    "PRETO",
-    "RUBI TRANSLÚCIDO",
-    "TIFFANY LEITOSO",
-    "VERDE NEON"
-   ],
-   "colors": [
-    {
-     "name": "AMARELO LEITOSO",
-     "img": "img/products/u1797012052499-06ai.webp"
-    },
-    {
-     "name": "VERDE NEON 5",
-     "img": "img/products/u1797012054888-vwc7.webp"
-    },
-    {
-     "name": "TIFFANY LEITOSO 2",
-     "img": "img/products/u1797012056620-13bp.webp"
-    },
-    {
-     "name": "RUBI 5",
-     "img": "img/products/u1797012059072-xnm6.webp"
-    },
-    {
-     "name": "ROSA BEBE LEITOSO 1",
-     "img": "img/products/u1797012061056-pqwj.webp"
-    },
-    {
-     "name": "PRETO 7",
-     "img": "img/products/u1797012063228-61nw.webp"
-    },
-    {
-     "name": "LARANJA NEON 6",
-     "img": "img/products/u1797012065061-aoy0.webp"
-    },
-    {
-     "name": "CRISTAL 7",
-     "img": "img/products/u1797012066969-str4.webp"
-    },
-    {
-     "name": "BRANCO 7",
-     "img": "img/products/u1797012068859-abfz.webp"
-    },
-    {
-     "name": "AZUL NEON 8 (1)",
-     "img": "img/products/u1797012070839-ug1b.webp"
-    },
-    {
-     "name": "PINK NEON 8",
-     "img": "img/products/u1797012072851-gj2p.webp"
-    }
-   ]
-  },
-  {
    "id": "p05",
    "name": "Taça Gin Degradê",
    "cat": "Taças",
@@ -414,6 +346,74 @@
     {
      "name": "GIN LINHA HAPPY DEGRADE PINK",
      "img": "img/products/u1797012779887-57nz.webp"
+    }
+   ]
+  },
+  {
+   "id": "p04",
+   "name": "Caneca",
+   "cat": "Canecas",
+   "desc": "Caneca com nomes ou frase em impressão.",
+   "feat": true,
+   "img": "img/products/u1797012050462-ojuh.webp",
+   "modelo": "caneca",
+   "colorOptions": [
+    "AMARELO BANDEIRA",
+    "AZUL NEON",
+    "BRANCO",
+    "CRISTAL",
+    "LARANJA NEON",
+    "PINK LEITOSO",
+    "PINK NEON",
+    "PRETO",
+    "RUBI TRANSLÚCIDO",
+    "TIFFANY LEITOSO",
+    "VERDE NEON"
+   ],
+   "colors": [
+    {
+     "name": "AMARELO LEITOSO",
+     "img": "img/products/u1797012052499-06ai.webp"
+    },
+    {
+     "name": "VERDE NEON 5",
+     "img": "img/products/u1797012054888-vwc7.webp"
+    },
+    {
+     "name": "TIFFANY LEITOSO 2",
+     "img": "img/products/u1797012056620-13bp.webp"
+    },
+    {
+     "name": "RUBI 5",
+     "img": "img/products/u1797012059072-xnm6.webp"
+    },
+    {
+     "name": "ROSA BEBE LEITOSO 1",
+     "img": "img/products/u1797012061056-pqwj.webp"
+    },
+    {
+     "name": "PRETO 7",
+     "img": "img/products/u1797012063228-61nw.webp"
+    },
+    {
+     "name": "LARANJA NEON 6",
+     "img": "img/products/u1797012065061-aoy0.webp"
+    },
+    {
+     "name": "CRISTAL 7",
+     "img": "img/products/u1797012066969-str4.webp"
+    },
+    {
+     "name": "BRANCO 7",
+     "img": "img/products/u1797012068859-abfz.webp"
+    },
+    {
+     "name": "AZUL NEON 8 (1)",
+     "img": "img/products/u1797012070839-ug1b.webp"
+    },
+    {
+     "name": "PINK NEON 8",
+     "img": "img/products/u1797012072851-gj2p.webp"
     }
    ]
   },

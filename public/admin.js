@@ -11,6 +11,8 @@
   let currentStore = null;
   let optimizedImageDataUrl = null;
   let draggedIndex = null;
+  let editingIndex = null;
+  let editOptimizedImageDataUrl = null;
 
   const el = {
     loginModal: document.getElementById('login-modal'),
@@ -51,6 +53,21 @@
     tableProductsBody: document.getElementById('table-products-body'),
     btnExportStore: document.getElementById('btn-export-store'),
     staticModeBanner: document.getElementById('static-mode-banner'),
+
+    editModal: document.getElementById('edit-modal'),
+    formEditProduct: document.getElementById('form-edit-product'),
+    editProdName: document.getElementById('edit-prod-name'),
+    editProdCat: document.getElementById('edit-prod-cat'),
+    editProdId: document.getElementById('edit-prod-id'),
+    editProdModelo: document.getElementById('edit-prod-modelo'),
+    editProdDesc: document.getElementById('edit-prod-desc'),
+    editProdPhoto: document.getElementById('edit-prod-photo'),
+    editPreviewImg: document.getElementById('edit-preview-img'),
+    editDropzoneText: document.getElementById('edit-dropzone-text'),
+    editProdFeat: document.getElementById('edit-prod-feat'),
+    btnSaveEdit: document.getElementById('btn-save-edit'),
+    btnCloseEdit: document.getElementById('btn-close-edit'),
+    btnCancelEdit: document.getElementById('btn-cancel-edit'),
 
     formChangePass: document.getElementById('form-change-pass'),
     newPassField: document.getElementById('new-pass-field'),
@@ -268,7 +285,10 @@
           </button>
         </td>
         <td>
-          <button type="button" class="btn-delete" title="Excluir produto">Excluir</button>
+          <div class="table-actions">
+            <button type="button" class="btn-edit" title="Editar produto">Editar</button>
+            <button type="button" class="btn-delete" title="Excluir produto">Excluir</button>
+          </div>
         </td>
       `;
 
@@ -337,6 +357,9 @@
         populateUI();
       });
 
+      const btnEdit = tr.querySelector('.btn-edit');
+      btnEdit.addEventListener('click', () => openEditModal(index));
+
       const btnDelete = tr.querySelector('.btn-delete');
       btnDelete.addEventListener('click', async () => {
         const ok = confirm(`Deseja realmente excluir o produto "${prod.name}" (${prod.id})?`);
@@ -349,6 +372,36 @@
 
       el.tableProductsBody.appendChild(tr);
     });
+  }
+
+  function openEditModal(index) {
+    if (!currentStore || !currentStore.products[index] || !el.editModal) return;
+    const prod = currentStore.products[index];
+    editingIndex = index;
+    editOptimizedImageDataUrl = null;
+
+    if (el.editProdName) el.editProdName.value = prod.name || '';
+    if (el.editProdCat) el.editProdCat.value = prod.cat || '';
+    if (el.editProdId) el.editProdId.value = prod.id || '';
+    if (el.editProdModelo) el.editProdModelo.value = prod.modelo || '';
+    if (el.editProdDesc) el.editProdDesc.value = prod.desc || '';
+    if (el.editProdFeat) el.editProdFeat.checked = !!prod.feat;
+    if (el.editPreviewImg) {
+      el.editPreviewImg.src = prod.img || '';
+      el.editPreviewImg.alt = prod.name || 'Prévia do produto';
+    }
+    if (el.editProdPhoto) el.editProdPhoto.value = '';
+    if (el.editDropzoneText) el.editDropzoneText.textContent = 'Clique ou arraste uma nova foto aqui';
+
+    el.editModal.hidden = false;
+    if (el.editProdName) el.editProdName.focus();
+  }
+
+  function closeEditModal() {
+    editingIndex = null;
+    editOptimizedImageDataUrl = null;
+    if (el.editModal) el.editModal.hidden = true;
+    if (el.formEditProduct) el.formEditProduct.reset();
   }
 
   // --- Salvar Dados no Servidor ---
@@ -636,7 +689,7 @@
         try {
           if (el.btnSaveProd) el.btnSaveProd.disabled = true;
 
-          let photoPath = 'img/products/p01.webp';
+          let photoPath = optimizedImageDataUrl;
           try {
             const upRes = await fetch('/api/upload', {
               method: 'POST',
@@ -648,11 +701,13 @@
             });
 
             if (upRes.ok) {
-              const resData = await upRes.json();
-              photoPath = resData.path;
+              const resData = await upRes.json().catch(() => null);
+              if (resData && resData.path) {
+                photoPath = resData.path;
+              }
             }
           } catch (e) {
-            // Em ambiente estático puro, usa a imagem codificada ou placeholder
+            // Em ambiente estático puro, mantém a imagem otimizada em Data URL
             photoPath = optimizedImageDataUrl;
           }
 
@@ -693,6 +748,130 @@
           showMessage('error', 'Erro ao cadastrar produto: ' + err.message);
         } finally {
           if (el.btnSaveProd) el.btnSaveProd.disabled = false;
+        }
+      });
+    }
+
+    // 9. Modal de Edição de Produto (foto e dados)
+    if (el.btnCloseEdit) el.btnCloseEdit.addEventListener('click', closeEditModal);
+    if (el.btnCancelEdit) el.btnCancelEdit.addEventListener('click', closeEditModal);
+    if (el.editModal) {
+      el.editModal.addEventListener('click', e => {
+        if (e.target === el.editModal) closeEditModal();
+      });
+    }
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && el.editModal && !el.editModal.hidden) {
+        closeEditModal();
+      }
+    });
+
+    if (el.editProdPhoto) {
+      el.editProdPhoto.addEventListener('change', async () => {
+        const file = el.editProdPhoto.files[0];
+        if (!file) {
+          editOptimizedImageDataUrl = null;
+          if (currentStore && editingIndex !== null && currentStore.products[editingIndex] && el.editPreviewImg) {
+            el.editPreviewImg.src = currentStore.products[editingIndex].img || '';
+          }
+          if (el.editDropzoneText) el.editDropzoneText.textContent = 'Clique ou arraste uma nova foto aqui';
+          return;
+        }
+
+        try {
+          if (el.editDropzoneText) el.editDropzoneText.textContent = 'Otimizando imagem…';
+          editOptimizedImageDataUrl = await resizeImageToWebP(file);
+          if (el.editPreviewImg) el.editPreviewImg.src = editOptimizedImageDataUrl;
+          if (el.editDropzoneText) el.editDropzoneText.textContent = file.name + ' (pronta para salvar)';
+        } catch (err) {
+          alert('Erro ao processar imagem: ' + err.message);
+          editOptimizedImageDataUrl = null;
+        }
+      });
+    }
+
+    if (el.formEditProduct) {
+      el.formEditProduct.addEventListener('submit', async e => {
+        e.preventDefault();
+        if (!currentStore || editingIndex === null || !currentStore.products[editingIndex]) return;
+
+        const key = getSessionKey();
+        if (!key) {
+          closeEditModal();
+          showLogin();
+          return;
+        }
+
+        const newId = el.editProdId.value.trim();
+        if (!newId) {
+          alert('Informe um código para o produto.');
+          return;
+        }
+
+        const duplicate = currentStore.products.some((p, idx) => idx !== editingIndex && p.id === newId);
+        if (duplicate) {
+          alert(`Já existe outro produto com o código "${newId}". Escolha outro código.`);
+          return;
+        }
+
+        try {
+          if (el.btnSaveEdit) el.btnSaveEdit.disabled = true;
+
+          const prod = currentStore.products[editingIndex];
+          let nextImg = prod.img;
+
+          if (editOptimizedImageDataUrl) {
+            try {
+              const upRes = await fetch('/api/upload', {
+                method: 'POST',
+                headers: {
+                  'Content-Type': 'application/json',
+                  'x-admin-key': key
+                },
+                body: JSON.stringify({ data: editOptimizedImageDataUrl })
+              });
+              if (upRes.ok) {
+                const resData = await upRes.json().catch(() => null);
+                if (resData && resData.path) {
+                  nextImg = resData.path;
+                } else {
+                  nextImg = editOptimizedImageDataUrl;
+                }
+              } else {
+                nextImg = editOptimizedImageDataUrl;
+              }
+            } catch (err) {
+              nextImg = editOptimizedImageDataUrl;
+            }
+          }
+
+          const updated = {
+            ...prod,
+            id: newId,
+            name: el.editProdName.value.trim(),
+            cat: el.editProdCat.value.trim(),
+            desc: el.editProdDesc.value.trim(),
+            feat: !!el.editProdFeat.checked,
+            img: nextImg
+          };
+
+          const modeloVal = el.editProdModelo ? el.editProdModelo.value.trim() : '';
+          if (modeloVal) {
+            updated.modelo = modeloVal;
+          } else {
+            delete updated.modelo;
+          }
+
+          currentStore.products[editingIndex] = updated;
+          const saved = await saveStore(currentStore, `Produto "${updated.name}" atualizado com sucesso!`);
+          if (saved) {
+            closeEditModal();
+            populateUI();
+          }
+        } catch (err) {
+          showMessage('error', 'Erro ao atualizar produto: ' + err.message);
+        } finally {
+          if (el.btnSaveEdit) el.btnSaveEdit.disabled = false;
         }
       });
     }

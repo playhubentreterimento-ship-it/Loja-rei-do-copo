@@ -195,6 +195,29 @@
       color: #D99B00;
     }
 
+    .table-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+
+    .btn-edit {
+      color: var(--ink);
+      background: #FFFFFF;
+      padding: 6px 12px;
+      border-radius: var(--radius-btn);
+      border: 1.5px solid var(--ink);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .btn-edit:hover {
+      background: var(--paper-2);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
     .btn-delete {
       color: #B8292F;
       background: #FFF5F5;
@@ -208,6 +231,98 @@
     .btn-delete:hover {
       background: #FDE2E2;
       border-color: #B8292F;
+    }
+
+    /* Modal de Edição de Produto */
+    .edit-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(23, 21, 28, 0.62);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow-y: auto;
+    }
+
+    .edit-modal[hidden] {
+      display: none !important;
+    }
+
+    .edit-modal-box {
+      width: 100%;
+      max-width: 640px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--card);
+      border: 2px solid var(--ink);
+      border-radius: var(--radius-card);
+      padding: 28px;
+      box-shadow: var(--print-shadow-lg);
+      position: relative;
+    }
+
+    .edit-modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+      border-bottom: 1.5px solid var(--line);
+    }
+
+    .edit-modal-close {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1.5px solid var(--ink);
+      background: #FFFFFF;
+      color: var(--ink);
+      font-size: 1.1rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .edit-modal-close:hover {
+      background: var(--paper-2);
+    }
+
+    .edit-photo-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .edit-current-photo {
+      width: 96px;
+      height: 96px;
+      border-radius: 12px;
+      object-fit: cover;
+      background: #0b0e13;
+      border: 1.5px solid var(--ink);
+      flex: none;
+    }
+
+    .edit-photo-row .file-dropzone {
+      flex: 1;
+      min-width: 200px;
+      padding: 18px;
+    }
+
+    .edit-modal-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 12px;
+      margin-top: 20px;
+      flex-wrap: wrap;
     }
 
     /* Controles de ordenação de produtos */
@@ -621,6 +736,75 @@
         </button>
       </form>
     </section>
+  </div>
+
+  <!-- Modal de Edição de Produto -->
+  <div class="edit-modal" id="edit-modal" role="dialog" aria-modal="true" aria-labelledby="edit-modal-title" hidden>
+    <div class="edit-modal-box">
+      <div class="edit-modal-header">
+        <h2 class="admin-box-title" id="edit-modal-title" style="margin: 0;">Editar Produto</h2>
+        <button type="button" class="edit-modal-close" id="btn-close-edit" aria-label="Fechar edição">✕</button>
+      </div>
+
+      <form id="form-edit-product">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="edit-prod-name" class="form-label">Nome do Produto</label>
+            <input type="text" id="edit-prod-name" class="form-input" required>
+          </div>
+          <div class="form-group">
+            <label for="edit-prod-cat" class="form-label">Categoria</label>
+            <input type="text" id="edit-prod-cat" list="cats-list" class="form-input" required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="edit-prod-id" class="form-label">Código do Produto</label>
+            <input type="text" id="edit-prod-id" class="form-input" required>
+          </div>
+          <div class="form-group">
+            <label for="edit-prod-modelo" class="form-label">Ficha de Cores/Medidas (opcional)</label>
+            <input type="text" id="edit-prod-modelo" list="modelos-list" class="form-input" placeholder="Ex: long-drink, vinho, caneca, gin...">
+            <datalist id="modelos-list">
+              <option value="long-drink"></option>
+              <option value="vinho"></option>
+              <option value="caneca"></option>
+              <option value="gin"></option>
+              <option value="gin-degrade"></option>
+              <option value="espumante"></option>
+              <option value="twister-degrade"></option>
+            </datalist>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="edit-prod-desc" class="form-label">Descrição</label>
+          <textarea id="edit-prod-desc" class="form-textarea" required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Foto do Produto (deixe em branco para manter a foto atual)</label>
+          <div class="edit-photo-row">
+            <img id="edit-preview-img" class="edit-current-photo" alt="Prévia do produto">
+            <div class="file-dropzone" id="edit-dropzone">
+              <input type="file" id="edit-prod-photo" accept="image/*">
+              <p id="edit-dropzone-text">Clique ou arraste uma nova foto aqui</p>
+            </div>
+          </div>
+        </div>
+
+        <label class="checkbox-group">
+          <input type="checkbox" id="edit-prod-feat">
+          <span>Produto em destaque (★)</span>
+        </label>
+
+        <div class="edit-modal-actions">
+          <button type="button" class="btn-secondary" id="btn-cancel-edit">Cancelar</button>
+          <button type="submit" class="btn-primary" id="btn-save-edit">Salvar alterações</button>
+        </div>
+      </form>
+    </div>
   </div>
 
   <script src="/admin.js"></script>

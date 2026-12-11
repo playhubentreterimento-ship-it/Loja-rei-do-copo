@@ -1257,6 +1257,93 @@
      "img": "img/products/u1797022420366-i7x7.webp"
     }
    ]
+  },
+  {
+   "id": "p21",
+   "name": "Copo Tulipa 300ml",
+   "cat": "Copos",
+   "desc": "Capacidade: 300ml\nPeso unitário: 61g\nLargura base: 5,4cm\nLargura boca: 6,9cm\nAltura: 14,2cm",
+   "feat": false,
+   "img": "img/products/u1797022704243-wc7n.webp",
+   "colorOptions": [
+    "AMARELO NEON",
+    "AZUL NEON",
+    "BRANCO",
+    "CRISTAL",
+    "FUMÊ",
+    "LARANJA NEON",
+    "PINK LEITOSO",
+    "PINK NEON",
+    "PRETO",
+    "ROSA BEBÊ TRANSLÚCIDO",
+    "ROXO TRANSLÚCIDO",
+    "RUBI TRANSLÚCIDO",
+    "TIFFANY TRANSLÚCIDO",
+    "VERDE BANDEIRA",
+    "VERDE NEON"
+   ],
+   "colors": [
+    {
+     "name": "AMARELO NEON 12",
+     "img": "img/products/u1797022705931-36sv.webp"
+    },
+    {
+     "name": "AZUL NEON 18",
+     "img": "img/products/u1797022707806-2u58.webp"
+    },
+    {
+     "name": "BRANCO 19",
+     "img": "img/products/u1797022709302-e7vv.webp"
+    },
+    {
+     "name": "CRISTAL 19",
+     "img": "img/products/u1797022711050-ewk5.webp"
+    },
+    {
+     "name": "FUME 10",
+     "img": "img/products/u1797022712556-c405.webp"
+    },
+    {
+     "name": "LARANJA NEON 14",
+     "img": "img/products/u1797022714604-d10p.webp"
+    },
+    {
+     "name": "PINK NEON 18",
+     "img": "img/products/u1797022716552-etj1.webp"
+    },
+    {
+     "name": "PRETO 20",
+     "img": "img/products/u1797022718456-u1l3.webp"
+    },
+    {
+     "name": "ROSA BEBE TRANSLUCIDO 9",
+     "img": "img/products/u1797022720131-trhz.webp"
+    },
+    {
+     "name": "ROXO NEON 11",
+     "img": "img/products/u1797022722045-geh2.webp"
+    },
+    {
+     "name": "RUBI 18",
+     "img": "img/products/u1797022723846-jisx.webp"
+    },
+    {
+     "name": "TIFFANY TRANSLUCIDO 15",
+     "img": "img/products/u1797022725541-59j8.webp"
+    },
+    {
+     "name": "VERDE BANDEIRA 12",
+     "img": "img/products/u1797022727368-59m4.webp"
+    },
+    {
+     "name": "VERDE NEON 15",
+     "img": "img/products/u1797022729147-6vxg.webp"
+    },
+    {
+     "name": "CRISTAL 20",
+     "img": "img/products/u1797022731055-tjia.webp"
+    }
+   ]
   }
  ]
 }

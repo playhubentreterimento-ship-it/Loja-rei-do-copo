@@ -203,7 +203,7 @@
    "id": "p04",
    "name": "Caneca",
    "cat": "Canecas",
-   "desc": "Caneca preta emborrachada com nomes ou frase em impressão branca.",
+   "desc": "Caneca com nomes ou frase em impressão.",
    "feat": true,
    "img": "img/products/u1797012050462-ojuh.webp",
    "modelo": "caneca",

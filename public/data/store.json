@@ -384,15 +384,6 @@
    "modelo": "long-drink"
   },
   {
-   "id": "p17",
-   "name": "Copo Long Fit Rubi",
-   "cat": "Copos",
-   "desc": "Copo long fit translúcido na cor rubi para eventos marcantes.",
-   "feat": true,
-   "img": "img/products/p17.webp",
-   "modelo": "long-drink"
-  },
-  {
    "id": "p14",
    "name": "Acqua Bio 475ml Tampa Adventure",
    "cat": "Squeezes",

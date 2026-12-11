@@ -13,6 +13,7 @@
   let draggedIndex = null;
   let editingIndex = null;
   let editOptimizedImageDataUrl = null;
+  const recentUploads = {};
 
   const el = {
     loginModal: document.getElementById('login-modal'),
@@ -275,7 +276,7 @@
             <button type="button" class="btn-move btn-move-down" ${index === total - 1 ? 'disabled' : ''} title="Descer 1 posição" aria-label="Descer">↓</button>
           </div>
         </td>
-        <td><img src="${prod.img}" alt="${escapeHtml(prod.name)}" class="table-thumb"></td>
+        <td><img src="${recentUploads[prod.img] || prod.img}" alt="${escapeHtml(prod.name)}" class="table-thumb"></td>
         <td><strong>${escapeHtml(prod.name)}</strong></td>
         <td>${escapeHtml(prod.cat || '—')}</td>
         <td><code>${escapeHtml(prod.id)}</code></td>
@@ -387,7 +388,7 @@
     if (el.editProdDesc) el.editProdDesc.value = prod.desc || '';
     if (el.editProdFeat) el.editProdFeat.checked = !!prod.feat;
     if (el.editPreviewImg) {
-      el.editPreviewImg.src = prod.img || '';
+      el.editPreviewImg.src = recentUploads[prod.img] || prod.img || '';
       el.editPreviewImg.alt = prod.name || 'Prévia do produto';
     }
     if (el.editProdPhoto) el.editProdPhoto.value = '';
@@ -438,6 +439,9 @@
 
       if (!res.ok) {
         const errJson = await res.json().catch(() => ({}));
+        if (errJson && errJson.notConfigured) {
+          throw new Error('NOT_CONFIGURED');
+        }
         throw new Error(errJson.erro || 'Falha ao salvar dados.');
       }
 
@@ -446,13 +450,25 @@
         throw new Error('Ambiente estático');
       }
 
+      // Publicado no servidor/GitHub com sucesso: limpa cache local antigo
+      try {
+        localStorage.removeItem('reidocopo_store_data');
+      } catch (e) {}
+
       if (el.staticModeBanner) el.staticModeBanner.style.display = 'none';
-      showMessage('success', successMsg || 'Alterações salvas com sucesso!');
+      const publishedNotice = resData.published
+        ? ' (Publicado no site! Em até 30s todos os clientes verão.)'
+        : '';
+      showMessage('success', (successMsg || 'Alterações salvas com sucesso!') + publishedNotice);
       return true;
     } catch (err) {
-      // Caso esteja em modo estático sem backend ativo (ex: Vercel)
+      if (err && err.message && err.message !== 'NOT_CONFIGURED' && err.message !== 'Ambiente estático') {
+        showMessage('error', 'Erro ao publicar no site: ' + err.message);
+        return false;
+      }
+      // Caso esteja sem GITHUB_TOKEN configurado na Vercel (modo local)
       if (el.staticModeBanner) el.staticModeBanner.style.display = 'block';
-      showMessage('success', (successMsg || 'Alterações salvas') + ' (modo local — clique em "Baixar store.json" para publicar no site).');
+      showMessage('success', (successMsg || 'Alterações salvas') + ' (modo local — configure GITHUB_TOKEN na Vercel ou baixe o store.json).');
       return true;
     }
   }
@@ -704,6 +720,7 @@
               const resData = await upRes.json().catch(() => null);
               if (resData && resData.path) {
                 photoPath = resData.path;
+                recentUploads[photoPath] = optimizedImageDataUrl;
               }
             }
           } catch (e) {
@@ -834,6 +851,7 @@
                 const resData = await upRes.json().catch(() => null);
                 if (resData && resData.path) {
                   nextImg = resData.path;
+                  recentUploads[nextImg] = editOptimizedImageDataUrl;
                 } else {
                   nextImg = editOptimizedImageDataUrl;
                 }

@@ -1,10 +1,14 @@
 {
   "version": 2,
   "cleanUrls": true,
+  "functions": {
+    "api/store.js": {
+      "includeFiles": "public/data/store.json"
+    }
+  },
   "rewrites": [
     { "source": "/admin", "destination": "/public/admin.html" },
-    { "source": "/api/store", "destination": "/public/data/store.json" },
-    { "source": "/((?!public/).*)", "destination": "/public/$1" }
+    { "source": "/((?!public/|api/).*)", "destination": "/public/$1" }
   ],
   "headers": [
     {

@@ -3,6 +3,81 @@
  "whatsapp": "5567991475313",
  "products": [
   {
+   "id": "p12",
+   "name": "Copo Eco Degradê",
+   "cat": "Copos",
+   "desc": "Capacidade: 400ml e 550ml\nPeso unitário: 46g\nLargura base: 6,2cm\nLargura boca: 8,7cm\nAltura: 15,9cm",
+   "feat": true,
+   "img": "img/products/u1797018645910-k4vx.webp",
+   "sizeOptions": [
+    "400",
+    "550"
+   ],
+   "colorOptions": [
+    "AZUL C/ VERDE NEON",
+    "AZUL NEON",
+    "LARANJA NEON",
+    "PINK C/ AMARELO",
+    "PINK NEON",
+    "ROXO C/ PINK",
+    "TIFFANY",
+    "TIFFANY C/ PINK",
+    "TIFFANY C/ ROXO",
+    "VERDE C/ AMARELO",
+    "VERDE NEON"
+   ],
+   "colors": [
+    {
+     "name": "ECO 600 DEGRADE VERDE COM AMARELO",
+     "img": "img/products/u1797018649319-0x5k.webp"
+    },
+    {
+     "name": "PINK COM AMARELO",
+     "img": "img/products/u1797018651469-wcwu.webp"
+    },
+    {
+     "name": "0000 PINK NEON (1)",
+     "img": "img/products/u1797018653372-9ijo.webp"
+    },
+    {
+     "name": "0001 AZUL NEON 1",
+     "img": "img/products/u1797018655132-hyje.webp"
+    },
+    {
+     "name": "0002 TIFFANY",
+     "img": "img/products/u1797018656813-3789.webp"
+    },
+    {
+     "name": "0003 VERDE NEON",
+     "img": "img/products/u1797018658674-2hk1.webp"
+    },
+    {
+     "name": "0004 LARANJA NEON",
+     "img": "img/products/u1797018660275-18dt.webp"
+    },
+    {
+     "name": "0005 TIFFANY COM PINK 1",
+     "img": "img/products/u1797018661810-xd7g.webp"
+    },
+    {
+     "name": "0006 AZUL COM VERDE",
+     "img": "img/products/u1797018663644-pj3l.webp"
+    },
+    {
+     "name": "0007 TIFFANY COM ROXO 1",
+     "img": "img/products/u1797018665231-ce92.webp"
+    },
+    {
+     "name": "0008 ROXO COM PINK",
+     "img": "img/products/u1797018667231-bkzt.webp"
+    },
+    {
+     "name": "0000 PINK NEON",
+     "img": "img/products/u1797018668688-ycw1.webp"
+    }
+   ]
+  },
+  {
    "id": "p01",
    "name": "Copo Long Drink",
    "cat": "Copos",

@@ -741,7 +741,6 @@ a {
   color: var(--ink-soft);
   margin-bottom: 14px;
   white-space: pre-line;
-  flex-grow: 1;
 }
 
 /* Fotos das cores disponíveis e cores em texto nos cards */
@@ -962,6 +961,7 @@ a {
   align-items: center;
   gap: 10px;
   margin-top: auto;
+  padding-top: 8px;
 }
 
 .qty-control {

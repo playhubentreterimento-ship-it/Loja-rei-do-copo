@@ -1,16 +1,18 @@
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
+const { getConfig, getFileInfo, commitFile } = require('./api/_github');
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
 const DEFAULT_PASSWORD = 'troque-esta-senha';
+const STORE_REPO_PATH = 'public/data/store.json';
 
 const PUBLIC_DIR = path.resolve(__dirname, 'public');
 const STORE_FILE = path.join(PUBLIC_DIR, 'data', 'store.json');
 const CONFIG_FILE = path.join(PUBLIC_DIR, 'data', 'admin-config.json');
 
 function getAdminPassword() {
-  if (process.env.ADMIN_PASSWORD) return process.env.ADMIN_PASSWORD;
+  if (process.env.ADMIN_PASSWORD) return process.env.ADMIN_PASSWORD.trim();
   try {
     if (fs.existsSync(CONFIG_FILE)) {
       const cfg = JSON.parse(fs.readFileSync(CONFIG_FILE, 'utf8'));
@@ -117,6 +119,12 @@ const server = http.createServer(async (req, res) => {
   }
 
   if (pathname === '/api/reset-password' && req.method === 'POST') {
+    if (process.env.VERCEL) {
+      return sendJson(res, 400, {
+        ok: false,
+        erro: 'Na Vercel, altere a senha na variável ADMIN_PASSWORD em Settings → Environment Variables.'
+      });
+    }
     try {
       const bodyStr = await readBody(req);
       const { newPassword } = JSON.parse(bodyStr);
@@ -132,7 +140,30 @@ const server = http.createServer(async (req, res) => {
 
   // API Routes
   if (pathname === '/api/store') {
+    const { token } = getConfig();
+
     if (req.method === 'GET') {
+      const isAdminReq = Boolean(req.headers['x-admin-key']);
+      const cacheHeader = isAdminReq
+        ? 'no-cache, no-store, must-revalidate'
+        : 'public, max-age=0, s-maxage=10, stale-while-revalidate=60';
+
+      if (token) {
+        try {
+          const info = await getFileInfo(STORE_REPO_PATH);
+          if (info && info.content) {
+            const decoded = Buffer.from(info.content.replace(/\n/g, ''), 'base64').toString('utf8');
+            res.writeHead(200, {
+              'Content-Type': 'application/json; charset=utf-8',
+              'Cache-Control': cacheHeader
+            });
+            return res.end(decoded);
+          }
+        } catch (err) {
+          console.error('Fallback para store.json local:', err.message);
+        }
+      }
+
       try {
         if (!fs.existsSync(STORE_FILE)) {
           return sendJson(res, 404, { erro: 'Arquivo store.json não encontrado' });
@@ -140,7 +171,7 @@ const server = http.createServer(async (req, res) => {
         const data = fs.readFileSync(STORE_FILE, 'utf8');
         res.writeHead(200, {
           'Content-Type': 'application/json; charset=utf-8',
-          'Cache-Control': 'no-cache, no-store, must-revalidate'
+          'Cache-Control': cacheHeader
         });
         res.end(data);
       } catch (err) {
@@ -159,7 +190,31 @@ const server = http.createServer(async (req, res) => {
           return sendJson(res, 400, { erro: 'Formato inválido: products deve ser lista e whatsapp deve ser texto.' });
         }
 
-        fs.writeFileSync(STORE_FILE, JSON.stringify(data, null, 1), 'utf8');
+        const jsonText = JSON.stringify(data, null, 1) + '\n';
+
+        // Na Vercel (ou quando GITHUB_TOKEN estiver definido), publica direto no GitHub
+        if (token) {
+          await commitFile(
+            STORE_REPO_PATH,
+            jsonText,
+            'chore(admin): atualizar catalogo pelo painel administrativo'
+          );
+          return sendJson(res, 200, {
+            ok: true,
+            published: true,
+            mensagem: 'Publicado com sucesso! Em até 30 segundos todos os clientes verão a atualização.'
+          });
+        }
+
+        if (process.env.VERCEL) {
+          return sendJson(res, 503, {
+            ok: false,
+            notConfigured: true,
+            erro: 'Variável GITHUB_TOKEN ainda não configurada na Vercel.'
+          });
+        }
+
+        fs.writeFileSync(STORE_FILE, jsonText, 'utf8');
         return sendJson(res, 200, { ok: true, mensagem: 'Dados atualizados com sucesso.' });
       } catch (err) {
         return sendJson(res, 500, { erro: 'Erro ao salvar store.json: ' + err.message });
@@ -171,6 +226,7 @@ const server = http.createServer(async (req, res) => {
 
   if (pathname === '/api/upload' && req.method === 'POST') {
     if (!verifyAuth(req, res)) return;
+    const { token } = getConfig();
     try {
       const bodyStr = await readBody(req);
       const { data } = JSON.parse(bodyStr);
@@ -182,8 +238,28 @@ const server = http.createServer(async (req, res) => {
 
       const ext = match[1] === 'jpeg' ? 'jpg' : match[1];
       const rand = Math.random().toString(36).slice(2, 6);
-      const buffer = Buffer.from(match[2], 'base64');
       const filename = `u${Date.now()}-${rand}.${ext}`;
+
+      if (token) {
+        const repoPath = `public/img/products/${filename}`;
+        await commitFile(
+          repoPath,
+          match[2],
+          `feat(admin): adicionar imagem de produto ${filename}`,
+          true
+        );
+        return sendJson(res, 200, { ok: true, path: `img/products/${filename}` });
+      }
+
+      if (process.env.VERCEL) {
+        return sendJson(res, 503, {
+          ok: false,
+          notConfigured: true,
+          erro: 'GITHUB_TOKEN não configurado na Vercel.'
+        });
+      }
+
+      const buffer = Buffer.from(match[2], 'base64');
       const uploadDir = path.join(PUBLIC_DIR, 'img', 'products');
       if (!fs.existsSync(uploadDir)) {
         fs.mkdirSync(uploadDir, { recursive: true });
@@ -192,7 +268,7 @@ const server = http.createServer(async (req, res) => {
       const filePath = path.join(uploadDir, filename);
       fs.writeFileSync(filePath, buffer);
 
-      return sendJson(res, 200, { path: `img/products/${filename}` });
+      return sendJson(res, 200, { ok: true, path: `img/products/${filename}` });
     } catch (err) {
       return sendJson(res, 500, { erro: 'Erro no envio da imagem: ' + err.message });
     }

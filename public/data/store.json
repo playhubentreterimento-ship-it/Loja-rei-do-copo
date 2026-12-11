@@ -1045,6 +1045,148 @@
      "img": "img/products/u1797020177894-du1t.webp"
     }
    ]
+  },
+  {
+   "id": "p18",
+   "name": "Taça Champagne Degradê",
+   "cat": "Taças",
+   "desc": "Taça Champagne Degradê 180ml",
+   "feat": false,
+   "img": "img/products/u1797021927959-3g95.webp",
+   "colors": [
+    {
+     "name": "AZUL COM AMARELO 1",
+     "img": "img/products/u1797021929750-802l.webp"
+    },
+    {
+     "name": "VERDE COM AMARELO (1)",
+     "img": "img/products/u1797021931965-tzlf.webp"
+    },
+    {
+     "name": "LIGHT DEGRADE AMARELO",
+     "img": "img/products/u1797021933933-43dl.webp"
+    },
+    {
+     "name": "LIGHT DEGRADE AZUL NEON",
+     "img": "img/products/u1797021935804-wls4.webp"
+    },
+    {
+     "name": "LIGHT DEGRADE INCOLOR",
+     "img": "img/products/u1797021937652-mmbw.webp"
+    },
+    {
+     "name": "LIGHT DEGRADE LARANJA",
+     "img": "img/products/u1797021939454-8hw1.webp"
+    },
+    {
+     "name": "LIGHT DEGRADE LARANJA E AMARELO",
+     "img": "img/products/u1797021941394-c8w2.webp"
+    },
+    {
+     "name": "LIGHT DEGRADE PINK (1)",
+     "img": "img/products/u1797021943281-jicb.webp"
+    },
+    {
+     "name": "LIGHT DEGRADE PINK C LARANJA",
+     "img": "img/products/u1797021945059-bi15.webp"
+    },
+    {
+     "name": "LIGHT DEGRADE VERDE COM PINK",
+     "img": "img/products/u1797021946867-d8uy.webp"
+    },
+    {
+     "name": "LIGHT DEGRADE VERDE ESCURO",
+     "img": "img/products/u1797021948815-dnkn.webp"
+    },
+    {
+     "name": "LIGHT DEGRADE VERDE NEON",
+     "img": "img/products/u1797021950807-tutw.webp"
+    },
+    {
+     "name": "LIGHT DEGRADE VERMELHA",
+     "img": "img/products/u1797021953034-bwqu.webp"
+    },
+    {
+     "name": "TACA LIGHT DEGRADE TIFFANY E PINK",
+     "img": "img/products/u1797021955753-pjvw.webp"
+    },
+    {
+     "name": "TACA LIGHT DEGRADE AZUL E PINK",
+     "img": "img/products/u1797021957900-gr57.webp"
+    },
+    {
+     "name": "TACA LIGHT DEGRADE AZUL E ROXO",
+     "img": "img/products/u1797021959799-odxt.webp"
+    },
+    {
+     "name": "TACA LIGHT DEGRADE ROXO 1",
+     "img": "img/products/u1797021961848-ag5b.webp"
+    },
+    {
+     "name": "TACA LIGHT DEGRADE AZUL E VERDE E LARANJA",
+     "img": "img/products/u1797021963952-awln.webp"
+    },
+    {
+     "name": "TACA LIGHT DEGRADE AZUL E VERDE ESCURO",
+     "img": "img/products/u1797021966003-r3ck.webp"
+    },
+    {
+     "name": "TACA LIGHT DEGRADE AZUL E VERDE NEON",
+     "img": "img/products/u1797021967848-9loz.webp"
+    },
+    {
+     "name": "TACA LIGHT DEGRADE ROXO E PINK",
+     "img": "img/products/u1797021969670-6n02.webp"
+    },
+    {
+     "name": "TACA LIGHT DEGRADE ROXO",
+     "img": "img/products/u1797021971554-wdvc.webp"
+    },
+    {
+     "name": "TACA LIGHT DEGRADE TIFFANY E PINK 1",
+     "img": "img/products/u1797021973351-1rol.webp"
+    },
+    {
+     "name": "TACA LIGHT DEGRADE TIFFANY E ROXO",
+     "img": "img/products/u1797021974908-vxqv.webp"
+    },
+    {
+     "name": "TACA LIGHT DEGRADE TIFFANY",
+     "img": "img/products/u1797021976670-c80g.webp"
+    },
+    {
+     "name": "LIGHT DEGRADE PINK C AMARELO",
+     "img": "img/products/u1797021978397-ww6e.webp"
+    },
+    {
+     "name": "LIGHT DEGRADE DOURADO",
+     "img": "img/products/u1797021980241-8b65.webp"
+    },
+    {
+     "name": "LIGHT DEGRADE OURO ROSE",
+     "img": "img/products/u1797021981902-6xva.webp"
+    },
+    {
+     "name": "LIGHT DEGRADE PRETA",
+     "img": "img/products/u1797021983424-usj4.webp"
+    },
+    {
+     "name": "LIGHT DEGRADE ROSE GOLD COM PINK",
+     "img": "img/products/u1797021985261-oxaq.webp"
+    },
+    {
+     "name": "LIGHT DEGRADE ROSE GOLD",
+     "img": "img/products/u1797021986925-x72b.webp"
+    },
+    {
+     "name": "TACA LIGHT",
+     "img": "img/products/u1797021988554-t3h8.webp"
+    },
+    {
+     "name": "LIGHT DEGRADE PINK",
+     "img": "img/products/u1797021990361-dplz.webp"
+    }
+   ]
   }
  ]
 }

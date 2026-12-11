@@ -18,55 +18,16 @@
       <img src="img/logo-rei-do-copo.png" alt="Rei do Copo" class="nav-brand-logo">
     </a>
     <nav class="nav-links" aria-label="Navegação principal">
+      <a href="#abertura" class="nav-link">Início</a>
       <a href="#catalogo" class="nav-link">Catálogo</a>
       <a href="#modelos" class="nav-link">Linha completa</a>
-      <a href="#abertura" class="nav-link">Apresentação</a>
     </nav>
   </header>
 
   <main id="main-content">
-    <!-- 2. Topo (Hero) com vídeo em loop -->
-    <section class="hero" id="hero" aria-label="Apresentação">
-      <div class="hero-grid">
-        <div class="hc hero-content">
-          <div class="hero-text-top">
-            <div class="hero-tag">Coleção Exclusiva</div>
-            <h1 class="hero-title">Seu copo,<br><em>sua história.</em></h1>
-            <p class="hero-desc">
-              Personalização premium com acabamento impecável. Escolha seus modelos prediletos e receba seu orçamento direto no WhatsApp.
-            </p>
-          </div>
-
-          <div class="hero-actions">
-            <a href="#abertura" class="btn-primary" id="btn-hero-abertura">
-              <span>Ver apresentação</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <polygon points="7,4 20,12 7,20"></polygon>
-              </svg>
-            </a>
-            <a href="#catalogo" class="btn-secondary">Explorar catálogo</a>
-
-            <!-- Indicador de rolagem discreto -->
-            <a href="#abertura" class="hero-scroll-hint" aria-label="Rolar para a apresentação">
-              <span class="scroll-icon-wrap" aria-hidden="true">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M7 13l5 5 5-5M7 6l5 5 5-5"/>
-                </svg>
-              </span>
-              <span class="scroll-hint-text">Role para descobrir</span>
-            </a>
-          </div>
-        </div>
-
-        <video class="hv" muted loop playsinline preload="metadata" poster="video/hero-poster.jpg" aria-hidden="true" tabindex="-1">
-          <source src="video/hero.webm" type="video/webm">
-          <source src="video/hero.mp4" type="video/mp4">
-        </video>
-      </div>
-    </section>
-
-    <!-- 3. Vídeo de Abertura -->
+    <!-- 2. Primeira Dobra: Vídeo de Abertura -->
     <section class="abertura-section" id="abertura" aria-label="Apresentação Rei do Copo">
+      <h1 class="sr-only">Rei do Copo — Copos, Taças e Squeezes Personalizados</h1>
       <div class="abertura-inner">
         <!-- Textos sincronizados com o tempo do vídeo -->
         <div class="abertura-copy" id="abertura-copy" aria-live="polite">

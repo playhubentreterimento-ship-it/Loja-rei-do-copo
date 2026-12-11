@@ -417,13 +417,26 @@ a {
 }
 
 /* =========================================
-   3. VÍDEO DE ABERTURA (#abertura)
+   2. VÍDEO DE ABERTURA (#abertura - PRIMEIRA DOBRA)
    ========================================= */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 .abertura-section {
   position: relative;
   width: 100%;
   height: 100svh;
   min-height: 100svh;
+  padding-top: 64px;
   background-color: #0F4455;
   color: #FBF6EE;
   overflow: hidden;
@@ -561,7 +574,7 @@ a {
   position: relative;
   z-index: 1;
   display: block;
-  height: 92svh;
+  height: min(92svh, calc(100svh - 76px));
   width: auto;
   max-width: 100%;
   aspect-ratio: 9 / 16;
@@ -1486,6 +1499,10 @@ a {
 }
 
 @media (max-width: 860px) {
+  .abertura-section {
+    padding-top: 48px;
+  }
+
   .abertura-inner {
     display: flex;
     flex-direction: column;
@@ -1501,7 +1518,7 @@ a {
 
   .abertura-stage {
     width: 100%;
-    padding-top: 1.5svh;
+    padding-top: 0;
     display: flex;
     align-items: flex-start;
     justify-content: center;
@@ -1510,7 +1527,7 @@ a {
   .abertura-video {
     width: 100%;
     height: auto;
-    max-height: 88svh;
+    max-height: min(88svh, calc(100svh - 60px));
     aspect-ratio: 9 / 16;
     object-fit: contain;
   }
@@ -1555,7 +1572,7 @@ a {
 
   .abertura-replay-btn {
     right: 14px;
-    bottom: 14px;
+    bottom: 36px;
     padding: 6px 12px;
     font-size: 0.74rem;
   }

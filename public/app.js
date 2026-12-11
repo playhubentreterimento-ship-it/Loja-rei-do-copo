@@ -50,7 +50,6 @@
   async function init() {
     loadCartFromSession();
     setupAbertura();
-    hero();
     await loadData();
     renderCatalog();
     setupCartUI();
@@ -276,54 +275,6 @@
       observer.observe(section);
     } else {
       playFromStart();
-    }
-  }
-
-  // --- Vídeo em loop no Topo (substitui a taça estática) ---
-  function hero() {
-    const heroSection = document.getElementById('hero') || document.getElementById('topo');
-    if (!heroSection) return;
-
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let v = heroSection.querySelector('.hv');
-
-    if (!v) {
-      v = document.createElement('video');
-      v.className = 'hv';
-      v.muted = true;
-      v.loop = true;
-      v.playsInline = true;
-      v.preload = 'metadata';
-      v.poster = 'video/hero-poster.jpg';
-      v.setAttribute('aria-hidden', 'true');
-      v.setAttribute('tabindex', '-1');
-      if (!reduce) v.autoplay = true;
-
-      v.innerHTML = `
-        <source src="video/hero.webm" type="video/webm">
-        <source src="video/hero.mp4" type="video/mp4">
-      `;
-      heroSection.appendChild(v);
-    }
-
-    v.muted = true;
-    if (!reduce) {
-      v.play().catch(() => {});
-    } else {
-      v.removeAttribute('autoplay');
-      v.pause();
-    }
-
-    // Economiza bateria: pausa quando o topo sai da tela e reproduz ao voltar
-    if (window.IntersectionObserver) {
-      new IntersectionObserver(([entry]) => {
-        if (reduce) return;
-        if (entry.isIntersecting) {
-          v.play().catch(() => {});
-        } else {
-          v.pause();
-        }
-      }, { threshold: 0.05 }).observe(heroSection);
     }
   }
 

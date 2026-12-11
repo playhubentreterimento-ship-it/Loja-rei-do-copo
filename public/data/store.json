@@ -375,15 +375,6 @@
    "modelo": "espumante"
   },
   {
-   "id": "p16",
-   "name": "Copo Long Fit Fumê",
-   "cat": "Copos",
-   "desc": "Copo long fit translúcido na cor fumê, sofisticado e resistente.",
-   "feat": false,
-   "img": "img/products/p16.webp",
-   "modelo": "long-drink"
-  },
-  {
    "id": "p14",
    "name": "Acqua Bio 475ml Tampa Adventure",
    "cat": "Squeezes",

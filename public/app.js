@@ -254,7 +254,19 @@
       card.className = `product-card cat-${catSlug}`;
 
       const colorPhotos = Array.isArray(prod.colors) ? prod.colors.filter(c => c && c.img) : [];
+      const sizeTexts = Array.isArray(prod.sizeOptions) ? prod.sizeOptions.filter(Boolean) : [];
       const colorTexts = Array.isArray(prod.colorOptions) ? prod.colorOptions.filter(Boolean) : [];
+
+      const sizesHtml = sizeTexts.length > 0
+        ? `
+          <div class="product-color-texts" aria-label="Escolha a capacidade">
+            <span class="product-colors-label">Escolha a capacidade:</span>
+            <div class="color-text-chips">
+              ${sizeTexts.map((sz, idx) => `<button type="button" class="color-text-chip size-option-chip ${idx === 0 ? 'active' : ''}" data-size="${escapeHtml(sz)}">${escapeHtml(sz)}</button>`).join('')}
+            </div>
+          </div>
+        `
+        : '';
 
       const galleryHtml = colorPhotos.length > 0
         ? `
@@ -293,6 +305,7 @@
         <div class="product-cat cat-tag-${catSlug}">${escapeHtml(prod.cat || 'Personalizado')}</div>
         <h3 class="product-name">${escapeHtml(prod.name)}</h3>
         <p class="product-desc">${escapeHtml(prod.desc || '')}</p>
+        ${sizesHtml}
         ${galleryHtml}
         ${textColorsHtml}
         ${prod.modelo ? `<button type="button" class="btn-ver-modelo" data-ver="${escapeHtml(prod.modelo)}">Ver cores e medidas →</button>` : ''}
@@ -308,13 +321,23 @@
         </div>
       `;
 
+      let selectedSize = sizeTexts.length > 0 ? sizeTexts[0] : '';
       let selectedColor = '';
       let selectedImg = prod.img;
       let activePhotoIdx = 0;
 
       const mainThumb = card.querySelector('.product-thumb');
       const thumbBtns = card.querySelectorAll('.color-thumb-btn');
-      const textChips = card.querySelectorAll('.color-text-chip');
+      const sizeChips = card.querySelectorAll('.size-option-chip');
+      const textChips = card.querySelectorAll('.color-text-chip:not(.size-option-chip)');
+
+      sizeChips.forEach(chip => {
+        chip.addEventListener('click', () => {
+          sizeChips.forEach(ch => ch.classList.remove('active'));
+          chip.classList.add('active');
+          selectedSize = chip.dataset.size || '';
+        });
+      });
 
       thumbBtns.forEach((btn, idx) => {
         btn.addEventListener('click', () => {
@@ -377,7 +400,7 @@
 
       btnAdd.addEventListener('click', () => {
         const qty = Math.max(25, parseInt(input.value, 10) || 25);
-        addToCart(prod, qty, selectedColor, selectedImg);
+        addToCart(prod, qty, selectedColor, selectedImg, selectedSize);
 
         // Feedback de botão "Adicionado" por 1,2 s
         btnAdd.innerHTML = '<span>Adicionado ✓</span>';
@@ -513,11 +536,16 @@
     if (el.cartDrawerOverlay) el.cartDrawerOverlay.classList.remove('open');
   }
 
-  function addToCart(prod, qty, colorName, imgSrc) {
+  function addToCart(prod, qty, colorName, imgSrc, sizeName) {
     qty = Math.max(25, parseInt(qty, 10) || 25);
+    const cleanSize = (sizeName || '').trim();
     const cleanColor = (colorName || '').trim();
-    const cartKey = cleanColor ? `${prod.id}::${cleanColor.toLowerCase()}` : prod.id;
-    const displayName = cleanColor ? `${prod.name} — Cor: ${cleanColor}` : prod.name;
+    const cartKey = [prod.id, cleanSize.toLowerCase(), cleanColor.toLowerCase()].filter(Boolean).join('::');
+
+    const parts = [prod.name];
+    if (cleanSize) parts.push(`(${cleanSize})`);
+    if (cleanColor) parts.push(`— Cor: ${cleanColor}`);
+    const displayName = parts.join(' ');
 
     const existing = state.cart.find(item => item.id === cartKey);
     if (existing) {

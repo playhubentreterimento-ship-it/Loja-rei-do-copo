@@ -49,6 +49,7 @@
     prodPhoto: document.getElementById('prod-photo'),
     previewImg: document.getElementById('preview-img'),
     dropzoneText: document.getElementById('dropzone-text'),
+    prodSizesText: document.getElementById('prod-sizes-text'),
     prodColorsText: document.getElementById('prod-colors-text'),
     prodColorPhotos: document.getElementById('prod-color-photos'),
     newColorsDropzoneText: document.getElementById('new-colors-dropzone-text'),
@@ -71,6 +72,7 @@
     editProdPhoto: document.getElementById('edit-prod-photo'),
     editPreviewImg: document.getElementById('edit-preview-img'),
     editDropzoneText: document.getElementById('edit-dropzone-text'),
+    editProdSizesText: document.getElementById('edit-prod-sizes-text'),
     editProdColorsText: document.getElementById('edit-prod-colors-text'),
     editColorPhotos: document.getElementById('edit-color-photos'),
     editColorsDropzoneText: document.getElementById('edit-colors-dropzone-text'),
@@ -484,6 +486,9 @@
     if (el.editProdId) el.editProdId.value = prod.id || '';
     if (el.editProdModelo) el.editProdModelo.value = prod.modelo || '';
     if (el.editProdDesc) el.editProdDesc.value = prod.desc || '';
+    if (el.editProdSizesText) {
+      el.editProdSizesText.value = Array.isArray(prod.sizeOptions) ? prod.sizeOptions.join(', ') : '';
+    }
     if (el.editProdColorsText) {
       el.editProdColorsText.value = Array.isArray(prod.colorOptions) ? prod.colorOptions.join(', ') : '';
     }
@@ -839,6 +844,7 @@
 
           const photoPath = await uploadSingleImage(optimizedImageDataUrl, key);
           const uploadedColors = await uploadPendingColorPhotos(newColorPhotos, key, el.btnSaveProd);
+          const sizeOptions = parseColorOptionsText(el.prodSizesText ? el.prodSizesText.value : '');
           const colorOptions = parseColorOptionsText(el.prodColorsText ? el.prodColorsText.value : '');
 
           const nextNum = currentStore.products.length + 1;
@@ -860,6 +866,7 @@
             img: photoPath
           };
 
+          if (sizeOptions.length > 0) newProduct.sizeOptions = sizeOptions;
           if (colorOptions.length > 0) newProduct.colorOptions = colorOptions;
           if (uploadedColors.length > 0) newProduct.colors = uploadedColors;
 
@@ -991,6 +998,7 @@
           }
 
           const uploadedColors = await uploadPendingColorPhotos(editColorPhotos, key, el.btnSaveEdit);
+          const sizeOptions = parseColorOptionsText(el.editProdSizesText ? el.editProdSizesText.value : '');
           const colorOptions = parseColorOptionsText(el.editProdColorsText ? el.editProdColorsText.value : '');
 
           const updated = {
@@ -1008,6 +1016,12 @@
             updated.modelo = modeloVal;
           } else {
             delete updated.modelo;
+          }
+
+          if (sizeOptions.length > 0) {
+            updated.sizeOptions = sizeOptions;
+          } else {
+            delete updated.sizeOptions;
           }
 
           if (colorOptions.length > 0) {

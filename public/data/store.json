@@ -1409,6 +1409,71 @@
      "img": "img/products/u1797022887980-meil.webp"
     }
    ]
+  },
+  {
+   "id": "p23",
+   "name": "Balde Premium 5L",
+   "cat": "Balde",
+   "desc": "Personalize com sua Logo ou frase!",
+   "feat": false,
+   "img": "img/products/u1797023129957-nnqv.webp",
+   "sizeOptions": [
+    "5L"
+   ],
+   "colorOptions": [
+    "AZUL NEON",
+    "BRANCO",
+    "CRISTAL",
+    "FUMÊ",
+    "LARANJA NEON",
+    "PINK NEON",
+    "PRETO",
+    "RUBI TRANSLÚCIDO",
+    "TIFFANY TRANSLÚCIDO",
+    "VERDE NEON"
+   ],
+   "colors": [
+    {
+     "name": "BRANCO 3 (1)",
+     "img": "img/products/u1797023131926-mcwa.webp"
+    },
+    {
+     "name": "FUME",
+     "img": "img/products/u1797023133516-ecd1.webp"
+    },
+    {
+     "name": "CRISTAL 2 (1)",
+     "img": "img/products/u1797023135303-eucv.webp"
+    },
+    {
+     "name": "PINK NEON 1",
+     "img": "img/products/u1797023137002-6sr8.webp"
+    },
+    {
+     "name": "RUBI 1",
+     "img": "img/products/u1797023138494-t7ft.webp"
+    },
+    {
+     "name": "PRETO 2",
+     "img": "img/products/u1797023140533-cbew.webp"
+    },
+    {
+     "name": "TIFFANY 1",
+     "img": "img/products/u1797023142221-q54k.webp"
+    },
+    {
+     "name": "VERDE NEON 1",
+     "img": "img/products/u1797023143959-5jx4.webp"
+    },
+    {
+     "name": "AZUL NEON 1",
+     "img": "img/products/u1797023145609-i2x6.webp"
+    },
+    {
+     "name": "CRISTAL 2",
+     "img": "img/products/u1797023147483-scyn.webp"
+    }
+   ]
   }
  ]
 }

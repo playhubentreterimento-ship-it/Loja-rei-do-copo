@@ -276,31 +276,6 @@
    ]
   },
   {
-   "slug": "niver-larissa-23-2026",
-   "title": "Niver Larissa 23",
-   "generic_title": "Aniversário",
-   "show_client_name": true,
-   "category": "Aniversários",
-   "year": "2026",
-   "featured": true,
-   "description": "",
-   "whatsapp_message": "",
-   "cover": {
-    "src": "/img/portfolio/u1797101192998-g7r7-1080w.webp",
-    "src640": "/img/portfolio/u1797101191022-hsa5-640w.webp",
-    "src1080": "/img/portfolio/u1797101192998-g7r7-1080w.webp",
-    "alt": "TAÇAS DE ACRILICO"
-   },
-   "photos": [
-    {
-     "src": "/img/portfolio/u1797101192998-g7r7-1080w.webp",
-     "src640": "/img/portfolio/u1797101191022-hsa5-640w.webp",
-     "src1080": "/img/portfolio/u1797101192998-g7r7-1080w.webp",
-     "alt": "TAÇAS DE ACRILICO"
-    }
-   ]
-  },
-  {
    "slug": "tomorrowland-2026",
    "title": "Tomorrowland",
    "generic_title": "Festival Eletrônico",
@@ -322,6 +297,31 @@
      "src640": "/img/portfolio/u1797100650160-f4tk-640w.webp",
      "src1080": "/img/portfolio/u1797100652284-khui-1080w.webp",
      "alt": "Tomorrowland Brasil!"
+    }
+   ]
+  },
+  {
+   "slug": "niver-larissa-23-2026",
+   "title": "Niver Larissa 23",
+   "generic_title": "Aniversário",
+   "show_client_name": true,
+   "category": "Aniversários",
+   "year": "2026",
+   "featured": true,
+   "description": "",
+   "whatsapp_message": "",
+   "cover": {
+    "src": "/img/portfolio/u1797101192998-g7r7-1080w.webp",
+    "src640": "/img/portfolio/u1797101191022-hsa5-640w.webp",
+    "src1080": "/img/portfolio/u1797101192998-g7r7-1080w.webp",
+    "alt": "TAÇAS DE ACRILICO"
+   },
+   "photos": [
+    {
+     "src": "/img/portfolio/u1797101192998-g7r7-1080w.webp",
+     "src640": "/img/portfolio/u1797101191022-hsa5-640w.webp",
+     "src1080": "/img/portfolio/u1797101192998-g7r7-1080w.webp",
+     "alt": "TAÇAS DE ACRILICO"
     }
    ]
   },

@@ -1,31 +1,6 @@
 {
  "events": [
   {
-   "slug": "aniita-2026",
-   "title": "Aniita",
-   "generic_title": "Festival",
-   "show_client_name": true,
-   "category": "Festivais",
-   "year": "2026",
-   "featured": true,
-   "description": "",
-   "whatsapp_message": "",
-   "cover": {
-    "src": "/img/portfolio/u1797101730083-2x09-1080w.webp",
-    "src640": "/img/portfolio/u1797101728037-0cb1-640w.webp",
-    "src1080": "/img/portfolio/u1797101730083-2x09-1080w.webp",
-    "alt": "ensaiando"
-   },
-   "photos": [
-    {
-     "src": "/img/portfolio/u1797101730083-2x09-1080w.webp",
-     "src640": "/img/portfolio/u1797101728037-0cb1-640w.webp",
-     "src1080": "/img/portfolio/u1797101730083-2x09-1080w.webp",
-     "alt": "ensaiando"
-    }
-   ]
-  },
-  {
    "slug": "ze-neto-e-cristiano-2026",
    "title": "Zé neto e Cristiano",
    "generic_title": "Show Zé Neto & Cristiano",
@@ -47,6 +22,31 @@
      "src640": "/img/portfolio/u1797100567360-kanh-640w.webp",
      "src1080": "/img/portfolio/u1797100569668-44sf-1080w.webp",
      "alt": "show"
+    }
+   ]
+  },
+  {
+   "slug": "aniita-2026",
+   "title": "Aniita",
+   "generic_title": "Festival",
+   "show_client_name": true,
+   "category": "Festivais",
+   "year": "2026",
+   "featured": true,
+   "description": "",
+   "whatsapp_message": "",
+   "cover": {
+    "src": "/img/portfolio/u1797101730083-2x09-1080w.webp",
+    "src640": "/img/portfolio/u1797101728037-0cb1-640w.webp",
+    "src1080": "/img/portfolio/u1797101730083-2x09-1080w.webp",
+    "alt": "ensaiando"
+   },
+   "photos": [
+    {
+     "src": "/img/portfolio/u1797101730083-2x09-1080w.webp",
+     "src640": "/img/portfolio/u1797101728037-0cb1-640w.webp",
+     "src1080": "/img/portfolio/u1797101730083-2x09-1080w.webp",
+     "alt": "ensaiando"
     }
    ]
   },
@@ -76,31 +76,6 @@
    ]
   },
   {
-   "slug": "copo-termico-time-2026",
-   "title": "Copo Termico Time",
-   "generic_title": "Térmico",
-   "show_client_name": true,
-   "category": "Festivais",
-   "year": "2026",
-   "featured": true,
-   "description": "",
-   "whatsapp_message": "",
-   "cover": {
-    "src": "/img/portfolio/u1797101538843-3iei-1080w.webp",
-    "src640": "/img/portfolio/u1797101536824-oatc-640w.webp",
-    "src1080": "/img/portfolio/u1797101538843-3iei-1080w.webp",
-    "alt": "WhatsApp Image 2026 12 12 at 14.40.40"
-   },
-   "photos": [
-    {
-     "src": "/img/portfolio/u1797101538843-3iei-1080w.webp",
-     "src640": "/img/portfolio/u1797101536824-oatc-640w.webp",
-     "src1080": "/img/portfolio/u1797101538843-3iei-1080w.webp",
-     "alt": "WhatsApp Image 2026 12 12 at 14.40.40"
-    }
-   ]
-  },
-  {
    "slug": "taca-de-gin-med-2026",
    "title": "Taça de Gin Med",
    "generic_title": "Taça de gin Med",
@@ -122,6 +97,31 @@
      "src640": "/img/portfolio/u1797101479762-8jtj-640w.webp",
      "src1080": "/img/portfolio/u1797101481789-xkuu-1080w.webp",
      "alt": "Taça Gin Preto Fosco   Borda e Arte Dourada   Meio Médico   Personalizado   Formatura   Medicina   (1)"
+    }
+   ]
+  },
+  {
+   "slug": "copo-termico-time-2026",
+   "title": "Copo Termico Time",
+   "generic_title": "Térmico",
+   "show_client_name": true,
+   "category": "Festivais",
+   "year": "2026",
+   "featured": true,
+   "description": "",
+   "whatsapp_message": "",
+   "cover": {
+    "src": "/img/portfolio/u1797101538843-3iei-1080w.webp",
+    "src640": "/img/portfolio/u1797101536824-oatc-640w.webp",
+    "src1080": "/img/portfolio/u1797101538843-3iei-1080w.webp",
+    "alt": "WhatsApp Image 2026 12 12 at 14.40.40"
+   },
+   "photos": [
+    {
+     "src": "/img/portfolio/u1797101538843-3iei-1080w.webp",
+     "src640": "/img/portfolio/u1797101536824-oatc-640w.webp",
+     "src1080": "/img/portfolio/u1797101538843-3iei-1080w.webp",
+     "alt": "WhatsApp Image 2026 12 12 at 14.40.40"
     }
    ]
   },

@@ -1540,6 +1540,32 @@
      "img": "img/products/u1797023343375-z52q.webp"
     }
    ]
+  },
+  {
+   "id": "p25",
+   "name": "Label UV 360º Ecológico 550 ml",
+   "cat": "Copos",
+   "desc": "Personalização 360º\nArtes sem limite de cores , interno do copo BRANCO",
+   "feat": false,
+   "img": "img/products/u1797086920575-yt05.webp",
+   "colors": [
+    {
+     "name": "ECO label",
+     "img": "img/products/u1797086922308-wk12.webp"
+    },
+    {
+     "name": "ECO label",
+     "img": "img/products/u1797086924227-lyuk.webp"
+    },
+    {
+     "name": "ECO label",
+     "img": "img/products/u1797086926015-bcbq.webp"
+    },
+    {
+     "name": "Copo EcoLabel Personalizado   Carnaval 2026",
+     "img": "img/products/u1797086927740-f9gx.webp"
+    }
+   ]
   }
  ]
 }

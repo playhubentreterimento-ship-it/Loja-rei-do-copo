@@ -201,6 +201,31 @@
    ]
   },
   {
+   "slug": "ze-neto-e-cristiano-2026",
+   "title": "Zé neto e Cristiano",
+   "generic_title": "Show Zé Neto & Cristiano",
+   "show_client_name": true,
+   "category": "Festivais",
+   "year": "2026",
+   "featured": true,
+   "description": "",
+   "whatsapp_message": "",
+   "cover": {
+    "src": "/img/portfolio/u1797100569668-44sf-1080w.webp",
+    "src640": "/img/portfolio/u1797100567360-kanh-640w.webp",
+    "src1080": "/img/portfolio/u1797100569668-44sf-1080w.webp",
+    "alt": "show"
+   },
+   "photos": [
+    {
+     "src": "/img/portfolio/u1797100569668-44sf-1080w.webp",
+     "src640": "/img/portfolio/u1797100567360-kanh-640w.webp",
+     "src1080": "/img/portfolio/u1797100569668-44sf-1080w.webp",
+     "alt": "show"
+    }
+   ]
+  },
+  {
    "slug": "niver-larissa-23-2026",
    "title": "Niver Larissa 23",
    "generic_title": "Aniversário",
@@ -247,31 +272,6 @@
      "src640": "/img/portfolio/u1797100650160-f4tk-640w.webp",
      "src1080": "/img/portfolio/u1797100652284-khui-1080w.webp",
      "alt": "Tomorrowland Brasil!"
-    }
-   ]
-  },
-  {
-   "slug": "ze-neto-e-cristiano-2026",
-   "title": "Zé neto e Cristiano",
-   "generic_title": "Show Zé Neto & Cristiano",
-   "show_client_name": true,
-   "category": "Festivais",
-   "year": "2026",
-   "featured": true,
-   "description": "",
-   "whatsapp_message": "",
-   "cover": {
-    "src": "/img/portfolio/u1797100569668-44sf-1080w.webp",
-    "src640": "/img/portfolio/u1797100567360-kanh-640w.webp",
-    "src1080": "/img/portfolio/u1797100569668-44sf-1080w.webp",
-    "alt": "show"
-   },
-   "photos": [
-    {
-     "src": "/img/portfolio/u1797100569668-44sf-1080w.webp",
-     "src640": "/img/portfolio/u1797100567360-kanh-640w.webp",
-     "src1080": "/img/portfolio/u1797100569668-44sf-1080w.webp",
-     "alt": "show"
     }
    ]
   },

@@ -300,16 +300,17 @@
    "slug": "convencao-corporativa-brindes",
    "title": "Convenção Anual — Brindes Corporativos",
    "generic_title": "Evento Corporativo — Brindes Personalizados",
-   "show_client_name": true,
+   "show_client_name": false,
    "category": "Corporativo",
    "year": "2025",
-   "featured": true,
+   "featured": false,
    "description": "Squeezes e canecas foscas personalizadas com a identidade da marca para engajar equipes e clientes no dia a dia.",
    "whatsapp_message": "Olá! Vi os brindes corporativos no portfólio da Rei do Copo e quero um copo assim.",
    "cover": {
     "src": "/img/products/p11.webp",
     "src640": "/img/products/p11.webp",
-    "src1080": "/img/products/p11.webp"
+    "src1080": "/img/products/p11.webp",
+    "alt": "Squeeze Tiffany personalizado"
    },
    "photos": [
     {

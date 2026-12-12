@@ -1,6 +1,37 @@
 {
  "events": [
   {
+   "slug": "diagnostika-2026",
+   "title": "Diagnostika",
+   "generic_title": "Diagnostika",
+   "show_client_name": true,
+   "category": "Corporativo",
+   "year": "2026",
+   "featured": true,
+   "description": "Realize sua personalização como desejar!",
+   "whatsapp_message": "Olá vi esse modelo de copo da diagnostika e quero fazer igual!",
+   "cover": {
+    "src": "/img/portfolio/u1797097295891-av0g-1080w.webp",
+    "src640": "/img/portfolio/u1797097294279-8zlu-640w.webp",
+    "src1080": "/img/portfolio/u1797097295891-av0g-1080w.webp",
+    "alt": "Rei do copo"
+   },
+   "photos": [
+    {
+     "src": "/img/portfolio/u1797097295891-av0g-1080w.webp",
+     "src640": "/img/portfolio/u1797097294279-8zlu-640w.webp",
+     "src1080": "/img/portfolio/u1797097295891-av0g-1080w.webp",
+     "alt": "Rei do copo"
+    },
+    {
+     "src": "/img/portfolio/u1797097299253-t6sj-1080w.webp",
+     "src640": "/img/portfolio/u1797097297689-sfhj-640w.webp",
+     "src1080": "/img/portfolio/u1797097299253-t6sj-1080w.webp",
+     "alt": "Captura de tela 12 12 2026 133757 www.instagram.com"
+    }
+   ]
+  },
+  {
    "slug": "ouro-fino-joias-2026",
    "title": "Ouro fino Joias",
    "generic_title": "Ouro fino joias",

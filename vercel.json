@@ -4,10 +4,15 @@
   "functions": {
     "api/store.js": {
       "includeFiles": "public/data/store.json"
+    },
+    "api/portfolio.js": {
+      "includeFiles": "public/data/portfolio.json"
     }
   },
   "rewrites": [
     { "source": "/admin", "destination": "/public/admin.html" },
+    { "source": "/portfolio", "destination": "/public/portfolio.html" },
+    { "source": "/portfolio/:slug", "destination": "/public/portfolio.html" },
     { "source": "/((?!public/|api/).*)", "destination": "/public/$1" }
   ],
   "headers": [

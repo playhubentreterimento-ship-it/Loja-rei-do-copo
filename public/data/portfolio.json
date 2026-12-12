@@ -1,0 +1,132 @@
+{
+ "events": [
+  {
+   "slug": "festival-verao-campo-grande",
+   "title": "Festival Verão — Área VIP",
+   "generic_title": "Festival de Música — Área VIP",
+   "show_client_name": true,
+   "category": "Festivais",
+   "year": "2026",
+   "featured": true,
+   "description": "Copos personalizados em alta definição para camarotes e área VIP, mantendo a marca presente do início ao fim do festival.",
+   "whatsapp_message": "Olá! Vi o Festival Verão no portfólio da Rei do Copo e quero um copo assim para o meu evento.",
+   "cover": {
+    "src": "/img/og-reidocopo.jpg",
+    "src640": "/img/og-reidocopo.jpg",
+    "src1080": "/img/og-reidocopo.jpg"
+   },
+   "photos": [
+    {
+     "src": "/img/og-reidocopo.jpg",
+     "src640": "/img/og-reidocopo.jpg",
+     "src1080": "/img/og-reidocopo.jpg",
+     "alt": "Copo personalizado preto e amarelo Rei do Copo"
+    },
+    {
+     "src": "/video/poster-mobile.jpg",
+     "src640": "/video/poster-mobile.jpg",
+     "src1080": "/video/poster-mobile.jpg",
+     "alt": "Linha de copos e squeezes personalizados para eventos"
+    }
+   ]
+  },
+  {
+   "slug": "casamento-borda-dourada",
+   "title": "Casamento Suyane & Guilherme",
+   "generic_title": "Casamento Clássico — Borda Dourada",
+   "show_client_name": true,
+   "category": "Casamentos",
+   "year": "2026",
+   "featured": true,
+   "description": "Taças de vinho e long drinks com borda dourada e monograma personalizado para celebrar cada brinde.",
+   "whatsapp_message": "Olá! Vi as taças de casamento no portfólio da Rei do Copo e quero um copo assim.",
+   "cover": {
+    "src": "/img/products/p03.webp",
+    "src640": "/img/products/p03.webp",
+    "src1080": "/img/products/p03.webp"
+   },
+   "photos": [
+    {
+     "src": "/img/products/p03.webp",
+     "src640": "/img/products/p03.webp",
+     "src1080": "/img/products/p03.webp",
+     "alt": "Taça branca com borda dourada e monograma"
+    },
+    {
+     "src": "/img/products/p01.webp",
+     "src640": "/img/products/p01.webp",
+     "src1080": "/img/products/p01.webp",
+     "alt": "Copo long drink borda dourada para casamento"
+    }
+   ]
+  },
+  {
+   "slug": "formatura-medicina-gala",
+   "title": "Baile de Gala — Turma de Medicina",
+   "generic_title": "Baile de Formatura — Linha Metalizada",
+   "show_client_name": false,
+   "category": "Formaturas",
+   "year": "2025",
+   "featured": true,
+   "description": "Taças de gin metalizadas douradas e taças de champagne pretas para um baile inesquecível.",
+   "whatsapp_message": "Olá! Vi a linha de formatura no portfólio da Rei do Copo e quero um copo assim.",
+   "cover": {
+    "src": "/img/products/p12.webp",
+    "src640": "/img/products/p12.webp",
+    "src1080": "/img/products/p12.webp"
+   },
+   "photos": [
+    {
+     "src": "/img/products/p12.webp",
+     "src640": "/img/products/p12.webp",
+     "src1080": "/img/products/p12.webp",
+     "alt": "Taça gin metalizada dourada"
+    },
+    {
+     "src": "/img/products/p13.webp",
+     "src640": "/img/products/p13.webp",
+     "src1080": "/img/products/p13.webp",
+     "alt": "Taça champagne preta personalizada"
+    }
+   ]
+  },
+  {
+   "slug": "convencao-corporativa-brindes",
+   "title": "Convenção Anual — Brindes Corporativos",
+   "generic_title": "Evento Corporativo — Brindes Personalizados",
+   "show_client_name": true,
+   "category": "Corporativo",
+   "year": "2025",
+   "featured": true,
+   "description": "Squeezes e canecas foscas personalizadas com a identidade da marca para engajar equipes e clientes no dia a dia.",
+   "whatsapp_message": "Olá! Vi os brindes corporativos no portfólio da Rei do Copo e quero um copo assim.",
+   "cover": {
+    "src": "/img/products/p11.webp",
+    "src640": "/img/products/p11.webp",
+    "src1080": "/img/products/p11.webp"
+   },
+   "photos": [
+    {
+     "src": "/img/products/p11.webp",
+     "src640": "/img/products/p11.webp",
+     "src1080": "/img/products/p11.webp",
+     "alt": "Squeeze Tiffany personalizado"
+    },
+    {
+     "src": "/img/products/p04.webp",
+     "src640": "/img/products/p04.webp",
+     "src1080": "/img/products/p04.webp",
+     "alt": "Caneca preto fosco personalizada"
+    }
+   ]
+  }
+ ],
+ "partners": [
+  {
+   "id": "partner-reidocopo",
+   "name": "Rei do Copo Oficial",
+   "logo": "/img/logo-rei-do-copo.png",
+   "authorized": true
+  }
+ ]
+}

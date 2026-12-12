@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Portfólio | Rei do Copo</title>
+  <meta name="description" content="Onde nossos copos já estiveram: festivais, casamentos, formaturas e eventos corporativos personalizados pela Rei do Copo.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Portfólio | Rei do Copo">
+  <meta property="og:description" content="Onde nossos copos já estiveram. Veja eventos reais e peça um copo assim para o seu evento.">
+  <meta property="og:image" content="https://www.reidocopo.app.br/img/og-reidocopo.jpg">
+  <link rel="icon" type="image/png" href="/img/logo-rei-do-copo.png">
+  <link rel="stylesheet" href="/portfolio.css">
+</head>
+<body class="pf-page">
+  <!-- Header compacto (encolhe no modo Feed mobile) -->
+  <header class="pf-header" role="banner">
+    <a href="/" class="pf-header-brand" aria-label="Voltar para a loja Rei do Copo">
+      Rei do&nbsp;<em>Copo</em>
+    </a>
+    <nav class="pf-header-nav" aria-label="Navegação do portfólio">
+      <a href="/" class="pf-header-link">Loja</a>
+      <a href="/portfolio" class="pf-header-link">Portfólio</a>
+      <a href="#" class="pf-header-quote" id="pf-header-wa" target="_blank" rel="noopener noreferrer" aria-label="Pedir cotação no WhatsApp" title="Cotação rápida">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.42a8.23 8.23 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.19 8.19 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24m4.52 11.66c-.25-.13-1.47-.72-1.7-.81-.23-.08-.39-.13-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.13-1.06-.39-2.02-1.25-.75-.67-1.25-1.5-1.4-1.75-.15-.25-.02-.39.11-.51.11-.11.25-.29.38-.44.12-.14.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.24.9 2.44 1.03 2.61.12.17 1.77 2.71 4.3 3.8 2.52 1.09 2.52.73 2.98.69.45-.05 1.47-.6 1.68-1.18.21-.59.21-1.09.15-1.19-.06-.1-.23-.16-.48-.28z"/>
+        </svg>
+      </a>
+    </nav>
+  </header>
+
+  <!-- VISÃO 1: /portfolio (Filtros + Feed / Grade + Parcerias) -->
+  <main id="pf-listing-view">
+    <div class="pf-toolbar" id="pf-toolbar">
+      <div class="pf-chips" id="pf-chips" role="group" aria-label="Filtrar eventos por categoria"></div>
+      <div class="pf-view-toggle" role="group" aria-label="Modo de visualização">
+        <button type="button" class="pf-view-btn" id="btn-mode-feed" data-mode="feed">Feed</button>
+        <button type="button" class="pf-view-btn" id="btn-mode-grid" data-mode="grid">Grade</button>
+      </div>
+    </div>
+
+    <!-- MODO FEED (100dvh, scroll-snap y proximity) -->
+    <section class="pf-feed" id="pf-feed" aria-label="Feed vertical de eventos"></section>
+
+    <!-- MODO GRADE (2 colunas mobile, 4:5) -->
+    <section class="pf-grid-wrap" id="pf-grid-wrap" aria-label="Grade de eventos" hidden>
+      <div class="pf-grid" id="pf-grid"></div>
+    </section>
+
+    <!-- PARCERIAS (grade 2 colunas, logos em cinza, só autorizados) -->
+    <section class="pf-partners" id="pf-partners" aria-label="Parcerias autorizadas" hidden>
+      <h2 class="pf-partners-title">Parcerias</h2>
+      <div class="pf-partners-grid" id="pf-partners-grid"></div>
+    </section>
+  </main>
+
+  <!-- VISÃO 2: /portfolio/:slug (Página individual do evento) -->
+  <article class="pf-event-page" id="pf-event-page" hidden>
+    <section class="pf-event-hero" id="pf-event-hero"></section>
+    <section class="pf-event-body">
+      <p class="pf-event-desc" id="pf-event-desc"></p>
+      <div class="pf-carousel" id="pf-event-carousel" aria-label="Galeria de fotos do evento"></div>
+      <div class="pf-carousel-dots" id="pf-event-dots" aria-hidden="true"></div>
+    </section>
+    <div class="pf-event-fixed-bar">
+      <a href="#" target="_blank" rel="noopener noreferrer" class="stories-cta-btn" id="pf-event-wa">
+        Quero um copo assim
+      </a>
+      <button type="button" class="stories-share-btn" id="pf-event-share" aria-label="Compartilhar evento" title="Compartilhar">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
+          <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
+          <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+        </svg>
+      </button>
+    </div>
+  </article>
+
+  <script src="/stories.js"></script>
+  <script src="/portfolio.js"></script>
+</body>
+</html>

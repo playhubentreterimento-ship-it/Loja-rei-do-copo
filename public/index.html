@@ -30,6 +30,7 @@
   <link rel="preload" as="image" href="/video/poster-desktop.jpg" media="(orientation: landscape)">
   <link rel="preload" as="image" href="/video/poster-mobile.jpg" media="(orientation: portrait)">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="portfolio.css">
 </head>
 <body>
   <!-- Fundo sutil com grade e máscara radial -->
@@ -41,8 +42,8 @@
       <img src="img/logo-rei-do-copo.png" alt="Rei do Copo" class="nav-brand-logo">
     </a>
     <nav class="nav-links" aria-label="Navegação principal">
-      <a href="#hero" class="nav-link">Início</a>
       <a href="#catalogo" class="nav-link">Catálogo</a>
+      <a href="/portfolio" class="nav-link">Portfólio</a>
       <a href="#modelos" class="nav-link">Linha completa</a>
     </nav>
   </header>
@@ -96,6 +97,27 @@
       <!-- Grade de Produtos -->
       <div class="products-grid" id="products-grid">
         <!-- Cartões gerados dinamicamente via app.js -->
+      </div>
+    </section>
+
+    <!-- 3.5 Portfólio: Onde nossos copos já estiveram (Mobile Stories / Desktop Line-Up) -->
+    <section class="portfolio-home" id="portfolio-home" aria-label="Onde nossos copos já estiveram">
+      <div class="portfolio-home-inner">
+        <span class="portfolio-home-kicker">Portfólio</span>
+        <h2 class="portfolio-home-title">Onde nossos copos já <em>estiveram</em></h2>
+
+        <!-- Mobile: fileira horizontal de Stories (76px) -->
+        <div class="stories-rail" id="home-stories-rail" aria-label="Eventos em destaque"></div>
+
+        <!-- Desktop: Line-Up editorial -->
+        <div class="lineup-list" id="home-lineup-list" aria-label="Line-up de eventos"></div>
+        <div class="lineup-cursor-preview" id="lineup-cursor-preview" aria-hidden="true">
+          <img src="" alt="">
+        </div>
+
+        <div class="portfolio-home-footer">
+          <a href="/portfolio" class="portfolio-home-cta">Ver todo o portfólio →</a>
+        </div>
       </div>
     </section>
 
@@ -186,5 +208,7 @@
 
   <script src="app.js"></script>
   <script src="modelos.js"></script>
+  <script src="/stories.js"></script>
+  <script src="/portfolio-home.js"></script>
 </body>
 </html>

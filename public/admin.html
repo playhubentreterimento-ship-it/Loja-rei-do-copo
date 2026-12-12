@@ -796,6 +796,127 @@
       </div>
     </section>
 
+    <!-- 3.5 Portfólio — Onde nossos copos já estiveram (Eventos & Parcerias) -->
+    <section class="admin-box" id="admin-portfolio-section">
+      <div class="products-toolbar">
+        <div>
+          <h2 class="admin-box-title" style="margin-bottom: 6px;">Portfólio: Eventos (<span id="total-events">0</span>)</h2>
+          <p class="products-hint">Cadastre eventos para os Stories da Home, Feed/Grade em <code>/portfolio</code> e páginas individuais. As fotos são otimizadas automaticamente em WebP (640px e 1080px).</p>
+        </div>
+        <a href="/portfolio" target="_blank" rel="noopener" class="btn-secondary btn-export-sm">Ver Portfólio ↗</a>
+      </div>
+
+      <div class="alert success" id="pf-alert-success"></div>
+      <div class="alert error" id="pf-alert-error"></div>
+
+      <form id="form-portfolio-event" style="margin-bottom: 28px; padding-bottom: 24px; border-bottom: 1.5px solid var(--line);">
+        <h3 style="font-size: 1.05rem; margin-bottom: 14px; color: var(--ink);" id="pf-form-heading">Cadastrar Novo Evento</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="pf-title" class="form-label">Nome do Evento / Cliente</label>
+            <input type="text" id="pf-title" class="form-input" placeholder="Ex: Festival Verão — Área VIP" required>
+          </div>
+          <div class="form-group">
+            <label for="pf-generic-title" class="form-label">Título Genérico (usado se ocultar nome do cliente)</label>
+            <input type="text" id="pf-generic-title" class="form-input" placeholder="Ex: Festival de Música — Área VIP">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="pf-cat" class="form-label">Categoria</label>
+            <input type="text" id="pf-cat" list="pf-cats-list" class="form-input" placeholder="Ex: Festivais, Casamentos, Formaturas..." required>
+            <datalist id="pf-cats-list">
+              <option value="Festivais"></option>
+              <option value="Casamentos"></option>
+              <option value="Formaturas"></option>
+              <option value="Corporativo"></option>
+              <option value="Aniversários"></option>
+              <option value="Shows"></option>
+            </datalist>
+          </div>
+          <div class="form-group">
+            <label for="pf-year" class="form-label">Ano</label>
+            <input type="text" id="pf-year" class="form-input" value="2026" placeholder="Ex: 2026" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="pf-desc" class="form-label">Descrição curta</label>
+          <textarea id="pf-desc" class="form-textarea" placeholder="Conte brevemente sobre o evento e o acabamento dos copos..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="pf-wa-msg" class="form-label">Mensagem padrão no WhatsApp (opcional)</label>
+          <input type="text" id="pf-wa-msg" class="form-input" placeholder="Ex: Olá! Vi esse evento no portfólio e quero um copo assim.">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Fotos do Evento (a 1ª foto é a capa dos Stories/Feed — selecione 1 ou várias)</label>
+          <div class="file-dropzone" style="padding: 16px;">
+            <input type="file" id="pf-photos-input" accept="image/*" multiple>
+            <p id="pf-photos-drop-text">Clique ou arraste 1 ou várias fotos do evento aqui</p>
+          </div>
+          <div class="colors-photos-list" id="pf-photos-list"></div>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 20px; margin-bottom: 16px;">
+          <label class="checkbox-group" style="margin: 0;">
+            <input type="checkbox" id="pf-show-client" checked>
+            <span>Mostrar nome do cliente/artista (<code>show_client_name</code>)</span>
+          </label>
+          <label class="checkbox-group" style="margin: 0;">
+            <input type="checkbox" id="pf-featured" checked>
+            <span>Exibir nos Stories da Home (destaque)</span>
+          </label>
+        </div>
+
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <button type="submit" class="btn-primary" id="btn-save-event">Publicar evento no portfólio</button>
+          <button type="button" class="btn-secondary" id="btn-cancel-event-edit" hidden>Cancelar edição</button>
+        </div>
+      </form>
+
+      <div style="overflow-x: auto; margin-bottom: 30px;">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Ordem</th>
+              <th>Capa</th>
+              <th>Evento</th>
+              <th>Categoria / Ano</th>
+              <th>Nome visível</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody id="table-events-body"></tbody>
+        </table>
+      </div>
+
+      <!-- Parcerias -->
+      <div style="padding-top: 22px; border-top: 1.5px solid var(--line);">
+        <h3 class="admin-box-title" style="font-size: 1.15rem; margin-bottom: 10px;">Parcerias (Logos exibidos em /portfolio)</h3>
+        <form id="form-portfolio-partner" style="margin-bottom: 18px;">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="pf-partner-name" class="form-label">Nome da Empresa / Parceiro</label>
+              <input type="text" id="pf-partner-name" class="form-input" placeholder="Ex: Produtora XYZ" required>
+            </div>
+            <div class="form-group">
+              <label for="pf-partner-logo" class="form-label">Logo (PNG ou WebP)</label>
+              <input type="file" id="pf-partner-logo" accept="image/*" class="form-input" required>
+            </div>
+          </div>
+          <label class="checkbox-group" style="margin: 0 0 14px;">
+            <input type="checkbox" id="pf-partner-auth" checked>
+            <span>Autorizado a exibir no site (<code>authorized</code>)</span>
+          </label>
+          <button type="submit" class="btn-secondary" id="btn-save-partner">Adicionar parceria</button>
+        </form>
+        <div class="colors-photos-list" id="pf-partners-list"></div>
+      </div>
+    </section>
+
     <!-- 4. Segurança do Painel (Alterar Senha) -->
     <section class="admin-box">
       <h2 class="admin-box-title">Segurança & Alteração de Senha</h2>
@@ -914,5 +1035,6 @@
   </div>
 
   <script src="/admin.js"></script>
+  <script src="/admin-portfolio.js"></script>
 </body>
 </html>

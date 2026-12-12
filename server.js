@@ -6,9 +6,11 @@ const { getConfig, getFileInfo, commitFile } = require('./api/_github');
 const PORT = parseInt(process.env.PORT || '3000', 10);
 const DEFAULT_PASSWORD = 'troque-esta-senha';
 const STORE_REPO_PATH = 'public/data/store.json';
+const PORTFOLIO_REPO_PATH = 'public/data/portfolio.json';
 
 const PUBLIC_DIR = path.resolve(__dirname, 'public');
 const STORE_FILE = path.join(PUBLIC_DIR, 'data', 'store.json');
+const PORTFOLIO_FILE = path.join(PUBLIC_DIR, 'data', 'portfolio.json');
 const CONFIG_FILE = path.join(PUBLIC_DIR, 'data', 'admin-config.json');
 
 function getAdminPassword() {
@@ -224,12 +226,95 @@ const server = http.createServer(async (req, res) => {
     return sendJson(res, 405, { erro: 'Método não permitido' });
   }
 
+  if (pathname === '/api/portfolio') {
+    const { token } = getConfig();
+
+    if (req.method === 'GET') {
+      const isAdminReq = Boolean(req.headers['x-admin-key']);
+      const cacheHeader = isAdminReq
+        ? 'no-cache, no-store, must-revalidate'
+        : 'public, max-age=0, s-maxage=10, stale-while-revalidate=60';
+
+      if (token) {
+        try {
+          const info = await getFileInfo(PORTFOLIO_REPO_PATH);
+          if (info && info.content) {
+            const decoded = Buffer.from(info.content.replace(/\n/g, ''), 'base64').toString('utf8');
+            res.writeHead(200, {
+              'Content-Type': 'application/json; charset=utf-8',
+              'Cache-Control': cacheHeader
+            });
+            return res.end(decoded);
+          }
+        } catch (err) {
+          console.error('Fallback para portfolio.json local:', err.message);
+        }
+      }
+
+      try {
+        if (!fs.existsSync(PORTFOLIO_FILE)) {
+          return sendJson(res, 200, { events: [], partners: [] });
+        }
+        const data = fs.readFileSync(PORTFOLIO_FILE, 'utf8');
+        res.writeHead(200, {
+          'Content-Type': 'application/json; charset=utf-8',
+          'Cache-Control': cacheHeader
+        });
+        return res.end(data);
+      } catch (err) {
+        return sendJson(res, 500, { erro: 'Erro ao ler portfolio.json: ' + err.message });
+      }
+    }
+
+    if (req.method === 'POST') {
+      if (!verifyAuth(req, res)) return;
+      try {
+        const bodyStr = await readBody(req);
+        const data = JSON.parse(bodyStr);
+        if (!data || !Array.isArray(data.events) || !Array.isArray(data.partners)) {
+          return sendJson(res, 400, { erro: 'Formato inválido: events e partners devem ser listas.' });
+        }
+        const jsonText = JSON.stringify(data, null, 1) + '\n';
+
+        if (token) {
+          await commitFile(
+            PORTFOLIO_REPO_PATH,
+            jsonText,
+            'chore(admin): atualizar portfolio e parcerias pelo painel administrativo'
+          );
+          return sendJson(res, 200, {
+            ok: true,
+            published: true,
+            mensagem: 'Portfólio publicado com sucesso! Em até 30 segundos todos os clientes verão.'
+          });
+        }
+
+        if (process.env.VERCEL) {
+          return sendJson(res, 503, {
+            ok: false,
+            notConfigured: true,
+            erro: 'Variável GITHUB_TOKEN ainda não configurada na Vercel.'
+          });
+        }
+
+        fs.writeFileSync(PORTFOLIO_FILE, jsonText, 'utf8');
+        return sendJson(res, 200, { ok: true, mensagem: 'Portfólio atualizado com sucesso.' });
+      } catch (err) {
+        return sendJson(res, 500, { erro: 'Erro ao salvar portfolio.json: ' + err.message });
+      }
+    }
+
+    return sendJson(res, 405, { erro: 'Método não permitido' });
+  }
+
   if (pathname === '/api/upload' && req.method === 'POST') {
     if (!verifyAuth(req, res)) return;
     const { token } = getConfig();
     try {
       const bodyStr = await readBody(req);
-      const { data } = JSON.parse(bodyStr);
+      const parsed = JSON.parse(bodyStr);
+      const data = parsed && parsed.data;
+      const folder = parsed && parsed.folder === 'portfolio' ? 'portfolio' : 'products';
 
       const match = typeof data === 'string' && data.match(/^data:image\/(webp|png|jpeg);base64,([A-Za-z0-9+/=]+)$/s);
       if (!match) {
@@ -238,17 +323,19 @@ const server = http.createServer(async (req, res) => {
 
       const ext = match[1] === 'jpeg' ? 'jpg' : match[1];
       const rand = Math.random().toString(36).slice(2, 6);
-      const filename = `u${Date.now()}-${rand}.${ext}`;
+      const suffix = parsed && typeof parsed.suffix === 'string' && /^[a-z0-9_-]{1,12}$/i.test(parsed.suffix) ? `-${parsed.suffix}` : '';
+      const filename = `u${Date.now()}-${rand}${suffix}.${ext}`;
+      const publicPath = `${folder === 'portfolio' ? '/' : ''}img/${folder}/${filename}`;
 
       if (token) {
-        const repoPath = `public/img/products/${filename}`;
+        const repoPath = `public/img/${folder}/${filename}`;
         await commitFile(
           repoPath,
           match[2],
-          `feat(admin): adicionar imagem de produto ${filename}`,
+          `feat(admin): adicionar imagem (${folder}) ${filename}`,
           true
         );
-        return sendJson(res, 200, { ok: true, path: `img/products/${filename}` });
+        return sendJson(res, 200, { ok: true, path: publicPath });
       }
 
       if (process.env.VERCEL) {
@@ -260,7 +347,7 @@ const server = http.createServer(async (req, res) => {
       }
 
       const buffer = Buffer.from(match[2], 'base64');
-      const uploadDir = path.join(PUBLIC_DIR, 'img', 'products');
+      const uploadDir = path.join(PUBLIC_DIR, 'img', folder);
       if (!fs.existsSync(uploadDir)) {
         fs.mkdirSync(uploadDir, { recursive: true });
       }
@@ -268,7 +355,7 @@ const server = http.createServer(async (req, res) => {
       const filePath = path.join(uploadDir, filename);
       fs.writeFileSync(filePath, buffer);
 
-      return sendJson(res, 200, { ok: true, path: `img/products/${filename}` });
+      return sendJson(res, 200, { ok: true, path: publicPath });
     } catch (err) {
       return sendJson(res, 500, { erro: 'Erro no envio da imagem: ' + err.message });
     }
@@ -280,6 +367,8 @@ const server = http.createServer(async (req, res) => {
     relativePath = '/index.html';
   } else if (relativePath === '/admin') {
     relativePath = '/admin.html';
+  } else if (relativePath === '/portfolio' || relativePath.startsWith('/portfolio/')) {
+    relativePath = '/portfolio.html';
   }
 
   const safePath = path.normalize(path.join(PUBLIC_DIR, relativePath));

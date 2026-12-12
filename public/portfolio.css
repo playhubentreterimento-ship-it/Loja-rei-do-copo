@@ -27,50 +27,31 @@ html.stories-open body {
 }
 
 /* =========================================================================
-   1. HOME SECTION: "ONDE NOSSOS COPOS JÁ ESTIVERAM"
+   1. HOME SECTION: DESTAQUES INSTAGRAM (MOBILE) / LINE-UP (DESKTOP)
    ========================================================================= */
 .portfolio-home {
   position: relative;
   z-index: 5;
   width: 100%;
-  background: var(--pf-black);
-  color: var(--pf-ivory);
+  background: transparent;
+  color: var(--ink, #2A2833);
   font-family: var(--pf-font-sans);
-  padding: 72px 0 80px;
-  border-top: 2px solid var(--ink, #2A2833);
-  border-bottom: 2px solid var(--ink, #2A2833);
+  padding: 20px 0 6px;
+  border: none;
   overflow: hidden;
 }
 
 .portfolio-home-inner {
   max-width: 1240px;
   margin: 0 auto;
-  padding: 0 max(20px, env(safe-area-inset-right)) 0 max(20px, env(safe-area-inset-left));
+  padding: 0 max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left));
 }
 
-.portfolio-home-kicker {
-  display: inline-block;
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--pf-gold);
-  margin-bottom: 10px;
-}
-
-.portfolio-home-title {
-  font-family: var(--pf-font-display);
-  font-weight: 300;
-  font-size: clamp(1.75rem, 4.2vw, 3.1rem);
-  line-height: 1.12;
-  letter-spacing: -0.02em;
-  color: var(--pf-ivory);
-  margin: 0 0 28px;
-}
-
-.portfolio-home-title em {
-  font-style: italic;
-  color: var(--pf-gold);
+/* No mobile (<768px), exibe SOMENTE os redondos como destaques do Instagram */
+.portfolio-home-kicker,
+.portfolio-home-title,
+.portfolio-home-footer {
+  display: none;
 }
 
 /* --- MOBILE: Fileira horizontal de Stories (padrão < 768px) --- */
@@ -82,7 +63,7 @@ html.stories-open body {
   scroll-snap-type: x proximity;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
-  padding: 4px 2px 10px;
+  padding: 4px 2px 6px;
   margin: 0 -4px;
 }
 
@@ -91,16 +72,16 @@ html.stories-open body {
 }
 
 .story-bubble {
-  flex: 0 0 84px;
+  flex: 0 0 80px;
   scroll-snap-align: start;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   background: none;
   border: none;
   padding: 0;
-  color: var(--pf-ivory);
+  color: var(--ink, #2A2833);
   cursor: pointer;
   text-align: center;
   min-height: 44px;
@@ -108,12 +89,13 @@ html.stories-open body {
 }
 
 .story-ring {
-  width: 76px;
-  height: 76px;
+  width: 74px;
+  height: 74px;
   border-radius: 50%;
   padding: 3px;
   border: 2px solid var(--pf-gold);
-  background: var(--pf-black);
+  background: #FFFDF9;
+  box-shadow: 0 2px 10px rgba(42, 40, 51, 0.14);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -121,7 +103,7 @@ html.stories-open body {
 }
 
 .story-bubble.is-seen .story-ring {
-  border-color: rgba(251, 246, 238, 0.3);
+  border-color: rgba(42, 40, 51, 0.25);
   border-width: 1.5px;
 }
 
@@ -140,15 +122,21 @@ html.stories-open body {
 
 .story-bubble-name {
   font-size: 12px;
-  line-height: 1.3;
-  font-weight: 500;
-  color: var(--pf-ivory-soft);
-  max-width: 82px;
+  line-height: 1.25;
+  font-weight: 600;
+  color: var(--ink, #2A2833);
+  max-width: 78px;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
   word-break: break-word;
+}
+
+@media (max-width: 767px) {
+  .portfolio-home + #catalogo {
+    padding-top: 26px;
+  }
 }
 
 /* --- DESKTOP: Line-Up Editorial (>= 768px) --- */
@@ -242,7 +230,7 @@ html.stories-open body {
 
 .portfolio-home-footer {
   margin-top: 26px;
-  display: flex;
+  display: none;
   justify-content: flex-start;
 }
 
@@ -270,6 +258,48 @@ html.stories-open body {
 }
 
 @media (min-width: 768px) {
+  .portfolio-home {
+    background: var(--pf-black);
+    color: var(--pf-ivory);
+    padding: 72px 0 80px;
+    border-top: 2px solid var(--ink, #2A2833);
+    border-bottom: 2px solid var(--ink, #2A2833);
+  }
+
+  .portfolio-home-inner {
+    padding: 0 max(20px, env(safe-area-inset-right)) 0 max(20px, env(safe-area-inset-left));
+  }
+
+  .portfolio-home-kicker {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--pf-gold);
+    margin-bottom: 10px;
+  }
+
+  .portfolio-home-title {
+    display: block;
+    font-family: var(--pf-font-display);
+    font-weight: 300;
+    font-size: clamp(1.75rem, 4.2vw, 3.1rem);
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    color: var(--pf-ivory);
+    margin: 0 0 28px;
+  }
+
+  .portfolio-home-title em {
+    font-style: italic;
+    color: var(--pf-gold);
+  }
+
+  .portfolio-home-footer {
+    display: flex;
+  }
+
   .stories-rail {
     display: none;
   }

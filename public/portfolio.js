@@ -12,7 +12,7 @@
     events: [],
     partners: [],
     category: 'Todos',
-    mode: window.innerWidth < 768 ? 'feed' : 'grid'
+    mode: 'grid'
   };
 
   const el = {

@@ -201,6 +201,31 @@
    ]
   },
   {
+   "slug": "ce-ta-doido-2026",
+   "title": "Cê  ta Doido",
+   "generic_title": "Festival Cê ta doido",
+   "show_client_name": true,
+   "category": "Festivais",
+   "year": "2026",
+   "featured": true,
+   "description": "",
+   "whatsapp_message": "",
+   "cover": {
+    "src": "/img/portfolio/u1797100501294-jhoq-1080w.webp",
+    "src640": "/img/portfolio/u1797100499410-nu3w-640w.webp",
+    "src1080": "/img/portfolio/u1797100501294-jhoq-1080w.webp",
+    "alt": "baixados (3)"
+   },
+   "photos": [
+    {
+     "src": "/img/portfolio/u1797100501294-jhoq-1080w.webp",
+     "src640": "/img/portfolio/u1797100499410-nu3w-640w.webp",
+     "src1080": "/img/portfolio/u1797100501294-jhoq-1080w.webp",
+     "alt": "baixados (3)"
+    }
+   ]
+  },
+  {
    "slug": "tomorrowland-2026",
    "title": "Tomorrowland",
    "generic_title": "Festival Eletrônico",
@@ -247,31 +272,6 @@
      "src640": "/img/portfolio/u1797101382089-tdef-640w.webp",
      "src1080": "/img/portfolio/u1797101384118-87f6-1080w.webp",
      "alt": "Acampamento"
-    }
-   ]
-  },
-  {
-   "slug": "ce-ta-doido-2026",
-   "title": "Cê  ta Doido",
-   "generic_title": "Festival Cê ta doido",
-   "show_client_name": true,
-   "category": "Festivais",
-   "year": "2026",
-   "featured": true,
-   "description": "",
-   "whatsapp_message": "",
-   "cover": {
-    "src": "/img/portfolio/u1797100501294-jhoq-1080w.webp",
-    "src640": "/img/portfolio/u1797100499410-nu3w-640w.webp",
-    "src1080": "/img/portfolio/u1797100501294-jhoq-1080w.webp",
-    "alt": "baixados (3)"
-   },
-   "photos": [
-    {
-     "src": "/img/portfolio/u1797100501294-jhoq-1080w.webp",
-     "src640": "/img/portfolio/u1797100499410-nu3w-640w.webp",
-     "src1080": "/img/portfolio/u1797100501294-jhoq-1080w.webp",
-     "alt": "baixados (3)"
     }
    ]
   },

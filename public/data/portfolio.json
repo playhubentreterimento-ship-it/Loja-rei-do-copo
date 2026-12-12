@@ -251,31 +251,6 @@
    ]
   },
   {
-   "slug": "hungria-2026",
-   "title": "Hungria",
-   "generic_title": "Show Hungria-SP",
-   "show_client_name": true,
-   "category": "Festivais",
-   "year": "2026",
-   "featured": true,
-   "description": "",
-   "whatsapp_message": "",
-   "cover": {
-    "src": "/img/portfolio/u1797100605640-9a0e-1080w.webp",
-    "src640": "/img/portfolio/u1797100603490-o2nw-640w.webp",
-    "src1080": "/img/portfolio/u1797100605640-9a0e-1080w.webp",
-    "alt": "baixados (4)"
-   },
-   "photos": [
-    {
-     "src": "/img/portfolio/u1797100605640-9a0e-1080w.webp",
-     "src640": "/img/portfolio/u1797100603490-o2nw-640w.webp",
-     "src1080": "/img/portfolio/u1797100605640-9a0e-1080w.webp",
-     "alt": "baixados (4)"
-    }
-   ]
-  },
-  {
    "slug": "ze-neto-e-cristiano-2026",
    "title": "Zé neto e Cristiano",
    "generic_title": "Show Zé Neto & Cristiano",
@@ -297,6 +272,31 @@
      "src640": "/img/portfolio/u1797100567360-kanh-640w.webp",
      "src1080": "/img/portfolio/u1797100569668-44sf-1080w.webp",
      "alt": "show"
+    }
+   ]
+  },
+  {
+   "slug": "hungria-2026",
+   "title": "Hungria",
+   "generic_title": "Show Hungria-SP",
+   "show_client_name": true,
+   "category": "Festivais",
+   "year": "2026",
+   "featured": true,
+   "description": "",
+   "whatsapp_message": "",
+   "cover": {
+    "src": "/img/portfolio/u1797100605640-9a0e-1080w.webp",
+    "src640": "/img/portfolio/u1797100603490-o2nw-640w.webp",
+    "src1080": "/img/portfolio/u1797100605640-9a0e-1080w.webp",
+    "alt": "baixados (4)"
+   },
+   "photos": [
+    {
+     "src": "/img/portfolio/u1797100605640-9a0e-1080w.webp",
+     "src640": "/img/portfolio/u1797100603490-o2nw-640w.webp",
+     "src1080": "/img/portfolio/u1797100605640-9a0e-1080w.webp",
+     "alt": "baixados (4)"
     }
    ]
   },

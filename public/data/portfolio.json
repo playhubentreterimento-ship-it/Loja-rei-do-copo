@@ -151,31 +151,6 @@
    ]
   },
   {
-   "slug": "copo-termico-time-2026",
-   "title": "Copo Termico Time",
-   "generic_title": "Térmico",
-   "show_client_name": true,
-   "category": "Festivais",
-   "year": "2026",
-   "featured": true,
-   "description": "",
-   "whatsapp_message": "",
-   "cover": {
-    "src": "/img/portfolio/u1797101538843-3iei-1080w.webp",
-    "src640": "/img/portfolio/u1797101536824-oatc-640w.webp",
-    "src1080": "/img/portfolio/u1797101538843-3iei-1080w.webp",
-    "alt": "WhatsApp Image 2026 12 12 at 14.40.40"
-   },
-   "photos": [
-    {
-     "src": "/img/portfolio/u1797101538843-3iei-1080w.webp",
-     "src640": "/img/portfolio/u1797101536824-oatc-640w.webp",
-     "src1080": "/img/portfolio/u1797101538843-3iei-1080w.webp",
-     "alt": "WhatsApp Image 2026 12 12 at 14.40.40"
-    }
-   ]
-  },
-  {
    "slug": "henrique-e-juliano-2026",
    "title": "Henrique e juliano",
    "generic_title": "Festivais 2026",
@@ -197,6 +172,31 @@
      "src640": "/img/portfolio/u1797100399036-feu1-640w.webp",
      "src1080": "/img/portfolio/u1797100400997-hbts-1080w.webp",
      "alt": "henrique e juliano"
+    }
+   ]
+  },
+  {
+   "slug": "copo-termico-time-2026",
+   "title": "Copo Termico Time",
+   "generic_title": "Térmico",
+   "show_client_name": true,
+   "category": "Festivais",
+   "year": "2026",
+   "featured": true,
+   "description": "",
+   "whatsapp_message": "",
+   "cover": {
+    "src": "/img/portfolio/u1797101538843-3iei-1080w.webp",
+    "src640": "/img/portfolio/u1797101536824-oatc-640w.webp",
+    "src1080": "/img/portfolio/u1797101538843-3iei-1080w.webp",
+    "alt": "WhatsApp Image 2026 12 12 at 14.40.40"
+   },
+   "photos": [
+    {
+     "src": "/img/portfolio/u1797101538843-3iei-1080w.webp",
+     "src640": "/img/portfolio/u1797101536824-oatc-640w.webp",
+     "src1080": "/img/portfolio/u1797101538843-3iei-1080w.webp",
+     "alt": "WhatsApp Image 2026 12 12 at 14.40.40"
     }
    ]
   },

@@ -240,16 +240,17 @@
    "slug": "casamento-borda-dourada",
    "title": "Casamento Suyane & Guilherme",
    "generic_title": "Casamento Clássico — Borda Dourada",
-   "show_client_name": true,
+   "show_client_name": false,
    "category": "Casamentos",
    "year": "2026",
-   "featured": true,
+   "featured": false,
    "description": "Taças de vinho e long drinks com borda dourada e monograma personalizado para celebrar cada brinde.",
    "whatsapp_message": "Olá! Vi as taças de casamento no portfólio da Rei do Copo e quero um copo assim.",
    "cover": {
     "src": "/img/products/p03.webp",
     "src640": "/img/products/p03.webp",
-    "src1080": "/img/products/p03.webp"
+    "src1080": "/img/products/p03.webp",
+    "alt": "Taça branca com borda dourada e monograma"
    },
    "photos": [
     {

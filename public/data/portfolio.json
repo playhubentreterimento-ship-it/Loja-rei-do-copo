@@ -251,31 +251,6 @@
    ]
   },
   {
-   "slug": "tardezinha-da-jo-2026",
-   "title": "Tardezinha da Jô",
-   "generic_title": "Tardezinha da Jô",
-   "show_client_name": true,
-   "category": "Aniversários",
-   "year": "2026",
-   "featured": true,
-   "description": "",
-   "whatsapp_message": "",
-   "cover": {
-    "src": "/img/portfolio/u1797101247662-c7gr-1080w.webp",
-    "src640": "/img/portfolio/u1797101245906-3myb-640w.webp",
-    "src1080": "/img/portfolio/u1797101247662-c7gr-1080w.webp",
-    "alt": "baixados (7)"
-   },
-   "photos": [
-    {
-     "src": "/img/portfolio/u1797101247662-c7gr-1080w.webp",
-     "src640": "/img/portfolio/u1797101245906-3myb-640w.webp",
-     "src1080": "/img/portfolio/u1797101247662-c7gr-1080w.webp",
-     "alt": "baixados (7)"
-    }
-   ]
-  },
-  {
    "slug": "tomorrowland-2026",
    "title": "Tomorrowland",
    "generic_title": "Festival Eletrônico",
@@ -297,6 +272,31 @@
      "src640": "/img/portfolio/u1797100650160-f4tk-640w.webp",
      "src1080": "/img/portfolio/u1797100652284-khui-1080w.webp",
      "alt": "Tomorrowland Brasil!"
+    }
+   ]
+  },
+  {
+   "slug": "tardezinha-da-jo-2026",
+   "title": "Tardezinha da Jô",
+   "generic_title": "Tardezinha da Jô",
+   "show_client_name": true,
+   "category": "Aniversários",
+   "year": "2026",
+   "featured": true,
+   "description": "",
+   "whatsapp_message": "",
+   "cover": {
+    "src": "/img/portfolio/u1797101247662-c7gr-1080w.webp",
+    "src640": "/img/portfolio/u1797101245906-3myb-640w.webp",
+    "src1080": "/img/portfolio/u1797101247662-c7gr-1080w.webp",
+    "alt": "baixados (7)"
+   },
+   "photos": [
+    {
+     "src": "/img/portfolio/u1797101247662-c7gr-1080w.webp",
+     "src640": "/img/portfolio/u1797101245906-3myb-640w.webp",
+     "src1080": "/img/portfolio/u1797101247662-c7gr-1080w.webp",
+     "alt": "baixados (7)"
     }
    ]
   },

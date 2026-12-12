@@ -276,6 +276,31 @@
    ]
   },
   {
+   "slug": "henrique-e-juliano-2026",
+   "title": "Henrique e juliano",
+   "generic_title": "Festivais 2026",
+   "show_client_name": true,
+   "category": "Festivais",
+   "year": "2026",
+   "featured": true,
+   "description": "",
+   "whatsapp_message": "",
+   "cover": {
+    "src": "/img/portfolio/u1797100400997-hbts-1080w.webp",
+    "src640": "/img/portfolio/u1797100399036-feu1-640w.webp",
+    "src1080": "/img/portfolio/u1797100400997-hbts-1080w.webp",
+    "alt": "henrique e juliano"
+   },
+   "photos": [
+    {
+     "src": "/img/portfolio/u1797100400997-hbts-1080w.webp",
+     "src640": "/img/portfolio/u1797100399036-feu1-640w.webp",
+     "src1080": "/img/portfolio/u1797100400997-hbts-1080w.webp",
+     "alt": "henrique e juliano"
+    }
+   ]
+  },
+  {
    "slug": "tomorrowland-2026",
    "title": "Tomorrowland",
    "generic_title": "Festival Eletrônico",
@@ -322,31 +347,6 @@
      "src640": "/img/portfolio/u1797100499410-nu3w-640w.webp",
      "src1080": "/img/portfolio/u1797100501294-jhoq-1080w.webp",
      "alt": "baixados (3)"
-    }
-   ]
-  },
-  {
-   "slug": "henrique-e-juliano-2026",
-   "title": "Henrique e juliano",
-   "generic_title": "Festivais 2026",
-   "show_client_name": true,
-   "category": "Festivais",
-   "year": "2026",
-   "featured": true,
-   "description": "",
-   "whatsapp_message": "",
-   "cover": {
-    "src": "/img/portfolio/u1797100400997-hbts-1080w.webp",
-    "src640": "/img/portfolio/u1797100399036-feu1-640w.webp",
-    "src1080": "/img/portfolio/u1797100400997-hbts-1080w.webp",
-    "alt": "henrique e juliano"
-   },
-   "photos": [
-    {
-     "src": "/img/portfolio/u1797100400997-hbts-1080w.webp",
-     "src640": "/img/portfolio/u1797100399036-feu1-640w.webp",
-     "src1080": "/img/portfolio/u1797100400997-hbts-1080w.webp",
-     "alt": "henrique e juliano"
     }
    ]
   },

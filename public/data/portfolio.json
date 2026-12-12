@@ -1,6 +1,31 @@
 {
  "events": [
   {
+   "slug": "luan-s-2026",
+   "title": "Luan S",
+   "generic_title": "Festival musica",
+   "show_client_name": true,
+   "category": "Festivais",
+   "year": "2026",
+   "featured": true,
+   "description": "",
+   "whatsapp_message": "",
+   "cover": {
+    "src": "/img/portfolio/u1797100462817-oz1u-1080w.webp",
+    "src640": "/img/portfolio/u1797100460635-ahct-640w.webp",
+    "src1080": "/img/portfolio/u1797100462817-oz1u-1080w.webp",
+    "alt": "Show Luan Santana Rio 2025"
+   },
+   "photos": [
+    {
+     "src": "/img/portfolio/u1797100462817-oz1u-1080w.webp",
+     "src640": "/img/portfolio/u1797100460635-ahct-640w.webp",
+     "src1080": "/img/portfolio/u1797100462817-oz1u-1080w.webp",
+     "alt": "Show Luan Santana Rio 2025"
+    }
+   ]
+  },
+  {
    "slug": "henrique-e-juliano-2026",
    "title": "Henrique e juliano",
    "generic_title": "Festivais 2026",

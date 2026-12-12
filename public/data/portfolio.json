@@ -251,31 +251,6 @@
    ]
   },
   {
-   "slug": "tomorrowland-2026",
-   "title": "Tomorrowland",
-   "generic_title": "Festival Eletrônico",
-   "show_client_name": true,
-   "category": "Festivais",
-   "year": "2026",
-   "featured": true,
-   "description": "",
-   "whatsapp_message": "",
-   "cover": {
-    "src": "/img/portfolio/u1797100652284-khui-1080w.webp",
-    "src640": "/img/portfolio/u1797100650160-f4tk-640w.webp",
-    "src1080": "/img/portfolio/u1797100652284-khui-1080w.webp",
-    "alt": "Tomorrowland Brasil!"
-   },
-   "photos": [
-    {
-     "src": "/img/portfolio/u1797100652284-khui-1080w.webp",
-     "src640": "/img/portfolio/u1797100650160-f4tk-640w.webp",
-     "src1080": "/img/portfolio/u1797100652284-khui-1080w.webp",
-     "alt": "Tomorrowland Brasil!"
-    }
-   ]
-  },
-  {
    "slug": "hungria-2026",
    "title": "Hungria",
    "generic_title": "Show Hungria-SP",
@@ -297,6 +272,31 @@
      "src640": "/img/portfolio/u1797100603490-o2nw-640w.webp",
      "src1080": "/img/portfolio/u1797100605640-9a0e-1080w.webp",
      "alt": "baixados (4)"
+    }
+   ]
+  },
+  {
+   "slug": "tomorrowland-2026",
+   "title": "Tomorrowland",
+   "generic_title": "Festival Eletrônico",
+   "show_client_name": true,
+   "category": "Festivais",
+   "year": "2026",
+   "featured": true,
+   "description": "",
+   "whatsapp_message": "",
+   "cover": {
+    "src": "/img/portfolio/u1797100652284-khui-1080w.webp",
+    "src640": "/img/portfolio/u1797100650160-f4tk-640w.webp",
+    "src1080": "/img/portfolio/u1797100652284-khui-1080w.webp",
+    "alt": "Tomorrowland Brasil!"
+   },
+   "photos": [
+    {
+     "src": "/img/portfolio/u1797100652284-khui-1080w.webp",
+     "src640": "/img/portfolio/u1797100650160-f4tk-640w.webp",
+     "src1080": "/img/portfolio/u1797100652284-khui-1080w.webp",
+     "alt": "Tomorrowland Brasil!"
     }
    ]
   },

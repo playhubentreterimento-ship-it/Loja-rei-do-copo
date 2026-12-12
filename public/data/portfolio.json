@@ -76,31 +76,6 @@
    ]
   },
   {
-   "slug": "taca-de-gin-med-2026",
-   "title": "Taça de Gin Med",
-   "generic_title": "Taça de gin Med",
-   "show_client_name": true,
-   "category": "Formaturas",
-   "year": "2026",
-   "featured": true,
-   "description": "",
-   "whatsapp_message": "",
-   "cover": {
-    "src": "/img/portfolio/u1797101481789-xkuu-1080w.webp",
-    "src640": "/img/portfolio/u1797101479762-8jtj-640w.webp",
-    "src1080": "/img/portfolio/u1797101481789-xkuu-1080w.webp",
-    "alt": "Taça Gin Preto Fosco   Borda e Arte Dourada   Meio Médico   Personalizado   Formatura   Medicina   (1)"
-   },
-   "photos": [
-    {
-     "src": "/img/portfolio/u1797101481789-xkuu-1080w.webp",
-     "src640": "/img/portfolio/u1797101479762-8jtj-640w.webp",
-     "src1080": "/img/portfolio/u1797101481789-xkuu-1080w.webp",
-     "alt": "Taça Gin Preto Fosco   Borda e Arte Dourada   Meio Médico   Personalizado   Formatura   Medicina   (1)"
-    }
-   ]
-  },
-  {
    "slug": "hungria-2026",
    "title": "Hungria",
    "generic_title": "Show Hungria-SP",
@@ -122,6 +97,31 @@
      "src640": "/img/portfolio/u1797100603490-o2nw-640w.webp",
      "src1080": "/img/portfolio/u1797100605640-9a0e-1080w.webp",
      "alt": "baixados (4)"
+    }
+   ]
+  },
+  {
+   "slug": "taca-de-gin-med-2026",
+   "title": "Taça de Gin Med",
+   "generic_title": "Taça de gin Med",
+   "show_client_name": true,
+   "category": "Formaturas",
+   "year": "2026",
+   "featured": true,
+   "description": "",
+   "whatsapp_message": "",
+   "cover": {
+    "src": "/img/portfolio/u1797101481789-xkuu-1080w.webp",
+    "src640": "/img/portfolio/u1797101479762-8jtj-640w.webp",
+    "src1080": "/img/portfolio/u1797101481789-xkuu-1080w.webp",
+    "alt": "Taça Gin Preto Fosco   Borda e Arte Dourada   Meio Médico   Personalizado   Formatura   Medicina   (1)"
+   },
+   "photos": [
+    {
+     "src": "/img/portfolio/u1797101481789-xkuu-1080w.webp",
+     "src640": "/img/portfolio/u1797101479762-8jtj-640w.webp",
+     "src1080": "/img/portfolio/u1797101481789-xkuu-1080w.webp",
+     "alt": "Taça Gin Preto Fosco   Borda e Arte Dourada   Meio Médico   Personalizado   Formatura   Medicina   (1)"
     }
    ]
   },
@@ -326,31 +326,6 @@
    ]
   },
   {
-   "slug": "luan-s-2026",
-   "title": "Luan S",
-   "generic_title": "Festival musica",
-   "show_client_name": true,
-   "category": "Festivais",
-   "year": "2026",
-   "featured": true,
-   "description": "",
-   "whatsapp_message": "",
-   "cover": {
-    "src": "/img/portfolio/u1797100462817-oz1u-1080w.webp",
-    "src640": "/img/portfolio/u1797100460635-ahct-640w.webp",
-    "src1080": "/img/portfolio/u1797100462817-oz1u-1080w.webp",
-    "alt": "Show Luan Santana Rio 2025"
-   },
-   "photos": [
-    {
-     "src": "/img/portfolio/u1797100462817-oz1u-1080w.webp",
-     "src640": "/img/portfolio/u1797100460635-ahct-640w.webp",
-     "src1080": "/img/portfolio/u1797100462817-oz1u-1080w.webp",
-     "alt": "Show Luan Santana Rio 2025"
-    }
-   ]
-  },
-  {
    "slug": "henrique-e-juliano-2026",
    "title": "Henrique e juliano",
    "generic_title": "Festivais 2026",
@@ -372,6 +347,31 @@
      "src640": "/img/portfolio/u1797100399036-feu1-640w.webp",
      "src1080": "/img/portfolio/u1797100400997-hbts-1080w.webp",
      "alt": "henrique e juliano"
+    }
+   ]
+  },
+  {
+   "slug": "luan-s-2026",
+   "title": "Luan S",
+   "generic_title": "Festival musica",
+   "show_client_name": true,
+   "category": "Festivais",
+   "year": "2026",
+   "featured": true,
+   "description": "",
+   "whatsapp_message": "",
+   "cover": {
+    "src": "/img/portfolio/u1797100462817-oz1u-1080w.webp",
+    "src640": "/img/portfolio/u1797100460635-ahct-640w.webp",
+    "src1080": "/img/portfolio/u1797100462817-oz1u-1080w.webp",
+    "alt": "Show Luan Santana Rio 2025"
+   },
+   "photos": [
+    {
+     "src": "/img/portfolio/u1797100462817-oz1u-1080w.webp",
+     "src640": "/img/portfolio/u1797100460635-ahct-640w.webp",
+     "src1080": "/img/portfolio/u1797100462817-oz1u-1080w.webp",
+     "alt": "Show Luan Santana Rio 2025"
     }
    ]
   },

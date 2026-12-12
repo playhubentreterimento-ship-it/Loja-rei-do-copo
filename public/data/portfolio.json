@@ -101,6 +101,31 @@
    ]
   },
   {
+   "slug": "ce-ta-doido-2026",
+   "title": "Cê  ta Doido",
+   "generic_title": "Festival Cê ta doido",
+   "show_client_name": true,
+   "category": "Festivais",
+   "year": "2026",
+   "featured": true,
+   "description": "",
+   "whatsapp_message": "",
+   "cover": {
+    "src": "/img/portfolio/u1797100501294-jhoq-1080w.webp",
+    "src640": "/img/portfolio/u1797100499410-nu3w-640w.webp",
+    "src1080": "/img/portfolio/u1797100501294-jhoq-1080w.webp",
+    "alt": "baixados (3)"
+   },
+   "photos": [
+    {
+     "src": "/img/portfolio/u1797100501294-jhoq-1080w.webp",
+     "src640": "/img/portfolio/u1797100499410-nu3w-640w.webp",
+     "src1080": "/img/portfolio/u1797100501294-jhoq-1080w.webp",
+     "alt": "baixados (3)"
+    }
+   ]
+  },
+  {
    "slug": "henrique-e-juliano-2026",
    "title": "Henrique e juliano",
    "generic_title": "Festivais 2026",
@@ -147,31 +172,6 @@
      "src640": "/img/portfolio/u1797101479762-8jtj-640w.webp",
      "src1080": "/img/portfolio/u1797101481789-xkuu-1080w.webp",
      "alt": "Taça Gin Preto Fosco   Borda e Arte Dourada   Meio Médico   Personalizado   Formatura   Medicina   (1)"
-    }
-   ]
-  },
-  {
-   "slug": "ce-ta-doido-2026",
-   "title": "Cê  ta Doido",
-   "generic_title": "Festival Cê ta doido",
-   "show_client_name": true,
-   "category": "Festivais",
-   "year": "2026",
-   "featured": true,
-   "description": "",
-   "whatsapp_message": "",
-   "cover": {
-    "src": "/img/portfolio/u1797100501294-jhoq-1080w.webp",
-    "src640": "/img/portfolio/u1797100499410-nu3w-640w.webp",
-    "src1080": "/img/portfolio/u1797100501294-jhoq-1080w.webp",
-    "alt": "baixados (3)"
-   },
-   "photos": [
-    {
-     "src": "/img/portfolio/u1797100501294-jhoq-1080w.webp",
-     "src640": "/img/portfolio/u1797100499410-nu3w-640w.webp",
-     "src1080": "/img/portfolio/u1797100501294-jhoq-1080w.webp",
-     "alt": "baixados (3)"
     }
    ]
   },

@@ -1,6 +1,31 @@
 {
  "events": [
   {
+   "slug": "ouro-fino-joias-2026",
+   "title": "Ouro fino Joias",
+   "generic_title": "Ouro fino joias",
+   "show_client_name": true,
+   "category": "Corporativo",
+   "year": "2026",
+   "featured": true,
+   "description": "Cliente mais que especial!",
+   "whatsapp_message": "Olá vi esse modelo do ouro fino e quero fazer igual!",
+   "cover": {
+    "src": "/img/portfolio/u1797096877951-jj4i-1080w.webp",
+    "src640": "/img/portfolio/u1797096876123-hjsn-640w.webp",
+    "src1080": "/img/portfolio/u1797096877951-jj4i-1080w.webp",
+    "alt": "Captura de tela 12 12 2026 13345 www.instagram.com"
+   },
+   "photos": [
+    {
+     "src": "/img/portfolio/u1797096877951-jj4i-1080w.webp",
+     "src640": "/img/portfolio/u1797096876123-hjsn-640w.webp",
+     "src1080": "/img/portfolio/u1797096877951-jj4i-1080w.webp",
+     "alt": "Captura de tela 12 12 2026 13345 www.instagram.com"
+    }
+   ]
+  },
+  {
    "slug": "festival-verao-campo-grande",
    "title": "Festival Verão — Área VIP",
    "generic_title": "Festival de Música — Área VIP",

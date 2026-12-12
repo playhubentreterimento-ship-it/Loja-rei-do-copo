@@ -176,31 +176,6 @@
    ]
   },
   {
-   "slug": "tardezinha-da-jo-2026",
-   "title": "Tardezinha da Jô",
-   "generic_title": "Tardezinha da Jô",
-   "show_client_name": true,
-   "category": "Aniversários",
-   "year": "2026",
-   "featured": true,
-   "description": "",
-   "whatsapp_message": "",
-   "cover": {
-    "src": "/img/portfolio/u1797101247662-c7gr-1080w.webp",
-    "src640": "/img/portfolio/u1797101245906-3myb-640w.webp",
-    "src1080": "/img/portfolio/u1797101247662-c7gr-1080w.webp",
-    "alt": "baixados (7)"
-   },
-   "photos": [
-    {
-     "src": "/img/portfolio/u1797101247662-c7gr-1080w.webp",
-     "src640": "/img/portfolio/u1797101245906-3myb-640w.webp",
-     "src1080": "/img/portfolio/u1797101247662-c7gr-1080w.webp",
-     "alt": "baixados (7)"
-    }
-   ]
-  },
-  {
    "slug": "ze-neto-e-cristiano-2026",
    "title": "Zé neto e Cristiano",
    "generic_title": "Show Zé Neto & Cristiano",
@@ -222,6 +197,31 @@
      "src640": "/img/portfolio/u1797100567360-kanh-640w.webp",
      "src1080": "/img/portfolio/u1797100569668-44sf-1080w.webp",
      "alt": "show"
+    }
+   ]
+  },
+  {
+   "slug": "tardezinha-da-jo-2026",
+   "title": "Tardezinha da Jô",
+   "generic_title": "Tardezinha da Jô",
+   "show_client_name": true,
+   "category": "Aniversários",
+   "year": "2026",
+   "featured": true,
+   "description": "",
+   "whatsapp_message": "",
+   "cover": {
+    "src": "/img/portfolio/u1797101247662-c7gr-1080w.webp",
+    "src640": "/img/portfolio/u1797101245906-3myb-640w.webp",
+    "src1080": "/img/portfolio/u1797101247662-c7gr-1080w.webp",
+    "alt": "baixados (7)"
+   },
+   "photos": [
+    {
+     "src": "/img/portfolio/u1797101247662-c7gr-1080w.webp",
+     "src640": "/img/portfolio/u1797101245906-3myb-640w.webp",
+     "src1080": "/img/portfolio/u1797101247662-c7gr-1080w.webp",
+     "alt": "baixados (7)"
     }
    ]
   },

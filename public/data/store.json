@@ -239,6 +239,32 @@
    ]
   },
   {
+   "id": "p25",
+   "name": "Label UV 360º Ecológico 550 ml",
+   "cat": "Copos",
+   "desc": "Personalização 360º\nArtes sem limite de cores , interno do copo BRANCO",
+   "feat": true,
+   "img": "img/products/u1797086920575-yt05.webp",
+   "colors": [
+    {
+     "name": "ECO label",
+     "img": "img/products/u1797086922308-wk12.webp"
+    },
+    {
+     "name": "ECO label",
+     "img": "img/products/u1797086924227-lyuk.webp"
+    },
+    {
+     "name": "ECO label",
+     "img": "img/products/u1797086926015-bcbq.webp"
+    },
+    {
+     "name": "Copo EcoLabel Personalizado   Carnaval 2026",
+     "img": "img/products/u1797086927740-f9gx.webp"
+    }
+   ]
+  },
+  {
    "id": "p10",
    "name": "CopoTwister 480ml",
    "cat": "Copos",
@@ -385,32 +411,6 @@
     {
      "name": "GIN LINHA HAPPY DEGRADE PINK",
      "img": "img/products/u1797012779887-57nz.webp"
-    }
-   ]
-  },
-  {
-   "id": "p25",
-   "name": "Label UV 360º Ecológico 550 ml",
-   "cat": "Copos",
-   "desc": "Personalização 360º\nArtes sem limite de cores , interno do copo BRANCO",
-   "feat": true,
-   "img": "img/products/u1797086920575-yt05.webp",
-   "colors": [
-    {
-     "name": "ECO label",
-     "img": "img/products/u1797086922308-wk12.webp"
-    },
-    {
-     "name": "ECO label",
-     "img": "img/products/u1797086924227-lyuk.webp"
-    },
-    {
-     "name": "ECO label",
-     "img": "img/products/u1797086926015-bcbq.webp"
-    },
-    {
-     "name": "Copo EcoLabel Personalizado   Carnaval 2026",
-     "img": "img/products/u1797086927740-f9gx.webp"
     }
    ]
   },

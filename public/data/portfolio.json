@@ -1,6 +1,31 @@
 {
  "events": [
   {
+   "slug": "aniita-2026",
+   "title": "Aniita",
+   "generic_title": "Festival",
+   "show_client_name": true,
+   "category": "Festivais",
+   "year": "2026",
+   "featured": true,
+   "description": "",
+   "whatsapp_message": "",
+   "cover": {
+    "src": "/img/portfolio/u1797101730083-2x09-1080w.webp",
+    "src640": "/img/portfolio/u1797101728037-0cb1-640w.webp",
+    "src1080": "/img/portfolio/u1797101730083-2x09-1080w.webp",
+    "alt": "ensaiando"
+   },
+   "photos": [
+    {
+     "src": "/img/portfolio/u1797101730083-2x09-1080w.webp",
+     "src640": "/img/portfolio/u1797101728037-0cb1-640w.webp",
+     "src1080": "/img/portfolio/u1797101730083-2x09-1080w.webp",
+     "alt": "ensaiando"
+    }
+   ]
+  },
+  {
    "slug": "samba-brasil-2026",
    "title": "Samba Brasil",
    "generic_title": "Festival pagode",

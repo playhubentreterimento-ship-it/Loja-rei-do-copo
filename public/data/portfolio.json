@@ -1,6 +1,31 @@
 {
  "events": [
   {
+   "slug": "tardezinha-da-madu-2026",
+   "title": "Tardezinha da Madu",
+   "generic_title": "Tardezinha da Madu",
+   "show_client_name": true,
+   "category": "Aniversários",
+   "year": "2026",
+   "featured": true,
+   "description": "",
+   "whatsapp_message": "",
+   "cover": {
+    "src": "/img/portfolio/u1797101310080-rrli-1080w.webp",
+    "src640": "/img/portfolio/u1797101307977-tc35-640w.webp",
+    "src1080": "/img/portfolio/u1797101310080-rrli-1080w.webp",
+    "alt": "baixados (6)"
+   },
+   "photos": [
+    {
+     "src": "/img/portfolio/u1797101310080-rrli-1080w.webp",
+     "src640": "/img/portfolio/u1797101307977-tc35-640w.webp",
+     "src1080": "/img/portfolio/u1797101310080-rrli-1080w.webp",
+     "alt": "baixados (6)"
+    }
+   ]
+  },
+  {
    "slug": "tardezinha-da-jo-2026",
    "title": "Tardezinha da Jô",
    "generic_title": "Tardezinha da Jô",

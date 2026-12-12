@@ -76,6 +76,31 @@
    ]
   },
   {
+   "slug": "ze-neto-e-cristiano-2026",
+   "title": "Zé neto e Cristiano",
+   "generic_title": "Show Zé Neto & Cristiano",
+   "show_client_name": true,
+   "category": "Festivais",
+   "year": "2026",
+   "featured": true,
+   "description": "",
+   "whatsapp_message": "",
+   "cover": {
+    "src": "/img/portfolio/u1797100569668-44sf-1080w.webp",
+    "src640": "/img/portfolio/u1797100567360-kanh-640w.webp",
+    "src1080": "/img/portfolio/u1797100569668-44sf-1080w.webp",
+    "alt": "show"
+   },
+   "photos": [
+    {
+     "src": "/img/portfolio/u1797100569668-44sf-1080w.webp",
+     "src640": "/img/portfolio/u1797100567360-kanh-640w.webp",
+     "src1080": "/img/portfolio/u1797100569668-44sf-1080w.webp",
+     "alt": "show"
+    }
+   ]
+  },
+  {
    "slug": "taca-de-gin-med-2026",
    "title": "Taça de Gin Med",
    "generic_title": "Taça de gin Med",
@@ -122,31 +147,6 @@
      "src640": "/img/portfolio/u1797101438790-6zam-640w.webp",
      "src1080": "/img/portfolio/u1797101441019-x4v5-1080w.webp",
      "alt": "Caneca universitária"
-    }
-   ]
-  },
-  {
-   "slug": "ze-neto-e-cristiano-2026",
-   "title": "Zé neto e Cristiano",
-   "generic_title": "Show Zé Neto & Cristiano",
-   "show_client_name": true,
-   "category": "Festivais",
-   "year": "2026",
-   "featured": true,
-   "description": "",
-   "whatsapp_message": "",
-   "cover": {
-    "src": "/img/portfolio/u1797100569668-44sf-1080w.webp",
-    "src640": "/img/portfolio/u1797100567360-kanh-640w.webp",
-    "src1080": "/img/portfolio/u1797100569668-44sf-1080w.webp",
-    "alt": "show"
-   },
-   "photos": [
-    {
-     "src": "/img/portfolio/u1797100569668-44sf-1080w.webp",
-     "src640": "/img/portfolio/u1797100567360-kanh-640w.webp",
-     "src1080": "/img/portfolio/u1797100569668-44sf-1080w.webp",
-     "alt": "show"
     }
    ]
   },

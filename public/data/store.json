@@ -1546,7 +1546,7 @@
    "name": "Label UV 360º Ecológico 550 ml",
    "cat": "Copos",
    "desc": "Personalização 360º\nArtes sem limite de cores , interno do copo BRANCO",
-   "feat": false,
+   "feat": true,
    "img": "img/products/u1797086920575-yt05.webp",
    "colors": [
     {
